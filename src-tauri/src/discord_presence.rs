@@ -83,6 +83,7 @@ impl DiscordPresenceStatus {
 
 enum PresenceCommand {
     SetEnabled(bool),
+    SetRuntimeActive(bool),
     Update(Option<PresencePayload>),
     Shutdown,
 }
@@ -141,6 +142,24 @@ impl DiscordPresenceService {
         let _ = self.sender.send(PresenceCommand::Update(payload));
     }
 
+    pub fn set_runtime_active(&self, active: bool) {
+        if let Ok(mut status) = self.status.write() {
+            status.connected = false;
+            if status.enabled {
+                status.message = if active {
+                    if status.configured {
+                        "Connecting to Discord".to_string()
+                    } else {
+                        "Discord Application ID is not configured".to_string()
+                    }
+                } else {
+                    "Discord Rich Presence is paused until Path of Exile 2 starts".to_string()
+                };
+            }
+        }
+        let _ = self.sender.send(PresenceCommand::SetRuntimeActive(active));
+    }
+
     pub fn status(&self) -> DiscordPresenceStatus {
         self.status
             .read()
@@ -166,6 +185,7 @@ fn run_presence_worker(
     status: Arc<RwLock<DiscordPresenceStatus>>,
 ) {
     let mut enabled = false;
+    let mut runtime_active = true;
     let mut latest_payload: Option<PresencePayload> = None;
     let mut published_payload: Option<PresencePayload> = None;
     let mut client: Option<DiscordIpcClient> = None;
@@ -184,6 +204,27 @@ fn run_presence_worker(
                     continue;
                 }
             }
+            Ok(PresenceCommand::SetRuntimeActive(next_runtime_active)) => {
+                runtime_active = next_runtime_active;
+                if !runtime_active {
+                    clear_and_close(&mut client);
+                    published_payload = None;
+                    if enabled {
+                        set_status(
+                            &status,
+                            DiscordPresenceStatus {
+                                enabled: true,
+                                configured: application_id.is_some(),
+                                connected: false,
+                                message:
+                                    "Discord Rich Presence is paused until Path of Exile 2 starts"
+                                        .to_string(),
+                            },
+                        );
+                    }
+                    continue;
+                }
+            }
             Ok(PresenceCommand::Update(payload)) => latest_payload = payload,
             Ok(PresenceCommand::Shutdown) | Err(RecvTimeoutError::Disconnected) => {
                 clear_and_close(&mut client);
@@ -193,6 +234,9 @@ fn run_presence_worker(
         }
 
         if !enabled {
+            continue;
+        }
+        if !runtime_active {
             continue;
         }
 
@@ -613,6 +657,25 @@ mod tests {
             enabled_status.message,
             "Discord Application ID is not configured"
         );
+    }
+
+    #[test]
+    fn runtime_suspension_preserves_enabled_preference() {
+        let service = DiscordPresenceService::new_with_application_id(Some("test-app".to_string()));
+        service.set_enabled(true);
+        service.set_runtime_active(false);
+
+        let suspended = service.status();
+        assert!(suspended.enabled);
+        assert!(suspended.configured);
+        assert!(!suspended.connected);
+        assert_eq!(
+            suspended.message,
+            "Discord Rich Presence is paused until Path of Exile 2 starts"
+        );
+
+        service.set_runtime_active(true);
+        assert!(service.status().enabled);
     }
 
     #[test]

@@ -38,7 +38,6 @@ import {
   simulateDestabilization,
   TEMPLE_STORAGE_KEY,
   templeCellKey,
-  templeSummary,
   validateTemplePlacement,
   type TempleDestabilizationOptions,
   type TempleDestabilizationResult,
@@ -47,7 +46,14 @@ import {
 import { renderTemplePanel } from "./temple-view";
 import { TEMPLE_ROOMS, type TempleRoomId, type TempleTier } from "./temple-data";
 import {
+  isAtziriTempleAreaName,
+  isVaalRuinsAreaName,
+  templeCompactMeta,
+  templeCompactTitle,
+} from "./temple-line-mode";
+import {
   atlasCompactLineState,
+  compactIndicatorSignature,
   type AtlasCompactIndicator,
   type AtlasCompactLineState,
   type AtlasCompactSeverity,
@@ -76,6 +82,22 @@ import {
   type TradeSubView,
 } from "./market-board";
 import { loadMarketBoardDataset, type MarketFeedResult } from "./market-feed";
+import {
+  NOTES_STORAGE_KEY,
+  addNoteTask,
+  compactNotes,
+  createNoteTask,
+  deleteNoteTask,
+  dueLabel,
+  normalizeNotesState,
+  toggleChecklistItem,
+  toggleNotePinned,
+  toggleNoteTask,
+  visibleNotesForFilter,
+  type NoteTask,
+  type NotesFilter,
+  type NotesState,
+} from "./notes-store";
 import {
   clearAtlasRunHistory as clearAtlasRunHistoryStorage,
   completeAtlasRun as completeAtlasRunRecord,
@@ -120,7 +142,7 @@ type GuideAct = {
   zones: GuideZone[];
 };
 
-type TabId = "profile" | "scan" | "trade" | "campaign" | "atlas" | "data" | "settings" | "temple";
+type TabId = "profile" | "scan" | "trade" | "campaign" | "notes" | "atlas" | "data" | "settings" | "temple";
 type CampaignSubTab = "timer" | "map-runs";
 
 type CurrentAreaInfo = {
@@ -510,6 +532,10 @@ let activeTab: TabId = "profile";
 let lastRenderedPanelTab: TabId | null = null;
 let workerMessages: WorkerStatus[] = [];
 let compactMode = false;
+let activeNotesFilter: NotesFilter = "pinned";
+let compactNotesExpanded = false;
+let compactTrayMode: "campaign" | "notes" = "campaign";
+let notesState: NotesState = readNotesState();
 let selectedSpecKeys = new Set<string>();
 let selectedPriceProfile: PriceProfileId = "quick";
 let appliedWindowLayout: "scan" | "trade" | "settings" | "temple" | "campaign" | "atlas" | "idle" | "default" | "compact" | null = null;
@@ -984,6 +1010,22 @@ function saveTempleLayout() {
   }
 }
 
+function readNotesState() {
+  try {
+    return normalizeNotesState(JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) ?? "{}"));
+  } catch {
+    return normalizeNotesState({});
+  }
+}
+
+function saveNotesState() {
+  try {
+    localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notesState));
+  } catch {
+    pushStatus("notes", "Unable to save notes locally.");
+  }
+}
+
 async function runTempleDestabilization() {
   const result = simulateDestabilization(templeLayout, templeDestabilizationOptions);
   const meaningfulAttempts = result.attempts.some((attempt) => attempt.result !== "skipped");
@@ -1176,6 +1218,7 @@ let templeDestabilizationAnimation = {
   removedKeys: [] as string[],
   lastSeed: null as string | null,
 };
+let templeLineModeAutoActive = false;
 
 const LOCAL_CURRENCY_ICONS: Record<string, string> = {
   exalted: "/currency/exalted.webp",
@@ -1232,13 +1275,17 @@ root.innerHTML = isListingPreviewWindow
           <span class="compact-runic-endcap compact-runic-endcap-left" aria-hidden="true"></span>
           <span class="compact-runic-endcap compact-runic-endcap-right" aria-hidden="true"></span>
           <div class="compact-primary">
-            <span data-compact-title>Reliquary ready</span>
+            <div class="compact-title-row">
+              <span data-compact-title>Reliquary ready</span>
+              <time class="compact-runtime" data-compact-runtime></time>
+            </div>
             <strong data-compact-meta>Ctrl+C scan | Alt+D trade</strong>
           </div>
           <div class="compact-map-indicators" data-compact-indicators></div>
           <div class="compact-risk-reason" data-compact-risk></div>
           <div class="compact-checklist" data-compat-checklist></div>
           <div class="compact-difficulty-bar" aria-hidden="true"></div>
+          <button class="compact-notes-toggle" data-compact-notes-toggle type="button" hidden>Notes</button>
           <button class="chrome-button" data-toggle-compact type="button">Open</button>
         </div>
 
@@ -1258,6 +1305,10 @@ root.innerHTML = isListingPreviewWindow
           <button class="tab-button" data-tab="campaign" type="button" title="Campaign">
             ${renderTabGlyph("campaign")}
             <span class="tab-label">Campaign</span>
+          </button>
+          <button class="tab-button" data-tab="notes" type="button" title="Notes">
+            ${renderTabGlyph("notes")}
+            <span class="tab-label">Notes</span>
           </button>
           <button class="tab-button" data-tab="atlas" type="button" title="Atlas">
             ${renderTabGlyph("atlas")}
@@ -1288,10 +1339,12 @@ const leagueElement = isListingPreviewWindow ? null : root.querySelector<HTMLSel
 const hudElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>(".hud-card");
 const cursorAuraElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-cursor-aura]");
 const compactTitleElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-compact-title]");
+const compactRuntimeElement = isListingPreviewWindow ? null : root.querySelector<HTMLTimeElement>("[data-compact-runtime]");
 const compactMetaElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-compact-meta]");
 const compactIndicatorsElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-compact-indicators]");
 const compactRiskElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-compact-risk]");
 const checklistElement = isListingPreviewWindow ? null : root.querySelector<HTMLElement>("[data-compat-checklist]");
+const compactNotesToggleElement = isListingPreviewWindow ? null : root.querySelector<HTMLButtonElement>("[data-compact-notes-toggle]");
 const tabButtons = isListingPreviewWindow
   ? []
   : Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tab]"));
@@ -1306,9 +1359,12 @@ if (
       || !hudElement
       || !cursorAuraElement
       || !compactTitleElement
+      || !compactRuntimeElement
       || !compactMetaElement
       || !compactIndicatorsElement
       || !compactRiskElement
+      || !checklistElement
+      || !compactNotesToggleElement
     )
   )
 ) {
@@ -1326,6 +1382,254 @@ if (motionRuntime) {
   window.addEventListener("beforeunload", motionRuntime.destroy, { once: true });
 }
 
+type RunicScrollbarOrientation = "x" | "y";
+
+type RunicScrollbarWidgets = {
+  x: HTMLElement;
+  xThumb: HTMLElement;
+  y: HTMLElement;
+  yThumb: HTMLElement;
+};
+
+const RUNIC_SCROLL_HOST_SELECTOR = [
+  ".notes-list",
+  ".market-mover-list",
+  ".settings-grid",
+  ".temple-effect-scroll",
+  ".temple-sidebar",
+  ".temple-inspector",
+  ".trade-sidebar",
+  ".trade-market-main",
+  ".trade-sidebar-scroll",
+  ".trade-table-scroll",
+  ".atlas-dashboard",
+  ".campaign-sidebar",
+  ".campaign-main",
+  ".campaign-zone-list",
+  ".campaign-guide-steps",
+  ".campaign-maps-grid",
+  ".data-grid",
+  ".data-grid > div",
+  ".data-source-card .source-card-grid",
+  ".notes-panel-shell",
+  ".temple-room-dock",
+  ".listing-results",
+  ".listing-scroll",
+  ".listing-table",
+  ".listing-preview-shell",
+  '.panel[data-tab="profile"]',
+  '.panel[data-tab="data"]',
+].join(",");
+
+const RUNIC_SCROLLBAR_MIN_OVERFLOW = 28;
+
+// WebView2 keeps rendering its native scrollbar over image-backed CSS rules.
+// Draw the approved etched rail ourselves, but only for explicit inner panes.
+const runicScrollbarLayer: HTMLElement | null = document.createElement("div");
+runicScrollbarLayer.className = "runic-scrollbar-layer";
+root.appendChild(runicScrollbarLayer);
+
+const runicScrollbars = new Map<HTMLElement, RunicScrollbarWidgets>();
+const runicScrollHosts = new WeakSet<HTMLElement>();
+let runicScrollbarFrame = 0;
+
+function makeRunicScrollbar(orientation: RunicScrollbarOrientation) {
+  const bar = document.createElement("div");
+  bar.className = `runic-scrollbar runic-scrollbar-${orientation}`;
+  const thumb = document.createElement("div");
+  thumb.className = "runic-scrollbar-thumb";
+  bar.appendChild(thumb);
+  runicScrollbarLayer?.appendChild(bar);
+  return { bar, thumb };
+}
+
+function isCssScrollable(value: string) {
+  return value === "auto" || value === "scroll" || value === "overlay";
+}
+
+function runicAxisOverflow(host: HTMLElement, orientation: RunicScrollbarOrientation) {
+  return orientation === "y"
+    ? host.scrollHeight - host.clientHeight
+    : host.scrollWidth - host.clientWidth;
+}
+
+function runicAxisIsScrollable(
+  host: HTMLElement,
+  style: CSSStyleDeclaration,
+  orientation: RunicScrollbarOrientation,
+) {
+  const overflow = orientation === "y" ? style.overflowY : style.overflowX;
+  return isCssScrollable(overflow) && runicAxisOverflow(host, orientation) > RUNIC_SCROLLBAR_MIN_OVERFLOW;
+}
+
+function ensureRunicScrollbar(host: HTMLElement): RunicScrollbarWidgets | null {
+  if (!runicScrollbarLayer) return null;
+  const existing = runicScrollbars.get(host);
+  if (existing) return existing;
+
+  const y = makeRunicScrollbar("y");
+  const x = makeRunicScrollbar("x");
+  const widgets = {
+    x: x.bar,
+    xThumb: x.thumb,
+    y: y.bar,
+    yThumb: y.thumb,
+  };
+
+  runicScrollbars.set(host, widgets);
+  host.classList.add("runic-scroll-host");
+
+  if (!runicScrollHosts.has(host)) {
+    host.addEventListener("scroll", queueRunicScrollbarSync, { passive: true });
+    runicScrollHosts.add(host);
+  }
+
+  enableRunicScrollbarDrag(host, "y", widgets.yThumb);
+  enableRunicScrollbarDrag(host, "x", widgets.xThumb);
+  return widgets;
+}
+
+function enableRunicScrollbarDrag(host: HTMLElement, orientation: RunicScrollbarOrientation, thumb: HTMLElement) {
+  thumb.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const pointerId = event.pointerId;
+    const startPointer = orientation === "y" ? event.clientY : event.clientX;
+    const startScroll = orientation === "y" ? host.scrollTop : host.scrollLeft;
+    thumb.setPointerCapture(pointerId);
+    thumb.classList.add("is-dragging");
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      const bar = thumb.parentElement;
+      if (!bar) return;
+
+      const trackLength = orientation === "y" ? bar.clientHeight : bar.clientWidth;
+      const thumbLength = orientation === "y" ? thumb.clientHeight : thumb.clientWidth;
+      const scrollRange = orientation === "y"
+        ? host.scrollHeight - host.clientHeight
+        : host.scrollWidth - host.clientWidth;
+      const travel = Math.max(1, trackLength - thumbLength);
+      const delta = (orientation === "y" ? moveEvent.clientY : moveEvent.clientX) - startPointer;
+      const nextScroll = startScroll + (delta / travel) * scrollRange;
+
+      if (orientation === "y") {
+        host.scrollTop = nextScroll;
+      } else {
+        host.scrollLeft = nextScroll;
+      }
+      queueRunicScrollbarSync();
+    };
+
+    const onPointerUp = () => {
+      thumb.classList.remove("is-dragging");
+      thumb.releasePointerCapture(pointerId);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      queueRunicScrollbarSync();
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp, { once: true });
+  });
+}
+
+function syncRunicScrollbarAxis(
+  host: HTMLElement,
+  widgets: RunicScrollbarWidgets,
+  layerRect: DOMRect,
+  hostRect: DOMRect,
+  orientation: RunicScrollbarOrientation,
+) {
+  const bar = orientation === "y" ? widgets.y : widgets.x;
+  const thumb = orientation === "y" ? widgets.yThumb : widgets.xThumb;
+  const isVertical = orientation === "y";
+  const scrollSize = isVertical ? host.scrollHeight : host.scrollWidth;
+  const clientSize = isVertical ? host.clientHeight : host.clientWidth;
+  const scrollPos = isVertical ? host.scrollTop : host.scrollLeft;
+  const visible = clientSize > 0
+    && runicAxisIsScrollable(host, getComputedStyle(host), orientation);
+
+  bar.classList.toggle("is-visible", visible);
+  if (!visible) return;
+
+  const inset = 3;
+  const barThickness = 14;
+  const trackLength = Math.max(1, clientSize - inset * 2);
+  const thumbLength = Math.max(isVertical ? 44 : 52, Math.round((clientSize / scrollSize) * trackLength));
+  const scrollRange = Math.max(1, scrollSize - clientSize);
+  const thumbTravel = Math.max(1, trackLength - thumbLength);
+  const thumbOffset = Math.round((scrollPos / scrollRange) * thumbTravel);
+  const left = hostRect.left - layerRect.left;
+  const top = hostRect.top - layerRect.top;
+
+  if (isVertical) {
+    bar.style.transform = `translate(${Math.round(hostRect.right - layerRect.left - barThickness - 1)}px, ${Math.round(top)}px)`;
+    bar.style.width = `${barThickness}px`;
+    bar.style.height = `${Math.round(hostRect.height)}px`;
+    thumb.style.transform = `translate(0, ${inset + thumbOffset}px)`;
+    thumb.style.height = `${thumbLength}px`;
+    thumb.style.width = `${barThickness}px`;
+  } else {
+    bar.style.transform = `translate(${Math.round(left)}px, ${Math.round(hostRect.bottom - layerRect.top - barThickness - 1)}px)`;
+    bar.style.width = `${Math.round(hostRect.width)}px`;
+    bar.style.height = `${barThickness}px`;
+    thumb.style.transform = `translate(${inset + thumbOffset}px, 0)`;
+    thumb.style.width = `${thumbLength}px`;
+    thumb.style.height = `${barThickness}px`;
+  }
+}
+
+function syncRunicScrollbars() {
+  if (!runicScrollbarLayer) return;
+
+  const layerRect = runicScrollbarLayer.getBoundingClientRect();
+  const explicitHosts = Array.from(root!.querySelectorAll<HTMLElement>(RUNIC_SCROLL_HOST_SELECTOR));
+  const hosts = Array.from(new Set(explicitHosts)).filter((host) => {
+    const rect = host.getBoundingClientRect();
+    const style = getComputedStyle(host);
+    const hasOverflow = runicAxisIsScrollable(host, style, "y")
+      || runicAxisIsScrollable(host, style, "x");
+    return hasOverflow
+      && rect.width > 24
+      && rect.height > 24
+      && !host.closest(".hud-card.is-compact")
+      && style.display !== "none";
+  });
+  const liveHosts = new Set(hosts);
+
+  for (const [host, widgets] of runicScrollbars) {
+    if (!host.isConnected || !liveHosts.has(host)) {
+      widgets.x.remove();
+      widgets.y.remove();
+      runicScrollbars.delete(host);
+      host.classList.remove("runic-scroll-host");
+    }
+  }
+
+  for (const host of hosts) {
+    const widgets = ensureRunicScrollbar(host);
+    if (!widgets) continue;
+    const hostRect = host.getBoundingClientRect();
+    syncRunicScrollbarAxis(host, widgets, layerRect, hostRect, "y");
+    syncRunicScrollbarAxis(host, widgets, layerRect, hostRect, "x");
+  }
+}
+
+function queueRunicScrollbarSync() {
+  if (!runicScrollbarLayer) return;
+  if (runicScrollbarFrame) {
+    cancelAnimationFrame(runicScrollbarFrame);
+  }
+
+  runicScrollbarFrame = requestAnimationFrame(() => {
+    runicScrollbarFrame = 0;
+    syncRunicScrollbars();
+  });
+}
+
+window.addEventListener("resize", queueRunicScrollbarSync);
+
 if (!isListingPreviewWindow) {
   root.addEventListener(
     "scroll",
@@ -1342,6 +1646,7 @@ if (!isListingPreviewWindow) {
 function render() {
   if (isListingPreviewWindow) {
     panelElement!.innerHTML = renderListingPreviewWindow(hoveredListingPreview);
+    queueRunicScrollbarSync();
     return;
   }
 
@@ -1365,12 +1670,12 @@ function render() {
     "Ctrl+C scans items. Alt+D opens the latest trade search.";
 
   compactTitleElement!.textContent = compactTitleText(state.scanned_item);
+  compactRuntimeElement!.textContent = "";
   compactMetaElement!.textContent = compactMetaText(lastStatus);
-  compactIndicatorsElement!.innerHTML = "";
   compactRiskElement!.textContent = "";
   compactRiskElement!.removeAttribute("title");
   compactMetaElement!.classList.toggle("timer-running", campaignTimerRunning && campaignGuideAct > 0);
-  renderCampaignChecklist();
+  renderCompactTray();
 
   if (campaignGuideAct > 0 && compactTitleElement) {
     const text = compactTitleElement.textContent ?? "";
@@ -1398,6 +1703,7 @@ function render() {
   } else {
     feedbackState.lastCompactSignature = "";
     feedbackState.lastCompactSeverity = "none";
+    syncCompactIndicators([]);
   }
   if (compactStrip) {
     const hasMapDetail = mapCompactState ? compactLineHasMapDetail(mapCompactState) : false;
@@ -1406,12 +1712,14 @@ function render() {
     compactStrip.classList.toggle("needs-map-ocr", Boolean(mapCompactState && !hasMapDetail));
     compactStrip.classList.toggle("is-hideout", state.current_area?.area_type === "hideout");
     compactStrip.classList.toggle("is-campaign", campaignGuideAct > 0);
+    compactStrip.classList.toggle("is-temple", shouldUseTempleCompactLine());
+    compactStrip.classList.toggle("has-compact-tray", compactTrayIsExpanded());
     compactStrip.classList.toggle("is-pulsing", Boolean(mapCompactState?.shouldPulse));
     compactStrip.classList.toggle("is-compact-updated", Boolean(feedbackClass(feedbackState.compactLineUpdatedAt, "is-compact-updated")));
     compactStrip.classList.toggle("is-severity-changing", Boolean(feedbackClass(feedbackState.compactSeverityChangedAt, "is-severity-changing")));
     compactStrip.classList.toggle("is-warning-flash", Boolean(feedbackClass(feedbackState.compactWarningAt, "is-warning-flash", 1_100)));
     setCompactSeverityClass(compactStrip, mapCompactState?.severity ?? "none");
-    hudElement!.classList.toggle("compact-checklist-expanded", campaignExpanded && campaignGuideAct > 0);
+    hudElement!.classList.toggle("compact-checklist-expanded", compactTrayIsExpanded());
   }
 
   const difficultyBar = root?.querySelector<HTMLElement>(".compact-difficulty-bar");
@@ -1492,6 +1800,12 @@ function render() {
       void invoke("hide_listing_preview").catch((error) => pushStatus("preview", String(error)));
     }
 
+    if (activeTab === "notes") {
+      panelElement!.innerHTML = renderNotesPanel();
+      hoveredListingPreview = null;
+      void invoke("hide_listing_preview").catch((error) => pushStatus("preview", String(error)));
+    }
+
     if (activeTab === "atlas") {
       panelElement!.innerHTML = renderAtlasPanel();
       hoveredListingPreview = null;
@@ -1514,6 +1828,7 @@ function render() {
   hudElement?.classList.toggle("is-feedback-error", errorPulseActive);
 
   syncWindowLayout();
+  queueRunicScrollbarSync();
   if (compactMode) {
     queueCompactWindowHeightSync();
   }
@@ -1656,10 +1971,13 @@ function remapCampaignAct(raw: number): number {
   return 0;
 }
 
+function shouldUseTempleCompactLine() {
+  return activeTab === "temple" || templeLineModeAutoActive;
+}
+
 function compactTitleText(item: ScannedItem | null) {
-  if (activeTab === "temple") {
-    const summary = templeSummary(templeLayout);
-    return `Temple planner | ${summary.placed} rooms | ${summary.tier3} tier III`;
+  if (shouldUseTempleCompactLine()) {
+    return templeCompactTitle(templeLayout);
   }
 
   if (campaignGuideAct > 0) {
@@ -1699,12 +2017,11 @@ function compactTitleText(item: ScannedItem | null) {
 }
 
 function compactMetaText(status: string) {
-  if (activeTab === "temple") {
-    const selected = getTempleCellByKey(templeLayout, templeLayout.selectedCellKey);
-    if (selected && selected.roomId !== "empty") {
-      return `${TEMPLE_ROOMS[selected.roomId].name} | T${selected.tier} | ${selected.reachable ? "reachable" : "unlinked"}`;
-    }
-    return "Pick a room, then click a tile";
+  window.clearInterval(compactRuntimeHandle);
+  compactRuntimeHandle = 0;
+
+  if (shouldUseTempleCompactLine()) {
+    return templeCompactMeta(templeLayout);
   }
 
   if (campaignGuideAct > 0) {
@@ -1717,7 +2034,6 @@ function compactMetaText(status: string) {
   }
 
   if (state.current_area?.area_type === "map") {
-    window.clearInterval(compactRuntimeHandle);
     compactRuntimeHandle = window.setInterval(() => {
       if (state.current_area?.area_type === "map") {
         const line = atlasCompactLineState(
@@ -1747,34 +2063,145 @@ function compactMetaText(status: string) {
   return status;
 }
 
-function renderCampaignChecklist(): void {
-  const zone = findCurrentZoneInGuide();
+function compactTrayIsExpanded() {
+  return (campaignGuideAct > 0 && campaignExpanded) || (campaignGuideAct <= 0 && compactNotesExpanded);
+}
+
+function renderCompactTray(): void {
   if (!checklistElement) return;
 
-  if (campaignGuideAct <= 0) {
+  const notes = compactNotes(notesState);
+  if (compactNotesToggleElement) {
+    compactNotesToggleElement.hidden = notes.length === 0;
+    compactNotesToggleElement.innerHTML = notes.length
+      ? `<span class="compact-notes-bell" aria-hidden="true"></span><span class="compact-notes-count">${notes.length}</span>`
+      : "";
+    compactNotesToggleElement.setAttribute("aria-label", `${notes.length} pinned note${notes.length === 1 ? "" : "s"}`);
+    compactNotesToggleElement.classList.toggle("is-active", compactTrayMode === "notes" && compactTrayIsExpanded());
+  }
+
+  if (campaignGuideAct > 0) {
+    renderCampaignCompactTray(notes);
+    return;
+  }
+
+  if (!compactNotesExpanded || notes.length === 0) {
     checklistElement.innerHTML = "";
-    checklistElement.classList.remove("is-expanded");
+    checklistElement.classList.remove("is-expanded", "is-notes");
+    compactTrayMode = "campaign";
+    return;
+  }
+
+  checklistElement.innerHTML = renderCompactNotesTray(notes);
+  checklistElement.classList.add("is-expanded", "is-notes");
+}
+
+function renderCampaignCompactTray(notes: NoteTask[]) {
+  if (!checklistElement) return;
+  const zone = findCurrentZoneInGuide();
+  const showNotes = compactTrayMode === "notes" && notes.length > 0;
+
+  if (!campaignExpanded) {
+    checklistElement.innerHTML = "";
+    checklistElement.classList.remove("is-expanded", "is-notes");
+    return;
+  }
+
+  const header = `
+    <div class="compact-tray-header">
+      <button type="button" class="${!showNotes ? "is-active" : ""}" data-compact-tray-mode="campaign">Campaign</button>
+      ${notes.length ? `<button type="button" class="${showNotes ? "is-active" : ""}" data-compact-tray-mode="notes">Notes ${notes.length}</button>` : ""}
+    </div>
+  `;
+
+  if (showNotes) {
+    checklistElement.innerHTML = `${header}${renderCompactNotesTray(notes)}`;
+    checklistElement.classList.add("is-expanded", "is-notes");
     return;
   }
 
   if (!zone) {
-    checklistElement.classList.toggle("is-expanded", campaignExpanded);
+    checklistElement.innerHTML = `${header}<div class="compact-empty-row">No campaign checklist for this zone.</div>`;
+    checklistElement.classList.add("is-expanded");
+    checklistElement.classList.remove("is-notes");
     return;
   }
 
   const stepsHtml = zone.steps.map((step, i) => {
     const key = stepKey(campaignGuideAct, zone.name, i);
     const done = campaignCompletedSteps.has(key);
-    const tagLabels = step.tags.join(" · ");
     const loc = step.loc ? ` (${escapeHtml(step.loc)})` : "";
     const rewardHtml = step.reward
       ? ` <span class="reward-chip" style="color:${rewardColor(step.tags, step.reward)};border-color:${rewardColor(step.tags, step.reward)}">${escapeHtml(step.reward)}</span>`
       : "";
-    return `<div class="checklist-step${done ? " completed" : ""}" data-campaign-step-key="${key}">${done ? "☑" : "☐"} ${escapeHtml(step.text)}${loc}${rewardHtml}</div>`;
+    return `<div class="checklist-step${done ? " completed" : ""}" data-campaign-step-key="${key}">${done ? "✓" : "☐"} ${escapeHtml(step.text)}${loc}${rewardHtml}</div>`;
   }).join("");
 
-  checklistElement.innerHTML = stepsHtml;
-  checklistElement.classList.toggle("is-expanded", campaignExpanded);
+  checklistElement.innerHTML = `${header}${stepsHtml}`;
+  checklistElement.classList.add("is-expanded");
+  checklistElement.classList.remove("is-notes");
+}
+
+function renderCompactNotesList(notes: NoteTask[]) {
+  if (!notes.length) {
+    return `<div class="compact-empty-row">No pinned or due notes.</div>`;
+  }
+
+  return `
+    <div class="compact-note-list">
+      ${notes.map((task) => {
+        const due = dueLabel(task);
+        const checklist = task.items.length
+          ? `<small>${task.items.filter((item) => item.completed).length}/${task.items.length} checked</small>`
+          : "";
+        return `
+          <div class="compact-note-row${task.completed ? " completed" : ""}">
+            <button type="button" data-note-toggle="${escapeAttribute(task.id)}">${task.completed ? "✓" : "☐"}</button>
+            <span>${escapeHtml(task.title)}</span>
+            ${due ? `<strong>${escapeHtml(due)}</strong>` : ""}
+            ${checklist}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderCompactNotesTray(notes: NoteTask[]) {
+  if (!notes.length) {
+    return `<div class="compact-empty-row">No pinned or due notes.</div>`;
+  }
+
+  return `
+    <div class="compact-note-list">
+      ${notes.map((task) => {
+        const due = dueLabel(task);
+        const checkedCount = task.items.filter((item) => item.completed).length;
+        const progress = task.items.length ? `<small>${checkedCount}/${task.items.length}</small>` : "";
+        const checklist = task.items.length
+          ? `<div class="compact-note-items">${task.items.map((item) =>
+            `<button type="button" class="compact-note-check${item.completed ? " is-complete" : ""}" data-note-check="${escapeAttribute(task.id)}" data-note-check-item="${escapeAttribute(item.id)}">
+              <span aria-hidden="true"></span>${escapeHtml(item.text)}
+            </button>`,
+          ).join("")}</div>`
+          : "";
+        const marker = task.items.length
+          ? `<span class="compact-note-kind">LIST</span>`
+          : `<button type="button" data-note-toggle="${escapeAttribute(task.id)}" aria-label="Mark note complete">${task.completed ? "Done" : ""}</button>`;
+        return `
+          <div class="compact-note-entry${task.completed ? " completed" : ""}">
+            <div class="compact-note-row">
+              ${marker}
+              <span class="compact-note-title">${escapeHtml(task.title)}</span>
+              ${due ? `<strong>${escapeHtml(due)}</strong>` : ""}
+              ${progress}
+            </div>
+            ${checklist}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
 }
 
 function compactMapMetaText(area: CurrentAreaInfo) {
@@ -1783,16 +2210,25 @@ function compactMapMetaText(area: CurrentAreaInfo) {
 }
 
 function applyCompactMapLine(line: AtlasCompactLineState, area: CurrentAreaInfo) {
-  if (!compactTitleElement || !compactMetaElement || !compactIndicatorsElement || !compactRiskElement) return;
+  if (!compactTitleElement || !compactRuntimeElement || !compactMetaElement || !compactIndicatorsElement || !compactRiskElement) return;
   compactTitleElement.textContent = area.name || "Map";
+  compactRuntimeElement.textContent = line.runtimeLabel;
   compactMetaElement.textContent = line.text;
-  compactIndicatorsElement.innerHTML = line.indicators.map(renderCompactIndicator).join("");
+  syncCompactIndicators(line.indicators);
   compactRiskElement.textContent = line.riskReason ? `Risk: ${line.riskReason}` : "";
   if (line.riskDetail) {
     compactRiskElement.title = line.riskDetail;
   } else {
     compactRiskElement.removeAttribute("title");
   }
+}
+
+function syncCompactIndicators(indicators: AtlasCompactIndicator[]) {
+  if (!compactIndicatorsElement) return;
+  const signature = compactIndicatorSignature(indicators);
+  if (compactIndicatorsElement.dataset.signature === signature) return;
+  compactIndicatorsElement.dataset.signature = signature;
+  compactIndicatorsElement.innerHTML = indicators.map(renderCompactIndicator).join("");
 }
 
 function compactLineHasMapDetail(line: AtlasCompactLineState) {
@@ -4050,6 +4486,160 @@ function formatZoneTime(ms: number) {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+function renderNotesPanel() {
+  const filters: NotesFilter[] = ["pinned", "today", "scheduled", "links", "all"];
+  const visible = visibleNotesForFilter(notesState, activeNotesFilter);
+  const compactCount = compactNotes(notesState).length;
+  const filterButtons = filters.map((filter) => {
+    const label = noteFilterLabel(filter);
+    const count = visibleNotesForFilter(notesState, filter).length;
+    return `<button type="button" class="${activeNotesFilter === filter ? "is-active" : ""}" data-notes-filter="${filter}">
+      <span>${label}</span><strong>${count}</strong>
+    </button>`;
+  }).join("");
+
+  const rows = visible.length
+    ? visible.map(renderNoteCardV2).join("")
+    : `<div class="notes-empty-state">
+        <p class="section-label">${escapeHtml(noteFilterLabel(activeNotesFilter))}</p>
+        <h3>No notes here yet.</h3>
+        <p>Add a link, checklist, or reminder. Pin important ones to surface them under line mode.</p>
+      </div>`;
+
+  return `
+    <section class="notes-panel-shell">
+      <header class="notes-hero">
+        <div>
+          <p class="section-label">Reliquary Notes</p>
+          <h2>Reminders, links, and quick checklists</h2>
+          <p>Pinned and due items can surface below line mode without crowding the main overlay.</p>
+        </div>
+        <div class="notes-hero-meter">
+          <strong>${compactCount}</strong>
+          <span>line pins</span>
+        </div>
+      </header>
+      <div class="notes-layout">
+        <aside class="notes-sidebar">
+          <nav class="notes-filter-list" aria-label="Notes filters">${filterButtons}</nav>
+          <div class="notes-create-card">
+            <p class="section-label">Quick Add</p>
+            <input type="text" data-note-title placeholder="Task, link, or reminder..." maxlength="120" />
+            <input type="url" data-note-url placeholder="Optional link" maxlength="240" />
+            <input type="datetime-local" data-note-due />
+            <textarea data-note-checklist rows="4" placeholder="Checklist lines, one per row"></textarea>
+            <label class="notes-pin-row">
+              <input type="checkbox" data-note-pin />
+              <span class="notes-pin-box" aria-hidden="true"></span>
+              <span>Pin under line mode</span>
+            </label>
+            <button type="button" class="notes-add-button" data-note-add>Add Note</button>
+          </div>
+        </aside>
+        <div class="notes-list" data-notes-list>${rows}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderNoteCard(task: NoteTask) {
+  const due = dueLabel(task);
+  const dueHtml = due ? `<span class="note-due">${escapeHtml(due)}</span>` : "";
+  const linkHtml = task.url
+    ? `<button type="button" class="note-open-link" data-note-open="${escapeAttribute(task.id)}">Open link</button>`
+    : "";
+  const checklist = task.items.length
+    ? `<div class="note-checklist">${task.items.map((item) =>
+      `<button type="button" class="note-check-item${item.completed ? " is-complete" : ""}" data-note-check="${escapeAttribute(task.id)}" data-note-check-item="${escapeAttribute(item.id)}">
+        <span>${item.completed ? "✓" : ""}</span>${escapeHtml(item.text)}
+      </button>`,
+    ).join("")}</div>`
+    : "";
+
+  return `
+    <article class="note-card${task.completed ? " is-complete" : ""}${task.pinned ? " is-pinned" : ""}">
+      <div class="note-card-main">
+        <button type="button" class="note-complete-toggle" data-note-toggle="${escapeHtml(task.id)}" aria-label="Toggle note">${task.completed ? "✓" : ""}</button>
+        <div class="note-card-copy">
+          <h3>${escapeHtml(task.title)}</h3>
+          <div class="note-card-meta">
+            ${task.pinned ? "<span>Pinned</span>" : ""}
+            ${dueHtml}
+            ${task.url ? "<span>Link</span>" : ""}
+            ${task.items.length ? `<span>${task.items.filter((item) => item.completed).length}/${task.items.length} checked</span>` : ""}
+          </div>
+        </div>
+        <div class="note-card-actions">
+          <button type="button" data-note-pin-toggle="${escapeHtml(task.id)}">${task.pinned ? "Unpin" : "Pin"}</button>
+          ${linkHtml}
+          <button type="button" class="danger" data-note-delete="${escapeHtml(task.id)}">Delete</button>
+        </div>
+      </div>
+      ${checklist}
+    </article>
+  `;
+}
+
+function renderNoteCardV2(task: NoteTask) {
+  const due = dueLabel(task);
+  const hasChecklist = task.items.length > 0;
+  const checkedCount = task.items.filter((item) => item.completed).length;
+  const dueHtml = due ? `<span class="note-due">${escapeHtml(due)}</span>` : "";
+  const linkHtml = task.url
+    ? `<button type="button" class="note-open-link" data-note-open="${escapeAttribute(task.id)}">Open link</button>`
+    : "";
+  const checklist = hasChecklist
+    ? `<div class="note-checklist">${task.items.map((item) =>
+      `<button type="button" class="note-check-item${item.completed ? " is-complete" : ""}" data-note-check="${escapeAttribute(task.id)}" data-note-check-item="${escapeAttribute(item.id)}">
+        <span>${item.completed ? "Done" : ""}</span>${escapeHtml(item.text)}
+      </button>`,
+    ).join("")}</div>`
+    : "";
+  const leadingControl = hasChecklist
+    ? `<span class="note-kind-glyph" aria-label="Checklist progress">${checkedCount}/${task.items.length}</span>`
+    : `<button type="button" class="note-complete-toggle" data-note-toggle="${escapeAttribute(task.id)}" aria-label="Toggle note">${task.completed ? "Done" : ""}</button>`;
+
+  return `
+    <article class="note-card${task.completed ? " is-complete" : ""}${task.pinned ? " is-pinned" : ""}">
+      <div class="note-card-main">
+        ${leadingControl}
+        <div class="note-card-copy">
+          <h3>${escapeHtml(task.title)}</h3>
+          <div class="note-card-meta">
+            ${task.pinned ? "<span>Pinned</span>" : ""}
+            ${dueHtml}
+            ${task.url ? "<span>Link</span>" : ""}
+            ${hasChecklist ? `<span>${checkedCount}/${task.items.length} checked</span>` : ""}
+          </div>
+        </div>
+        <div class="note-card-actions">
+          <button type="button" data-note-pin-toggle="${escapeAttribute(task.id)}">${task.pinned ? "Unpin" : "Pin"}</button>
+          ${linkHtml}
+          <button type="button" class="danger" data-note-delete="${escapeAttribute(task.id)}">Delete</button>
+        </div>
+      </div>
+      ${checklist}
+    </article>
+  `;
+}
+
+function noteFilterLabel(filter: NotesFilter) {
+  const labels: Record<NotesFilter, string> = {
+    pinned: "Pinned",
+    today: "Today",
+    scheduled: "Scheduled",
+    links: "Links",
+    all: "All",
+  };
+  return labels[filter];
+}
+
+function parseNoteDueInput(value: string) {
+  if (!value.trim()) return null;
+  const parsed = new Date(value).getTime();
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 function renderDataPanel() {
   const sourceTruth = state.source_truth_snapshot;
   const worldAreas = state.world_area_status;
@@ -5477,6 +6067,7 @@ function syncWindowLayout() {
 }
 
 function syncCompactWindowHeight() {
+  if (!compactMode) return;
   const strip = root?.querySelector<HTMLElement>(".compact-strip");
   if (!strip) return;
   const height = strip.getBoundingClientRect().height;
@@ -5486,6 +6077,7 @@ function syncCompactWindowHeight() {
 }
 
 function queueCompactWindowHeightSync() {
+  if (!compactMode) return;
   if (compactHeightFrame) {
     cancelAnimationFrame(compactHeightFrame);
   }
@@ -5674,6 +6266,8 @@ if (!isListingPreviewWindow && leagueElement) {
     const campaignResetButton = target.closest<HTMLButtonElement>("[data-campaign-reset]");
     const compactMetaClick = target.closest<HTMLElement>("[data-compact-meta]");
     const compactTitleClick = target.closest<HTMLElement>("[data-compact-title]");
+    const compactNotesToggle = target.closest<HTMLButtonElement>("[data-compact-notes-toggle]");
+    const compactTrayModeButton = target.closest<HTMLButtonElement>("[data-compact-tray-mode]");
     const templeRoomButton = target.closest<HTMLButtonElement>("[data-temple-room]");
     const templeCellButton = target.closest<HTMLButtonElement>("[data-temple-cell]");
     const templeClearButton = target.closest<HTMLButtonElement>("[data-temple-clear]");
@@ -5694,6 +6288,13 @@ if (!isListingPreviewWindow && leagueElement) {
     const profileReimportButton = target.closest<HTMLButtonElement>("[data-profile-reimport]");
     const atlasFocusButton = target.closest<HTMLButtonElement>("[data-atlas-focus]");
     const atlasFocusResetButton = target.closest<HTMLButtonElement>("[data-atlas-focus-reset]");
+    const notesFilterButton = target.closest<HTMLButtonElement>("[data-notes-filter]");
+    const noteAddButton = target.closest<HTMLButtonElement>("[data-note-add]");
+    const noteToggleButton = target.closest<HTMLButtonElement>("[data-note-toggle]");
+    const notePinButton = target.closest<HTMLButtonElement>("[data-note-pin-toggle]");
+    const noteDeleteButton = target.closest<HTMLButtonElement>("[data-note-delete]");
+    const noteOpenButton = target.closest<HTMLButtonElement>("[data-note-open]");
+    const noteChecklistButton = target.closest<HTMLButtonElement>("[data-note-check][data-note-check-item]");
 
     const atlasSectionButton = target.closest<HTMLButtonElement>("[data-atlas-section]");
     if (atlasSectionButton?.dataset.atlasSection) {
@@ -5716,6 +6317,82 @@ if (!isListingPreviewWindow && leagueElement) {
       });
       saveAtlasFocusState();
       render();
+      return;
+    }
+
+    if (notesFilterButton?.dataset.notesFilter) {
+      activeNotesFilter = notesFilterButton.dataset.notesFilter as NotesFilter;
+      render();
+      return;
+    }
+
+    if (noteAddButton) {
+      const titleInput = root.querySelector<HTMLInputElement>("[data-note-title]");
+      const urlInput = root.querySelector<HTMLInputElement>("[data-note-url]");
+      const dueInput = root.querySelector<HTMLInputElement>("[data-note-due]");
+      const checklistInput = root.querySelector<HTMLTextAreaElement>("[data-note-checklist]");
+      const pinInput = root.querySelector<HTMLInputElement>("[data-note-pin]");
+      const task = createNoteTask({
+        title: titleInput?.value ?? "",
+        url: urlInput?.value ?? "",
+        dueAtEpochMs: parseNoteDueInput(dueInput?.value ?? ""),
+        pinned: Boolean(pinInput?.checked),
+        checklistText: checklistInput?.value ?? "",
+      });
+      if (!task) {
+        pushStatus("notes", "Add a title before saving a note.");
+        return;
+      }
+      notesState = addNoteTask(notesState, task);
+      activeNotesFilter = task.pinned ? "pinned" : "all";
+      saveNotesState();
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (noteToggleButton?.dataset.noteToggle) {
+      notesState = toggleNoteTask(notesState, noteToggleButton.dataset.noteToggle);
+      saveNotesState();
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (notePinButton?.dataset.notePinToggle) {
+      const id = notePinButton.dataset.notePinToggle;
+      const wasPinned = notesState.tasks.find((task) => task.id === id)?.pinned ?? false;
+      notesState = toggleNotePinned(notesState, id);
+      if (wasPinned && activeNotesFilter === "pinned") {
+        activeNotesFilter = "all";
+      }
+      saveNotesState();
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (noteDeleteButton?.dataset.noteDelete) {
+      notesState = deleteNoteTask(notesState, noteDeleteButton.dataset.noteDelete);
+      saveNotesState();
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (noteOpenButton?.dataset.noteOpen) {
+      const note = notesState.tasks.find((task) => task.id === noteOpenButton.dataset.noteOpen);
+      if (note?.url) {
+        window.open(note.url, "_blank", "noopener,noreferrer");
+      }
+      return;
+    }
+
+    if (noteChecklistButton?.dataset.noteCheck && noteChecklistButton.dataset.noteCheckItem) {
+      notesState = toggleChecklistItem(notesState, noteChecklistButton.dataset.noteCheck, noteChecklistButton.dataset.noteCheckItem);
+      saveNotesState();
+      render();
+      queueCompactWindowHeightSync();
       return;
     }
 
@@ -6093,7 +6770,11 @@ if (!isListingPreviewWindow && leagueElement) {
     }
 
     if (compactButton) {
+      const openingFromCompact = compactMode;
       compactMode = !compactMode;
+      if (openingFromCompact && templeLineModeAutoActive) {
+        activeTab = "temple";
+      }
       render();
       return;
     }
@@ -6151,6 +6832,42 @@ if (!isListingPreviewWindow && leagueElement) {
 
     if (compactTitleClick && campaignGuideAct > 0) {
       campaignExpanded = !campaignExpanded;
+      if (campaignExpanded && compactTrayMode !== "notes") {
+        compactTrayMode = "campaign";
+      }
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (compactNotesToggle) {
+      if (campaignGuideAct > 0) {
+        if (compactTrayMode === "notes" && campaignExpanded) {
+          campaignExpanded = false;
+          compactTrayMode = "campaign";
+        } else {
+          campaignExpanded = true;
+          compactTrayMode = "notes";
+        }
+      } else {
+        compactNotesExpanded = !compactNotesExpanded;
+        compactTrayMode = "notes";
+      }
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if (compactTrayModeButton?.dataset.compactTrayMode) {
+      compactTrayMode = compactTrayModeButton.dataset.compactTrayMode as "campaign" | "notes";
+      render();
+      queueCompactWindowHeightSync();
+      return;
+    }
+
+    if ((compactTitleClick || compactMetaClick) && compactNotes(notesState).length > 0 && campaignGuideAct <= 0) {
+      compactNotesExpanded = !compactNotesExpanded;
+      compactTrayMode = "notes";
       render();
       queueCompactWindowHeightSync();
       return;
@@ -6551,6 +7268,14 @@ if (!isListingPreviewWindow && leagueElement) {
     const eventTime = event.payload.entered_at_epoch_ms;
     const eventAgeMs = Date.now() - eventTime;
     const isReplay = eventAgeMs > 10_000;
+
+    if (!isReplay && isVaalRuinsAreaName(event.payload.name)) {
+      templeLineModeAutoActive = true;
+      activeTab = "temple";
+      compactMode = true;
+    } else if (!isReplay && isAtziriTempleAreaName(event.payload.name)) {
+      templeLineModeAutoActive = false;
+    }
 
     if (
       !isReplay &&

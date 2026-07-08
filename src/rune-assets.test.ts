@@ -8,6 +8,7 @@ describe("TAB_RUNE_ASSETS", () => {
       "scan",
       "trade",
       "campaign",
+      "notes",
       "atlas",
       "data",
       "temple",
@@ -18,11 +19,12 @@ describe("TAB_RUNE_ASSETS", () => {
       "SK",
       "TR",
       "KM",
+      "NT",
       "AT",
       "DT",
       "TM",
       "ST",
     ]);
-    expect(new Set(Object.values(TAB_RUNE_ASSETS).map((entry) => entry.url)).size).toBe(8);
+    expect(new Set(Object.values(TAB_RUNE_ASSETS).map((entry) => entry.url)).size).toBe(9);
   });
 });

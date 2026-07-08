@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="22" viewBox="0 0 24 22" fill="none">
+  <defs>
+    <linearGradient id="trackBg" x1="0" y1="0" x2="0" y2="22">
+      <stop offset="0" stop-color="#050505"/>
+      <stop offset=".5" stop-color="#171411"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="24" y2="22">
+      <stop offset="0" stop-color="#826a4c"/>
+      <stop offset=".35" stop-color="#443323"/>
+      <stop offset=".7" stop-color="#211810"/>
+      <stop offset="1" stop-color="#6b5037"/>
+    </linearGradient>
+  </defs>
+  <rect x="-1" y=".5" width="26" height="21" ry="10.5" fill="url(#trackBg)"/>
+  <path d="M-1 4h26M-1 18h26" stroke="url(#edge)" stroke-width="1.35"/>
+  <rect x="-1" y="5" width="26" height="12" ry="6" fill="#0b0a09"/>
+  <path d="M-1 6h26M-1 16h26" stroke="#201812" stroke-width=".9"/>
+  <path d="M-2 11h28" stroke="#4f3d29" stroke-width="1" stroke-linecap="square"/>
+  <path d="M5.5 11h13M11.5 6.75 17.5 11l-6 4.25M7.5 6.75 1.5 11l6 4.25" stroke="#7d613e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 2.5v4M12 15.5v4" stroke="#5a432c" stroke-width="1.1"/>
+</svg>

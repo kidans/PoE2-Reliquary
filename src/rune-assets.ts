@@ -3,6 +3,7 @@ export const TAB_RUNE_ASSETS = {
   scan: { pair: "SK", url: "/runic/runes/tabs/scan-sk.svg" },
   trade: { pair: "TR", url: "/runic/runes/tabs/trade-tr.svg" },
   campaign: { pair: "KM", url: "/runic/runes/tabs/campaign-km.svg" },
+  notes: { pair: "NT", url: "/runic/runes/tabs/notes-nt.svg" },
   atlas: { pair: "AT", url: "/runic/runes/tabs/atlas-at.svg" },
   data: { pair: "DT", url: "/runic/runes/tabs/data-dt.svg" },
   temple: { pair: "TM", url: "/runic/runes/tabs/temple-tm.svg" },

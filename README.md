@@ -6,7 +6,7 @@ It runs as a transparent, always-on-top overlay using Tauri v2, with a Rust back
 
 Reliquary is local-first. It does not use OAuth, does not track personal data, and keeps user-specific settings and progress on your own machine. It only fetches current game data from trusted Path of Exile sources.
 
-Current release: **v0.1.5**.
+Current release: **v0.1.6**.
 
 ---
 
@@ -19,6 +19,8 @@ Reliquary now uses a darker Nordic runic visual language built specifically for 
 The theme only changes Reliquary's interface chrome. Path of Exile item art, currencies, rarity banners, class portraits, map imagery, and Temple room icons always keep their original pixels and colors.
 
 Motion is intentionally selective. GSAP powers card and tab focus, cancellable panel transitions, cursor-aware aura lighting, and small control responses in the full overlay. Compact mode, hotkeys, OCR, marketplace requests, and parsing remain outside the animation runtime. Windows reduced-motion preferences disable the presentation layer automatically.
+
+The custom Nordic scrollbar is now app-owned rather than the native WebView bar. It only appears on real scroll surfaces, so cards no longer grow decorative rails for tiny one-pixel layout overflow.
 
 ### Quick Price Check Beta
 
@@ -72,7 +74,15 @@ Reliquary includes a full Incursion Temple planner for the Temple of Atzoatl mec
 
 You can place rooms on a 9x9 isometric grid, manage room types and tiers, track adjacency requirements, plan Generator power routing, inspect room hover details, simulate destabilization, and save layouts locally. It supports all 21 room types, including special mechanics such as Spymaster medallions, Sacrificial Chamber upgrades, Architect placement, effect modifiers, and diminishing returns.
 
+When the game enters Vaal Ruins, compact mode can automatically switch into the Temple planner strip so the route summary stays visible until you enter the Temple itself.
+
 ![Incursion Temple Planner](public/readme/Temple.png)
+
+### Notes
+
+The Notes tab adds a small local reminder board for links, checklists, and pinned tasks. Pinned or due notes can surface below line mode as a compact notification tray, useful for build reminders, shopping lists, or campaign/map chores without leaving the overlay.
+
+Notes are stored locally and do not sync to any external account.
 
 ### Settings
 
@@ -83,6 +93,10 @@ Hotkeys for scanning item metadata, scanning waystone metadata, and opening trad
 Discord Rich Presence is enabled by default and can be turned off in Settings. It can show the imported character name, level, class artwork, current campaign area, hideout, or map, elapsed area time, and confirmed OCR mechanics. Discord login and OAuth are not required; the integration talks only to the locally running Discord client.
 
 ![Settings](public/readme/Settings.png)
+
+### Game Lifecycle
+
+Reliquary watches for the real Path of Exile 2 process at a low cadence. When PoE2 closes, the overlay clears its foreground UI and idles instead of continuing to publish stale Discord Rich Presence. When PoE2 starts again, Reliquary restores itself and resumes normal overlay behavior.
 
 ---
 

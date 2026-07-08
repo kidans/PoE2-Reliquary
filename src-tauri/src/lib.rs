@@ -24,7 +24,11 @@ use tauri::{
 use thiserror::Error;
 use tokio::sync::{mpsc, Mutex};
 #[cfg(target_os = "windows")]
-use windows_sys::Win32::Foundation::{HWND, RECT};
+use windows_sys::Win32::Foundation::{CloseHandle, HWND, RECT};
+#[cfg(target_os = "windows")]
+use windows_sys::Win32::System::Threading::{
+    OpenProcess, QueryFullProcessImageNameW, PROCESS_QUERY_LIMITED_INFORMATION,
+};
 #[cfg(target_os = "windows")]
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GetForegroundWindow, GetWindowRect, GetWindowTextLengthW, GetWindowTextW,
@@ -102,6 +106,10 @@ static LISTING_PREVIEW_VISIBLE: AtomicBool = AtomicBool::new(false);
 static LISTING_PREVIEW_SHOWN_AT_MS: AtomicU64 = AtomicU64::new(0);
 static CLIPBOARD_CAPTURE_ACTIVE: AtomicBool = AtomicBool::new(false);
 static SIMULATING_INPUT: AtomicBool = AtomicBool::new(false);
+static POE_RUNTIME_ACTIVE: AtomicBool = AtomicBool::new(false);
+const POE_LIFECYCLE_MISSES_BEFORE_SUSPEND: u8 = 2;
+const POE_PROCESS_ACTIVE_POLL_INTERVAL: Duration = Duration::from_secs(3);
+const POE_PROCESS_DORMANT_POLL_INTERVAL: Duration = Duration::from_secs(12);
 const REPOE_WORLD_AREAS_URL: &str = "https://repoe-fork.github.io/poe2/world_areas.min.json";
 const REPOE_WORLD_AREAS_CACHE_TTL: Duration = Duration::from_secs(30 * 60);
 const PROFILE_STATE_VERSION: u32 = 1;
@@ -109,6 +117,52 @@ const PROFILE_STATE_FILE: &str = "profile-state.json";
 const SNAP_MARGIN: f64 = 8.0;
 const FULL_SNAP_LEFT: f64 = 0.0;
 const FULL_SNAP_TOP_RATIO: f64 = 0.09;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PoeLifecycleState {
+    Waiting,
+    Active,
+    Suspended,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PoeLifecycleAction {
+    Suspend,
+    Resume,
+}
+
+fn advance_poe_lifecycle(
+    state: &mut PoeLifecycleState,
+    consecutive_misses: &mut u8,
+    is_running: bool,
+) -> Option<PoeLifecycleAction> {
+    if is_running {
+        *consecutive_misses = 0;
+        if *state != PoeLifecycleState::Active {
+            *state = PoeLifecycleState::Active;
+            return Some(PoeLifecycleAction::Resume);
+        }
+        return None;
+    }
+
+    match state {
+        PoeLifecycleState::Waiting => {
+            *state = PoeLifecycleState::Suspended;
+            *consecutive_misses = 0;
+            Some(PoeLifecycleAction::Suspend)
+        }
+        PoeLifecycleState::Active => {
+            *consecutive_misses = consecutive_misses.saturating_add(1);
+            if *consecutive_misses < POE_LIFECYCLE_MISSES_BEFORE_SUSPEND {
+                return None;
+            }
+            *state = PoeLifecycleState::Suspended;
+            *consecutive_misses = 0;
+            Some(PoeLifecycleAction::Suspend)
+        }
+        PoeLifecycleState::Suspended => None,
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CurrentAreaInfo {
@@ -1596,6 +1650,9 @@ async fn set_discord_presence_enabled(
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if !POE_RUNTIME_ACTIVE.load(Ordering::SeqCst) {
+                return;
+            }
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.show();
                 let _ = window.unminimize();
@@ -1663,9 +1720,10 @@ pub fn run() {
                         None => return,
                     };
                     match event.id.as_ref() {
-                        "show" => {
+                        "show" if POE_RUNTIME_ACTIVE.load(Ordering::SeqCst) => {
                             let _ = window.show();
                         }
+                        "show" => {}
                         "hide" => {
                             let _ = window.hide();
                         }
@@ -2117,6 +2175,17 @@ fn spawn_window_attachment_worker(app_handle: tauri::AppHandle) {
         let mut last_visible = None;
 
         loop {
+            if !POE_RUNTIME_ACTIVE.load(Ordering::SeqCst) {
+                if last_visible != Some(false) {
+                    if let Some(window) = app_handle.get_webview_window("main") {
+                        let _ = window.hide();
+                    }
+                    last_visible = Some(false);
+                }
+                tokio::time::sleep(POE_PROCESS_DORMANT_POLL_INTERVAL).await;
+                continue;
+            }
+
             let should_show = active_window_allows_overlay_visibility();
 
             if last_visible != Some(should_show) {
@@ -2137,25 +2206,75 @@ fn spawn_window_attachment_worker(app_handle: tauri::AppHandle) {
 
 fn spawn_poe_process_lifecycle_worker(app_handle: tauri::AppHandle) {
     tauri::async_runtime::spawn(async move {
-        let mut has_seen_poe = false;
+        let state = app_handle.state::<SharedAppState>().inner().clone();
+        let mut lifecycle_state = PoeLifecycleState::Waiting;
+        let mut consecutive_misses = 0;
 
         loop {
             let is_running = poe_process_running_for_lifecycle();
-            has_seen_poe = has_seen_poe || is_running;
+            if let Some(action) =
+                advance_poe_lifecycle(&mut lifecycle_state, &mut consecutive_misses, is_running)
+            {
+                match action {
+                    PoeLifecycleAction::Suspend => {
+                        POE_RUNTIME_ACTIVE.store(false, Ordering::SeqCst);
+                        {
+                            let mut locked_state = state.lock().await;
+                            locked_state.current_listing_preview = None;
+                        }
+                        LISTING_PREVIEW_VISIBLE.store(false, Ordering::SeqCst);
+                        LISTING_PREVIEW_SHOWN_AT_MS.store(0, Ordering::SeqCst);
 
-            if should_exit_after_poe_lost(has_seen_poe, is_running) {
-                emit_worker_status(
-                    &app_handle,
-                    "lifecycle",
-                    "Path of Exile closed; shutting down Reliquary".to_string(),
-                );
-                let service = app_handle.state::<discord_presence::DiscordPresenceService>();
-                service.set_enabled(false);
-                app_handle.exit(0);
-                return;
+                        if let Some(preview_window) =
+                            app_handle.get_webview_window(LISTING_PREVIEW_WINDOW_LABEL)
+                        {
+                            let _ = app_handle.emit_to(
+                                LISTING_PREVIEW_WINDOW_LABEL,
+                                "preview://listing-cleared",
+                                (),
+                            );
+                            let _ = preview_window.hide();
+                        }
+                        if let Some(window) = app_handle.get_webview_window("main") {
+                            let _ = window.hide();
+                        }
+
+                        let service =
+                            app_handle.state::<discord_presence::DiscordPresenceService>();
+                        service.set_runtime_active(false);
+                        emit_worker_status(
+                            &app_handle,
+                            "lifecycle",
+                            "Path of Exile 2 is not running; Reliquary is suspended in the system tray"
+                                .to_string(),
+                        );
+                    }
+                    PoeLifecycleAction::Resume => {
+                        POE_RUNTIME_ACTIVE.store(true, Ordering::SeqCst);
+                        let service =
+                            app_handle.state::<discord_presence::DiscordPresenceService>();
+                        service.set_runtime_active(true);
+
+                        if let Some(window) = app_handle.get_webview_window("main") {
+                            let _ = window.set_always_on_top(true);
+                            let _ = window.unminimize();
+                            let _ = window.show();
+                        }
+                        emit_worker_status(
+                            &app_handle,
+                            "lifecycle",
+                            "Path of Exile 2 detected; Reliquary resumed".to_string(),
+                        );
+                    }
+                }
             }
 
-            tokio::time::sleep(Duration::from_secs(3)).await;
+            let interval = if lifecycle_state == PoeLifecycleState::Active {
+                POE_PROCESS_ACTIVE_POLL_INTERVAL
+            } else {
+                POE_PROCESS_DORMANT_POLL_INTERVAL
+            };
+            tokio::time::sleep(interval).await;
         }
     });
 }
@@ -2607,6 +2726,9 @@ fn handle_global_input_event(
             if SIMULATING_INPUT.load(Ordering::SeqCst) {
                 return;
             }
+            if !POE_RUNTIME_ACTIVE.load(Ordering::SeqCst) {
+                return;
+            }
 
             let hotkeys = hotkey_config_snapshot();
             let Some(action) = configured_hotkey_action(
@@ -3008,23 +3130,77 @@ mod poe_process_lifecycle_tests {
     use super::*;
 
     #[test]
-    fn recognizes_path_of_exile_process_names() {
-        assert!(is_poe_process_name("PathOfExileSteam.exe"));
-        assert!(is_poe_process_name("PathOfExile.exe"));
-        assert!(is_poe_process_name("PathOfExile_x64Steam.exe"));
-        assert!(is_poe_process_name("PathOfExile2Steam.exe"));
+    fn recognizes_only_verified_path_of_exile_2_processes() {
+        assert!(is_poe2_process(
+            "PathOfExileSteam.exe",
+            Some(r"G:\Steam\steamapps\common\Path of Exile 2\PathOfExileSteam.exe")
+        ));
+        assert!(is_poe2_process(
+            "PathOfExile.exe",
+            Some(r"C:\Games\Path of Exile 2\PathOfExile.exe")
+        ));
+        assert!(is_poe2_process("PathOfExile2Steam.exe", None));
 
-        assert!(!is_poe_process_name("Reliquary.exe"));
-        assert!(!is_poe_process_name("PathOfBuilding.exe"));
-        assert!(!is_poe_process_name("pathofexile-notes.txt"));
+        assert!(!is_poe2_process(
+            "PathOfExileSteam.exe",
+            Some(r"G:\Steam\steamapps\common\Path of Exile\PathOfExileSteam.exe")
+        ));
+        assert!(!is_poe2_process("PathOfExileSteam.exe", None));
+        assert!(!is_poe2_process("Reliquary.exe", None));
+        assert!(!is_poe2_process("PathOfBuilding.exe", None));
+        assert!(!is_poe2_process("pathofexile-notes.txt", None));
     }
 
     #[test]
-    fn exits_only_after_poe_was_seen_once() {
-        assert!(!should_exit_after_poe_lost(false, false));
-        assert!(!should_exit_after_poe_lost(false, true));
-        assert!(!should_exit_after_poe_lost(true, true));
-        assert!(should_exit_after_poe_lost(true, false));
+    fn process_cache_uses_a_slow_absent_probe() {
+        assert_eq!(poe_process_cache_ttl(true), Duration::from_secs(3));
+        assert_eq!(poe_process_cache_ttl(false), Duration::from_secs(12));
+    }
+
+    #[test]
+    fn absent_startup_enters_suspended_mode() {
+        let mut state = PoeLifecycleState::Waiting;
+        let mut misses = 0;
+
+        assert_eq!(
+            advance_poe_lifecycle(&mut state, &mut misses, false),
+            Some(PoeLifecycleAction::Suspend)
+        );
+        assert_eq!(state, PoeLifecycleState::Suspended);
+        assert_eq!(misses, 0);
+    }
+
+    #[test]
+    fn active_session_requires_two_misses_before_suspending() {
+        let mut state = PoeLifecycleState::Active;
+        let mut misses = 0;
+
+        assert_eq!(advance_poe_lifecycle(&mut state, &mut misses, false), None);
+        assert_eq!(state, PoeLifecycleState::Active);
+        assert_eq!(misses, 1);
+
+        assert_eq!(
+            advance_poe_lifecycle(&mut state, &mut misses, false),
+            Some(PoeLifecycleAction::Suspend)
+        );
+        assert_eq!(state, PoeLifecycleState::Suspended);
+        assert_eq!(misses, 0);
+    }
+
+    #[test]
+    fn verified_process_resumes_waiting_and_suspended_sessions() {
+        for initial_state in [PoeLifecycleState::Waiting, PoeLifecycleState::Suspended] {
+            let mut state = initial_state;
+            let mut misses = 1;
+
+            assert_eq!(
+                advance_poe_lifecycle(&mut state, &mut misses, true),
+                Some(PoeLifecycleAction::Resume)
+            );
+            assert_eq!(state, PoeLifecycleState::Active);
+            assert_eq!(misses, 0);
+            assert_eq!(advance_poe_lifecycle(&mut state, &mut misses, true), None);
+        }
     }
 }
 
@@ -3033,13 +3209,44 @@ fn is_overlay_window_title(title: &str) -> bool {
     normalized.contains("reliquary")
 }
 
-fn is_poe_process_name(name: &str) -> bool {
+fn is_poe2_process(name: &str, executable_path: Option<&str>) -> bool {
     let normalized = name.to_ascii_lowercase();
-    normalized.ends_with(".exe") && normalized.contains("pathofexile")
+    if matches!(
+        normalized.as_str(),
+        "pathofexile2.exe"
+            | "pathofexile2steam.exe"
+            | "pathofexile2_x64.exe"
+            | "pathofexile2_x64steam.exe"
+    ) {
+        return true;
+    }
+
+    if !matches!(
+        normalized.as_str(),
+        "pathofexile.exe"
+            | "pathofexilesteam.exe"
+            | "pathofexile_x64.exe"
+            | "pathofexile_x64steam.exe"
+    ) {
+        return false;
+    }
+
+    executable_path.is_some_and(|path| {
+        Path::new(path).components().any(|component| {
+            component
+                .as_os_str()
+                .to_string_lossy()
+                .eq_ignore_ascii_case("Path of Exile 2")
+        })
+    })
 }
 
-fn should_exit_after_poe_lost(has_seen_poe: bool, is_running: bool) -> bool {
-    has_seen_poe && !is_running
+fn poe_process_cache_ttl(runtime_active: bool) -> Duration {
+    if runtime_active {
+        POE_PROCESS_ACTIVE_POLL_INTERVAL
+    } else {
+        POE_PROCESS_DORMANT_POLL_INTERVAL
+    }
 }
 
 #[cfg(target_os = "windows")]
@@ -3078,11 +3285,17 @@ fn foreground_window_is_poe2() -> bool {
 fn get_poe2_pid_cache() -> (bool, u32) {
     use std::sync::Mutex as StdMutex;
     static CACHE: once_cell::sync::Lazy<StdMutex<(bool, u32, std::time::Instant)>> =
-        once_cell::sync::Lazy::new(|| StdMutex::new((false, 0, std::time::Instant::now())));
+        once_cell::sync::Lazy::new(|| {
+            StdMutex::new((
+                false,
+                0,
+                std::time::Instant::now() - POE_PROCESS_DORMANT_POLL_INTERVAL,
+            ))
+        });
 
     {
         let cached = CACHE.lock().unwrap();
-        if cached.2.elapsed() < Duration::from_secs(3) {
+        if cached.2.elapsed() < poe_process_cache_ttl(POE_RUNTIME_ACTIVE.load(Ordering::SeqCst)) {
             return (cached.0, cached.1);
         }
     }
@@ -3146,8 +3359,19 @@ fn find_poe2_process() -> Option<u32> {
                     .iter()
                     .position(|&c| c == 0)
                     .unwrap_or(pe.szExeFile.len());
-                let name = String::from_utf16_lossy(&pe.szExeFile[..end]).to_ascii_lowercase();
-                if is_poe_process_name(&name) {
+                let name = String::from_utf16_lossy(&pe.szExeFile[..end]);
+                let normalized = name.to_ascii_lowercase();
+                let explicit_poe2 = is_poe2_process(&name, None);
+                let ambiguous_candidate = matches!(
+                    normalized.as_str(),
+                    "pathofexile.exe"
+                        | "pathofexilesteam.exe"
+                        | "pathofexile_x64.exe"
+                        | "pathofexile_x64steam.exe"
+                );
+                let verified_ambiguous = ambiguous_candidate
+                    && is_poe2_process(&name, executable_path_for_pid(pe.th32ProcessID).as_deref());
+                if explicit_poe2 || verified_ambiguous {
                     pid = Some(pe.th32ProcessID);
                     break;
                 }
@@ -3158,6 +3382,26 @@ fn find_poe2_process() -> Option<u32> {
         }
         CloseHandle(snapshot);
         pid
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn executable_path_for_pid(pid: u32) -> Option<String> {
+    unsafe {
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if process.is_null() {
+            return None;
+        }
+
+        let mut buffer = vec![0_u16; 32_768];
+        let mut length = buffer.len() as u32;
+        let result = QueryFullProcessImageNameW(process, 0, buffer.as_mut_ptr(), &mut length);
+        CloseHandle(process);
+
+        if result == 0 || length == 0 {
+            return None;
+        }
+        Some(String::from_utf16_lossy(&buffer[..length as usize]))
     }
 }
 

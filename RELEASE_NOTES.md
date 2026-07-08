@@ -1,5 +1,52 @@
 # Release Notes
 
+## v0.1.6 - Notes, Temple Compact Flow, And Scrollbar Polish
+
+This release finishes the Nordic runic polish pass that followed `v0.1.5`. It adds local notes, improves Temple line-mode behavior, cleans up process lifecycle handling, and replaces the last noisy scroll behavior with a single app-owned Nordic scrollbar layer.
+
+### Added
+
+- Added a local **Notes** tab for reminders, links, and checklist-style tasks.
+- Added pinned/due note surfacing under compact line mode with an expandable notification tray.
+- Added automatic Temple compact-line activation when entering Vaal Ruins, persisting until the Temple area is reached.
+- Added low-cadence PoE2 lifecycle handling so Reliquary idles when the real game process closes and restores when it starts again.
+- Added app-owned Nordic scrollbar assets for vertical and horizontal scroll surfaces.
+- Added the corrected Atziri chamber icon and source-backed Temple line-mode metadata.
+
+### Improved
+
+- Tightened the custom scrollbar runtime so only intentional scroll panes receive rails.
+- Ignored tiny card overflow below the meaningful threshold, removing decorative duplicate scrollbars in Profile, Atlas, Temple, Notes, and Trade.
+- Kept the custom scrollbar thinner and closer to the approved etched-rail mockup without falling back to the native WebView bar.
+- Polished Notes layout, checklist handling, pin/unpin behavior, compact notification counts, and line-mode expansion.
+- Improved compact line-mode spacing, timer alignment, OCR/mechanic text behavior, and map-risk display.
+- Improved Discord Rich Presence lifecycle behavior so stale activity does not continue after PoE2 exits.
+
+### Fixed
+
+- Fixed unnecessary scrollbars appearing on cards that could only nudge by a few pixels.
+- Fixed nested/duplicate scrollbars caused by parent shell elements being treated as scroll hosts.
+- Fixed Notes pin checkbox behavior and prevented unpinning from deleting notes.
+- Fixed compact note notification alignment in campaign line mode.
+- Fixed the Atziri chamber using the wrong Temple icon.
+- Fixed several compact line-mode spacing regressions around the map name, timer, OCR count, mechanics, and risk lane.
+
+### Verification
+
+Release gates for this build include:
+
+- `npm test`
+- `npm run build`
+- `graphify update . --force`
+- `npm run tauri:build`
+
+### Known Beta Areas
+
+- **Quick Price Check** remains beta while official-trade modifier coverage continues to improve.
+- **Atlas OCR** remains beta and depends on game UI scale, overlay placement, and Windows OCR behavior.
+- **Notes** are local-only in this release and do not sync between machines.
+- Linux/Wine support remains experimental.
+
 ## v0.1.5 - Nordic Runic Interface And Motion
 
 This release promotes Reliquary's experimental Nordic runic direction into the production overlay. It focuses on visual identity and interaction quality without moving parsing, OCR, hotkeys, compact mode, or marketplace work into the animation layer.

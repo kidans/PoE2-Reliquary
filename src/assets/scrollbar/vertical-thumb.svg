@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="92" viewBox="0 0 18 92" fill="none">
+  <defs>
+    <linearGradient id="ironBase" x1="0" y1="0" x2="18" y2="92">
+      <stop offset="0" stop-color="#24211d"/>
+      <stop offset=".5" stop-color="#12100e"/>
+      <stop offset="1" stop-color="#080706"/>
+    </linearGradient>
+    <linearGradient id="bronzeBorder" x1="0" y1="0" x2="18" y2="92">
+      <stop offset="0" stop-color="#7b6549"/>
+      <stop offset=".22" stop-color="#4a3828"/>
+      <stop offset=".78" stop-color="#2a1f16"/>
+      <stop offset="1" stop-color="#665039"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M6 1h6q2.2 0 3.4 1.7L17 5v82l-1.6 2.3Q14.2 91 12 91H6q-2.2 0-3.4-1.7L1 87V5l1.6-2.3Q3.8 1 6 1Z" fill="url(#ironBase)" stroke="url(#bronzeBorder)" stroke-width="1.5"/>
+  <path d="M6.4 5h5.2q1.45 0 2.4 1.15L14 8v76l-.95 1.85Q12.1 87 10.6 87H7.4q-1.45 0-2.4-1.15L4 84V8l.95-1.85Q5.9 5 7.4 5Z" fill="none" stroke="#2a1f16" stroke-width="1"/>
+  <path d="M5 12h8M6 18h6M6 74h6M5 80h8" stroke="#58432d" stroke-width="1.2" stroke-linecap="square"/>
+  <circle cx="9" cy="46" r="6.5" fill="#0d0c0b" stroke="url(#bronzeBorder)" stroke-width="1"/>
+  <circle cx="9" cy="46" r="4.2" fill="none" stroke="#292018" stroke-width=".8"/>
+  <path d="M9 30l1.2 3.6H7.8L9 30ZM9 62l1.2-3.6H7.8L9 62ZM17 46l-3.4-1.2v2.4L17 46ZM1 46l3.4-1.2v2.4L1 46Z" fill="#685039"/>
+  <path d="M6.4 39.5v13M6.4 39.5l5.2 4.6-5.2 2.8 5.2 4.8M4.5 46h9" stroke="#4aaee6" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)"/>
+</svg>

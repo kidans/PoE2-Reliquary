@@ -426,21 +426,23 @@ function renderDestabilizationPanel(model: TempleViewModel, selectedCell: Temple
         <span><strong>${roomCount}</strong> rooms</span>
         <span><strong>${budget}</strong> attempts</span>
       </div>
-      <label class="temple-check-row">
-        <input data-temple-destabilize-option="architectDefeated" type="checkbox" ${model.destabilization.options.architectDefeated ? "checked" : ""} ${model.destabilization.busy ? "disabled" : ""} />
-        <span>Architect defeated (+1)</span>
-      </label>
-      <label class="temple-check-row">
-        <input data-temple-destabilize-option="atziriDefeated" type="checkbox" ${model.destabilization.options.atziriDefeated ? "checked" : ""} ${model.destabilization.busy ? "disabled" : ""} />
-        <span>Atziri defeated (+1)</span>
-      </label>
+      <div class="temple-destabilization-options">
+        <label class="temple-check-row">
+          <input data-temple-destabilize-option="architectDefeated" type="checkbox" ${model.destabilization.options.architectDefeated ? "checked" : ""} ${model.destabilization.busy ? "disabled" : ""} />
+          <span>Architect defeated (+1)</span>
+        </label>
+        <label class="temple-check-row">
+          <input data-temple-destabilize-option="atziriDefeated" type="checkbox" ${model.destabilization.options.atziriDefeated ? "checked" : ""} ${model.destabilization.busy ? "disabled" : ""} />
+          <span>Atziri defeated (+1)</span>
+        </label>
+      </div>
       <div class="temple-destabilization-actions">
         <button class="action-button" data-temple-destabilize type="button" ${model.destabilization.busy ? "disabled" : ""}>Destabilize</button>
         <button class="temple-clear-button" data-temple-destabilize-undo type="button" ${model.destabilization.busy || !model.destabilization.undoCount ? "disabled" : ""}>Undo</button>
       </div>
-      <small>${escapeHtml(status)}</small>
+      <small class="temple-destabilization-status">${escapeHtml(status)}</small>
       ${selectedCell && isLockableCell(selectedCell) ? `
-        <small>${selectedTargetable ? "Selected room can be targeted." : "Selected room is protected by connectivity."}</small>
+        <small class="temple-destabilization-note">${selectedTargetable ? "Selected room can be targeted." : "Selected room is protected by connectivity."}</small>
       ` : ""}
     </div>
   `;

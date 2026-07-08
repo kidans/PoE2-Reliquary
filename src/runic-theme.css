@@ -264,6 +264,10 @@ img[src*="poe2db.tw"] {
 .settings-field,
 .settings-hero,
 .profile-card,
+.notes-hero,
+.notes-sidebar,
+.note-card,
+.notes-empty-state,
 .atlas-card,
 .temple-panel,
 .data-card,
@@ -772,6 +776,10 @@ body {
 
 .profile-hero::before,
 .profile-card::before,
+.notes-hero::before,
+.notes-sidebar::before,
+.note-card::before,
+.notes-empty-state::before,
 .settings-field::before,
 .data-card::before,
 .atlas-card::before,
@@ -785,11 +793,17 @@ body {
   content: "";
   border-top: 1px solid rgba(166, 132, 82, 0.13);
   border-bottom: 1px solid rgba(166, 132, 82, 0.08);
+  background: none;
   opacity: 0.72;
+  filter: none;
 }
 
 .profile-hero::after,
 .profile-card::after,
+.notes-hero::after,
+.notes-sidebar::after,
+.note-card::after,
+.notes-empty-state::after,
 .settings-field::after,
 .data-card::after,
 .atlas-card::after,
@@ -800,6 +814,9 @@ body {
   position: absolute;
   top: 8px;
   right: 10px;
+  bottom: auto;
+  left: auto;
+  inset: auto;
   width: 46px;
   height: 10px;
   pointer-events: none;
@@ -808,6 +825,8 @@ body {
   background:
     linear-gradient(90deg, transparent, rgba(166, 132, 82, 0.52), transparent) center / 100% 1px no-repeat,
     radial-gradient(circle at 50% 50%, var(--runic-accent-soft) 0 2px, transparent 3px);
+  filter: none;
+  border-radius: 0;
 }
 
 .screen-heading,
@@ -815,6 +834,9 @@ body {
 .trade-market-header h2,
 .profile-name,
 .profile-hero h2,
+.notes-hero h2,
+.note-card h3,
+.note-card-copy h3,
 .estimated-value-title,
 .item-title {
   color: #e7ddcb;
@@ -834,6 +856,7 @@ body {
 }
 
 .profile-card h3,
+.notes-create-card h3,
 .section-kicker,
 .settings-kicker,
 .field-label {
@@ -856,6 +879,7 @@ body {
 
 .profile-pills span,
 .profile-pill,
+.note-card-meta span,
 .item-tags span,
 .compact-indicator,
 .status-pill,
@@ -1311,6 +1335,11 @@ body {
   .profile-card,
   .profile-stats-card,
   .profile-skill-card,
+  .notes-hero,
+  .notes-sidebar,
+  .notes-create-card,
+  .note-card,
+  .notes-empty-state,
   .atlas-card,
   .atlas-stat-card,
   .atlas-profile-card,
@@ -1350,6 +1379,11 @@ body {
   .profile-card,
   .profile-stats-card,
   .profile-skill-card,
+  .notes-hero,
+  .notes-sidebar,
+  .notes-create-card,
+  .note-card,
+  .notes-empty-state,
   .atlas-card,
   .atlas-stat-card,
   .atlas-profile-card,
@@ -1385,6 +1419,7 @@ body {
   .trade-market > .trade-market-main,
   .settings-panel,
   .profile-panel-shell,
+  .notes-panel-shell,
   .atlas-shell > .trade-sidebar,
   .atlas-shell > .atlas-main,
   .campaign-panel-shell > .campaign-sub-content > .campaign-sidebar,
@@ -1409,6 +1444,7 @@ body {
   .trade-market > .trade-market-main,
   .settings-panel,
   .profile-panel-shell,
+  .notes-panel-shell,
   .atlas-shell > .trade-sidebar,
   .atlas-shell > .atlas-main,
   .campaign-panel-shell > .campaign-sub-content > .campaign-sidebar,
@@ -1443,6 +1479,7 @@ body {
   .trade-market > .trade-market-main,
   .settings-panel,
   .profile-panel-shell,
+  .notes-panel-shell,
   .atlas-shell > .trade-sidebar,
   .atlas-shell > .atlas-main,
   .campaign-panel-shell > .campaign-sub-content > .campaign-sidebar,
@@ -1475,6 +1512,57 @@ body {
   background-repeat: repeat;
   background-size: auto !important;
   border-color: rgba(103, 90, 71, 0.3) !important;
+}
+
+/* Notes uses one generated frame at the panel level. Rows inside stay quiet. */
+.notes-panel-shell {
+  border-color: rgba(103, 90, 71, 0.42) !important;
+  background:
+    linear-gradient(180deg, rgba(7, 7, 6, 0.97), rgba(1, 2, 3, 0.96)),
+    radial-gradient(circle at 12% 6%, rgba(148, 122, 82, 0.08), transparent 34%) !important;
+}
+
+.notes-hero,
+.notes-sidebar,
+.note-card,
+.notes-empty-state {
+  border-color: rgba(135, 108, 69, 0.34) !important;
+  background:
+    linear-gradient(145deg, rgba(166, 132, 82, 0.075), transparent 34%),
+    linear-gradient(180deg, rgba(8, 9, 9, 0.9), rgba(2, 3, 4, 0.94)),
+    repeating-linear-gradient(90deg, rgba(255, 244, 214, 0.014) 0 1px, transparent 1px 11px) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 247, 224, 0.014),
+    inset 0 0 28px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(0, 0, 0, 0.32) !important;
+}
+
+.notes-create-card {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.notes-list {
+  grid-auto-rows: max-content;
+  padding-bottom: 116px;
+}
+
+.note-card {
+  height: auto;
+  min-height: max-content;
+  overflow: hidden;
+}
+
+.note-checklist {
+  padding-left: 42px;
+}
+
+.note-check-item {
+  border-color: color-mix(in srgb, var(--runic-accent) 30%, rgba(166, 132, 82, 0.22)) !important;
+  background:
+    linear-gradient(90deg, var(--runic-accent-soft), transparent 32%),
+    rgba(2, 4, 5, 0.56) !important;
 }
 
 .compact-strip {
@@ -1602,4 +1690,1442 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Final chrome pass: the app shell itself must remain optically transparent.
+   Individual cards own their backing; the outer frame should not tint PoE2. */
+body,
+.overlay-root {
+  background: transparent !important;
+}
+
+.hud-card:not(.is-compact) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Universal Nordic scrollbar, applied in the last theme layer so older
+   per-panel scrollbars cannot collapse it back to the thin cyan fallback. */
+:root {
+  --runic-scroll-track-v: url("./assets/scrollbar/vertical-track.svg");
+  --runic-scroll-thumb-v: url("./assets/scrollbar/vertical-thumb.svg");
+  --runic-scroll-track-h: url("./assets/scrollbar/horizontal-track.svg");
+  --runic-scroll-thumb-h: url("./assets/scrollbar/horizontal-thumb.svg");
+  --runic-scroll-glow: hsl(var(--accent-hue) 78% 58% / 0.26);
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+) {
+  scrollbar-color: color-mix(in srgb, var(--runic-accent) 34%, #8b704a) rgba(6, 6, 5, 0.88) !important;
+  scrollbar-width: auto !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-track {
+  border: 1px solid rgba(138, 112, 80, 0.32) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-track-v) center / 22px 24px repeat-y,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 42%, rgba(0, 0, 0, 0.46) 66%),
+    rgba(7, 6, 5, 0.9) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.78),
+    inset 0 0 12px rgba(0, 0, 0, 0.84) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-track:horizontal {
+  background:
+    var(--runic-scroll-track-h) left center / 24px 22px repeat-x,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%, rgba(0, 0, 0, 0.46) 66%),
+    rgba(7, 6, 5, 0.9) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb {
+  min-height: 58px !important;
+  border: 2px solid rgba(5, 5, 5, 0.92) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-thumb-v) center / 22px 92px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(180deg, rgba(224, 194, 126, 0.82), rgba(86, 67, 40, 0.96) 20%, color-mix(in srgb, var(--runic-accent) 34%, #3f3427) 50%, rgba(96, 74, 43, 0.96) 80%, rgba(226, 196, 128, 0.76)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(228, 193, 124, 0.32),
+    0 0 14px var(--runic-scroll-glow) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb:horizontal {
+  min-width: 68px !important;
+  background:
+    var(--runic-scroll-thumb-h) center / 112px 22px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(90deg, rgba(224, 194, 126, 0.82), rgba(86, 67, 40, 0.96) 20%, color-mix(in srgb, var(--runic-accent) 34%, #3f3427) 50%, rgba(96, 74, 43, 0.96) 80%, rgba(226, 196, 128, 0.76)) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb:hover {
+  background:
+    var(--runic-scroll-thumb-v) center / 22px 92px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(245, 239, 226, 0.5) 0 10%, transparent 12%),
+    linear-gradient(180deg, rgba(244, 215, 148, 0.96), rgba(105, 82, 48, 0.96) 20%, color-mix(in srgb, var(--runic-accent) 48%, #574225) 50%, rgba(116, 88, 50, 0.96) 80%, rgba(242, 213, 148, 0.92)) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb:horizontal:hover {
+  background:
+    var(--runic-scroll-thumb-h) center / 112px 22px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(245, 239, 226, 0.5) 0 10%, transparent 12%),
+    linear-gradient(90deg, rgba(244, 215, 148, 0.96), rgba(105, 82, 48, 0.96) 20%, color-mix(in srgb, var(--runic-accent) 48%, #574225) 50%, rgba(116, 88, 50, 0.96) 80%, rgba(242, 213, 148, 0.92)) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button {
+  width: 22px !important;
+  height: 22px !important;
+  border: 1px solid rgba(138, 112, 80, 0.42) !important;
+  border-radius: 999px !important;
+  background:
+    radial-gradient(circle, var(--runic-accent) 0 2px, transparent 3px),
+    linear-gradient(135deg, rgb(37, 31, 23), rgb(8, 8, 8)) !important;
+}
+
+:is(
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-corner {
+  border: 1px solid rgba(138, 112, 80, 0.32) !important;
+  background: rgba(8, 8, 8, 0.92) !important;
+}
+
+/* Production invariants -----------------------------------------------------
+   1. The WebView shell itself must stay optically transparent.
+   2. The user's transparency slider must affect the large overlay backings,
+      including compact/line mode.
+   3. Scrollbars must use the approved Nordic rail asset, even when older
+      component CSS has local scrollbar fallbacks. */
+
+body,
+#root,
+.overlay-root,
+.hud-card:not(.is-compact) {
+  background: transparent !important;
+}
+
+.hud-card:not(.is-compact) {
+  box-shadow: none !important;
+}
+
+.hud-card.is-compact .compact-strip {
+  background-image:
+    url("/runic/line/rail.svg"),
+    url("/runic/line/rail.svg"),
+    radial-gradient(circle at 100% 50%, color-mix(in srgb, var(--compact-alert-color) 18%, transparent) 0, transparent 48%),
+    linear-gradient(
+      180deg,
+      rgb(14 13 11 / calc(var(--surface-alpha, 0.98) * 0.98)),
+      rgb(3 5 6 / calc(var(--surface-alpha, 0.98) * 0.98))
+    ),
+    repeating-linear-gradient(90deg, rgb(255 244 214 / calc(var(--surface-alpha, 0.98) * 0.016)) 0 1px, transparent 1px 9px) !important;
+}
+
+.hud-card:not(.is-compact) :is(
+  .hud-header,
+  .tab-spine,
+  .panel,
+  .settings-hero,
+  .settings-field,
+  .notes-hero,
+  .notes-workbench,
+  .notes-list,
+  .note-card,
+  .profile-panel-shell,
+  .profile-hero,
+  .profile-section,
+  .trade-market-main,
+  .market-mover-board,
+  .market-mover-column,
+  .atlas-panel,
+  .atlas-stat-card,
+  .campaign-panel-shell,
+  .data-card,
+  .temple-side-panel,
+  .temple-inspector,
+  .listing-preview-card,
+  .empty-state
+) {
+  background-color: rgb(3 5 6 / calc(var(--surface-alpha, 0.98) * 0.84)) !important;
+}
+
+.hud-card:not(.is-compact) :is(
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+),
+.preview-overlay-root :is(.listing-preview-shell, .listing-preview-card) {
+  scrollbar-color: color-mix(in srgb, var(--runic-accent) 34%, #8b704a) rgb(6 6 5 / 0.88) !important;
+  scrollbar-width: auto !important;
+}
+
+.panel::-webkit-scrollbar,
+.notes-list::-webkit-scrollbar,
+.market-mover-list::-webkit-scrollbar,
+.settings-grid::-webkit-scrollbar,
+.temple-effect-scroll::-webkit-scrollbar,
+.temple-sidebar::-webkit-scrollbar,
+.temple-inspector::-webkit-scrollbar,
+.trade-sidebar::-webkit-scrollbar,
+.trade-market-main::-webkit-scrollbar,
+.atlas-main::-webkit-scrollbar,
+.atlas-shell::-webkit-scrollbar,
+.campaign-sidebar::-webkit-scrollbar,
+.campaign-main::-webkit-scrollbar,
+.campaign-panel-shell::-webkit-scrollbar,
+.data-grid::-webkit-scrollbar,
+.profile-panel-shell::-webkit-scrollbar,
+.notes-panel-shell::-webkit-scrollbar,
+.listing-results::-webkit-scrollbar,
+.listing-table::-webkit-scrollbar,
+.listing-preview-shell::-webkit-scrollbar {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.panel::-webkit-scrollbar-track,
+.notes-list::-webkit-scrollbar-track,
+.market-mover-list::-webkit-scrollbar-track,
+.settings-grid::-webkit-scrollbar-track,
+.temple-effect-scroll::-webkit-scrollbar-track,
+.temple-sidebar::-webkit-scrollbar-track,
+.temple-inspector::-webkit-scrollbar-track,
+.trade-sidebar::-webkit-scrollbar-track,
+.trade-market-main::-webkit-scrollbar-track,
+.atlas-main::-webkit-scrollbar-track,
+.atlas-shell::-webkit-scrollbar-track,
+.campaign-sidebar::-webkit-scrollbar-track,
+.campaign-main::-webkit-scrollbar-track,
+.campaign-panel-shell::-webkit-scrollbar-track,
+.data-grid::-webkit-scrollbar-track,
+.profile-panel-shell::-webkit-scrollbar-track,
+.notes-panel-shell::-webkit-scrollbar-track,
+.listing-results::-webkit-scrollbar-track,
+.listing-table::-webkit-scrollbar-track,
+.listing-preview-shell::-webkit-scrollbar-track {
+  border: 1px solid rgba(138, 112, 80, 0.32) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-track-v) center / 22px 24px repeat-y,
+    linear-gradient(90deg, rgb(255 255 255 / 0.035), transparent 42%, rgb(0 0 0 / 0.46) 66%),
+    rgb(7 6 5 / 0.9) !important;
+}
+
+.panel::-webkit-scrollbar-track:horizontal,
+.notes-list::-webkit-scrollbar-track:horizontal,
+.market-mover-list::-webkit-scrollbar-track:horizontal,
+.settings-grid::-webkit-scrollbar-track:horizontal,
+.temple-effect-scroll::-webkit-scrollbar-track:horizontal,
+.temple-sidebar::-webkit-scrollbar-track:horizontal,
+.temple-inspector::-webkit-scrollbar-track:horizontal,
+.trade-sidebar::-webkit-scrollbar-track:horizontal,
+.trade-market-main::-webkit-scrollbar-track:horizontal,
+.atlas-main::-webkit-scrollbar-track:horizontal,
+.atlas-shell::-webkit-scrollbar-track:horizontal,
+.campaign-sidebar::-webkit-scrollbar-track:horizontal,
+.campaign-main::-webkit-scrollbar-track:horizontal,
+.campaign-panel-shell::-webkit-scrollbar-track:horizontal,
+.data-grid::-webkit-scrollbar-track:horizontal,
+.profile-panel-shell::-webkit-scrollbar-track:horizontal,
+.notes-panel-shell::-webkit-scrollbar-track:horizontal,
+.listing-results::-webkit-scrollbar-track:horizontal,
+.listing-table::-webkit-scrollbar-track:horizontal,
+.listing-preview-shell::-webkit-scrollbar-track:horizontal {
+  background:
+    var(--runic-scroll-track-h) left center / 24px 22px repeat-x,
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 42%, rgb(0 0 0 / 0.46) 66%),
+    rgb(7 6 5 / 0.9) !important;
+}
+
+.panel::-webkit-scrollbar-thumb,
+.notes-list::-webkit-scrollbar-thumb,
+.market-mover-list::-webkit-scrollbar-thumb,
+.settings-grid::-webkit-scrollbar-thumb,
+.temple-effect-scroll::-webkit-scrollbar-thumb,
+.temple-sidebar::-webkit-scrollbar-thumb,
+.temple-inspector::-webkit-scrollbar-thumb,
+.trade-sidebar::-webkit-scrollbar-thumb,
+.trade-market-main::-webkit-scrollbar-thumb,
+.atlas-main::-webkit-scrollbar-thumb,
+.atlas-shell::-webkit-scrollbar-thumb,
+.campaign-sidebar::-webkit-scrollbar-thumb,
+.campaign-main::-webkit-scrollbar-thumb,
+.campaign-panel-shell::-webkit-scrollbar-thumb,
+.data-grid::-webkit-scrollbar-thumb,
+.profile-panel-shell::-webkit-scrollbar-thumb,
+.notes-panel-shell::-webkit-scrollbar-thumb,
+.listing-results::-webkit-scrollbar-thumb,
+.listing-table::-webkit-scrollbar-thumb,
+.listing-preview-shell::-webkit-scrollbar-thumb {
+  min-height: 58px !important;
+  border: 2px solid rgb(5 5 5 / 0.92) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-thumb-v) center / 22px 92px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(180deg, rgb(224 194 126 / 0.82), rgb(86 67 40 / 0.96) 20%, color-mix(in srgb, var(--runic-accent) 34%, #3f3427) 50%, rgb(96 74 43 / 0.96) 80%, rgb(226 196 128 / 0.76)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(228 193 124 / 0.32),
+    0 0 14px var(--runic-scroll-glow) !important;
+}
+
+.panel::-webkit-scrollbar-thumb:horizontal,
+.notes-list::-webkit-scrollbar-thumb:horizontal,
+.market-mover-list::-webkit-scrollbar-thumb:horizontal,
+.settings-grid::-webkit-scrollbar-thumb:horizontal,
+.temple-effect-scroll::-webkit-scrollbar-thumb:horizontal,
+.temple-sidebar::-webkit-scrollbar-thumb:horizontal,
+.temple-inspector::-webkit-scrollbar-thumb:horizontal,
+.trade-sidebar::-webkit-scrollbar-thumb:horizontal,
+.trade-market-main::-webkit-scrollbar-thumb:horizontal,
+.atlas-main::-webkit-scrollbar-thumb:horizontal,
+.atlas-shell::-webkit-scrollbar-thumb:horizontal,
+.campaign-sidebar::-webkit-scrollbar-thumb:horizontal,
+.campaign-main::-webkit-scrollbar-thumb:horizontal,
+.campaign-panel-shell::-webkit-scrollbar-thumb:horizontal,
+.data-grid::-webkit-scrollbar-thumb:horizontal,
+.profile-panel-shell::-webkit-scrollbar-thumb:horizontal,
+.notes-panel-shell::-webkit-scrollbar-thumb:horizontal,
+.listing-results::-webkit-scrollbar-thumb:horizontal,
+.listing-table::-webkit-scrollbar-thumb:horizontal,
+.listing-preview-shell::-webkit-scrollbar-thumb:horizontal {
+  min-width: 68px !important;
+  background:
+    var(--runic-scroll-thumb-h) center / 112px 22px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(90deg, rgb(224 194 126 / 0.82), rgb(86 67 40 / 0.96) 20%, color-mix(in srgb, var(--runic-accent) 34%, #3f3427) 50%, rgb(96 74 43 / 0.96) 80%, rgb(226 196 128 / 0.76)) !important;
+}
+
+/* Runtime-owned Nordic scrollbar overlay.
+   WebView2 can ignore native scrollbar art, so the app draws the approved rail
+   while preserving normal browser scrolling underneath. */
+.hud-card,
+.preview-overlay-root {
+  position: relative;
+}
+
+.runic-scroll-host {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  scrollbar-gutter: auto !important;
+}
+
+.runic-scroll-host::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.runic-scrollbar-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 86;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hud-card.is-compact .runic-scrollbar-layer {
+  display: none;
+}
+
+.runic-scrollbar {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 8px hsl(var(--accent-hue) 78% 58% / 0.16))
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+
+.runic-scrollbar.is-visible {
+  opacity: 0.96;
+}
+
+.runic-scrollbar::before,
+.runic-scrollbar::after {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  content: "";
+  border: 1px solid rgb(142 112 72 / 0.54);
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 12%, transparent 14%),
+    linear-gradient(135deg, rgb(42 35 27 / 0.98), rgb(7 7 6 / 0.98));
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.72),
+    inset 0 0 12px rgb(0 0 0 / 0.55),
+    0 0 10px hsl(var(--accent-hue) 78% 58% / 0.18);
+}
+
+.runic-scrollbar-y {
+  background:
+    var(--runic-scroll-track-v) center / 14px 19px repeat-y,
+    linear-gradient(90deg, transparent, rgba(5, 4, 3, 0.78) 26%, rgba(9, 8, 6, 0.86) 50%, rgba(5, 4, 3, 0.78) 74%, transparent);
+  border-radius: 999px;
+}
+
+.runic-scrollbar-y::before,
+.runic-scrollbar-y::after {
+  left: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.runic-scrollbar-y::before {
+  top: 0;
+}
+
+.runic-scrollbar-y::after {
+  bottom: 0;
+}
+
+.runic-scrollbar-x {
+  background:
+    var(--runic-scroll-track-h) left center / 15px 14px repeat-x,
+    linear-gradient(180deg, transparent, rgba(5, 4, 3, 0.78) 26%, rgba(9, 8, 6, 0.86) 50%, rgba(5, 4, 3, 0.78) 74%, transparent);
+  border-radius: 999px;
+}
+
+.runic-scrollbar-x::before,
+.runic-scrollbar-x::after {
+  top: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.runic-scrollbar-x::before {
+  left: 0;
+}
+
+.runic-scrollbar-x::after {
+  right: 0;
+}
+
+.runic-scrollbar-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: grab;
+  border-radius: 999px;
+  background:
+    var(--runic-scroll-thumb-v) center / 14px 72px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(180deg, rgba(35, 31, 25, 0.96), rgba(10, 9, 8, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 142, 94, 0.42),
+    inset 0 0 16px rgba(0, 0, 0, 0.5),
+    0 0 16px var(--runic-scroll-glow);
+}
+
+.runic-scrollbar-x .runic-scrollbar-thumb {
+  background:
+    var(--runic-scroll-thumb-h) center / 84px 14px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 10%, transparent 12%),
+    linear-gradient(90deg, rgba(35, 31, 25, 0.96), rgba(10, 9, 8, 0.96));
+}
+
+.runic-scrollbar-thumb:hover,
+.runic-scrollbar-thumb.is-dragging {
+  filter: brightness(1.18) saturate(1.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 190, 128, 0.54),
+    inset 0 0 18px rgba(0, 0, 0, 0.42),
+    0 0 20px hsl(var(--accent-hue) 82% 58% / 0.42);
+}
+
+/* Final transparency invariant: app shell and panel chrome must fade with the
+   transparency slider, while item/currency/game assets remain untouched. */
+.hud-card:not(.is-compact),
+.overlay-root {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.hud-card:not(.is-compact)::before {
+  opacity: calc(var(--surface-alpha, 0.98) * 0.42) !important;
+}
+
+.hud-card:not(.is-compact)::after {
+  opacity: calc(var(--surface-alpha, 0.98) * 0.92) !important;
+  background-image:
+    url("/frame/cornerpiececrop.png"),
+    radial-gradient(circle at 90% 88%, hsl(var(--accent-hue) 78% 58% / calc(var(--surface-alpha, 0.98) * 0.18)), transparent 34%) !important;
+}
+
+.hud-card:not(.is-compact) .hud-header {
+  background:
+    linear-gradient(90deg, rgb(166 132 82 / calc(var(--surface-alpha, 0.98) * 0.045)), transparent 34%),
+    linear-gradient(180deg, rgb(255 255 255 / calc(var(--surface-alpha, 0.98) * 0.026)), transparent),
+    rgb(3 5 5 / calc(var(--surface-alpha, 0.98) * 0.34)) !important;
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / calc(var(--surface-alpha, 0.98) * 0.48)),
+    0 10px 30px rgb(0 0 0 / calc(var(--surface-alpha, 0.98) * 0.18)) !important;
+}
+
+.hud-card.is-compact .compact-strip {
+  background-image:
+    url("/runic/line/rail.svg"),
+    url("/runic/line/rail.svg"),
+    radial-gradient(circle at 100% 50%, hsl(var(--accent-hue) 78% 58% / calc(var(--surface-alpha, 0.98) * 0.24)) 0, transparent 54%),
+    linear-gradient(90deg, rgb(4 5 5 / calc(var(--surface-alpha, 0.98) * 0.98)), rgb(11 5 5 / calc(var(--surface-alpha, 0.98) * 0.9))),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / calc(var(--surface-alpha, 0.98) * 0.018)) 0 1px, transparent 1px 9px) !important;
+}
+
+.hud-card:not(.is-compact) :is(
+  .panel,
+  .hud-header,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .settings-panel,
+  .trade-market,
+  .trade-market-main,
+  .trade-sidebar,
+  .atlas-shell,
+  .atlas-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .temple-layout,
+  .temple-sidebar,
+  .temple-inspector,
+  .notes-hero,
+  .notes-sidebar,
+  .notes-create-card,
+  .note-card,
+  .notes-empty-state,
+  .profile-card,
+  .profile-hero,
+  .settings-field,
+  .settings-hero,
+  .data-card,
+  .atlas-card,
+  .market-mover-column,
+  .market-mover-row
+) {
+  background:
+    linear-gradient(145deg, rgb(166 132 82 / calc(var(--surface-alpha, 0.98) * 0.055)), transparent 34%),
+    linear-gradient(180deg, rgb(9 10 10 / calc(var(--surface-alpha, 0.98) * 0.88)), rgb(2 3 4 / calc(var(--surface-alpha, 0.98) * 0.94))),
+    repeating-linear-gradient(90deg, rgb(255 244 214 / calc(var(--surface-alpha, 0.98) * 0.012)) 0 1px, transparent 1px 11px) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 247 224 / calc(var(--surface-alpha, 0.98) * 0.018)),
+    inset 0 0 34px rgb(0 0 0 / calc(var(--surface-alpha, 0.98) * 0.34)),
+    0 10px 26px rgb(0 0 0 / calc(var(--surface-alpha, 0.98) * 0.22)) !important;
+}
+
+.hud-card:not(.is-compact) .panel {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.hud-card:not(.is-compact) :is(.notes-create-card, .profile-pills span, .profile-pill, .item-tags span) {
+  background:
+    linear-gradient(180deg, rgb(23 22 19 / calc(var(--surface-alpha, 0.98) * 0.78)), rgb(8 8 7 / calc(var(--surface-alpha, 0.98) * 0.72))) !important;
+}
+
+/* Production scrollbar correction.
+   Keep the approved Nordic native scrollbar slim and scoped; the disabled JS
+   overlay should never draw bulky faux rails over full panels again. */
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+) {
+  scrollbar-color: color-mix(in srgb, var(--runic-accent) 28%, #806949) rgb(6 6 5 / 0.84) !important;
+  scrollbar-width: auto !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-track {
+  border: 1px solid rgba(138, 112, 80, 0.26) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-track-v) center / 14px 19px repeat-y,
+    linear-gradient(90deg, rgb(255 255 255 / 0.025), transparent 42%, rgb(0 0 0 / 0.48) 66%),
+    rgb(7 6 5 / 0.72) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-track:horizontal {
+  background:
+    var(--runic-scroll-track-h) left center / 15px 14px repeat-x,
+    linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 42%, rgb(0 0 0 / 0.48) 66%),
+    rgb(7 6 5 / 0.72) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb {
+  min-height: 44px !important;
+  border: 1px solid rgb(5 5 5 / 0.88) !important;
+  border-radius: 999px !important;
+  background:
+    var(--runic-scroll-thumb-v) center / 14px 72px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 9%, transparent 11%),
+    linear-gradient(180deg, #b39461d1, #3b2e20f5 22%, color-mix(in srgb, var(--runic-accent) 24%, #2f2a22), #4a3825f5 78%, #b89762c2) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(228 193 124 / 0.24),
+    0 0 10px var(--runic-scroll-glow) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-thumb:horizontal {
+  min-width: 52px !important;
+  background:
+    var(--runic-scroll-thumb-h) center / 84px 14px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--runic-scroll-glow) 0 9%, transparent 11%),
+    linear-gradient(90deg, #b39461d1, #3b2e20f5 22%, color-mix(in srgb, var(--runic-accent) 24%, #2f2a22), #4a3825f5 78%, #b89762c2) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  border: 1px solid rgb(141 118 80 / 0.38) !important;
+  border-radius: 999px !important;
+  background:
+    radial-gradient(circle, var(--runic-accent) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, rgb(37 31 23), rgb(8 8 8)) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button:vertical:decrement {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 1.8L6.4 6.2H1.6L4 1.8Z' stroke='%23c7a66b' fill='none' stroke-width='1'/%3E%3C/svg%3E") center / 8px 8px no-repeat,
+    linear-gradient(135deg, rgb(37 31 23), rgb(8 8 8)) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button:vertical:increment {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 6.2L6.4 1.8H1.6L4 6.2Z' stroke='%23c7a66b' fill='none' stroke-width='1'/%3E%3C/svg%3E") center / 8px 8px no-repeat,
+    linear-gradient(135deg, rgb(37 31 23), rgb(8 8 8)) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button:horizontal:decrement {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M1.8 4L6.2 1.6V6.4L1.8 4Z' stroke='%23c7a66b' fill='none' stroke-width='1'/%3E%3C/svg%3E") center / 8px 8px no-repeat,
+    linear-gradient(135deg, rgb(37 31 23), rgb(8 8 8)) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-button:horizontal:increment {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M6.2 4L1.8 1.6V6.4L6.2 4Z' stroke='%23c7a66b' fill='none' stroke-width='1'/%3E%3C/svg%3E") center / 8px 8px no-repeat,
+    linear-gradient(135deg, rgb(37 31 23), rgb(8 8 8)) !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .atlas-main,
+  .atlas-shell,
+  .campaign-sidebar,
+  .campaign-main,
+  .campaign-panel-shell,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-table,
+  .listing-preview-shell
+)::-webkit-scrollbar-corner {
+  border: 1px solid rgb(141 118 80 / 0.3) !important;
+  background: rgb(8 8 8 / 0.9) !important;
+}
+
+/* Final cascade guard: when the runtime etched rail is attached to a pane,
+   hide WebView2's own scrollbar completely so the drafted asset is the only
+   visible scrollbar. This must live after every native scrollbar theme rule. */
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host {
+  scrollbar-color: transparent transparent !important;
+  scrollbar-gutter: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host::-webkit-scrollbar,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host::-webkit-scrollbar-track,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host::-webkit-scrollbar-thumb,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host::-webkit-scrollbar-button,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .hud-card,
+  .panel,
+  .notes-list,
+  .market-mover-list,
+  .settings-grid,
+  .temple-effect-scroll,
+  .temple-sidebar,
+  .temple-inspector,
+  .trade-sidebar,
+  .trade-market-main,
+  .trade-sidebar-scroll,
+  .trade-table-scroll,
+  .atlas-main,
+  .campaign-sidebar,
+  .campaign-main,
+  .data-grid,
+  .profile-panel-shell,
+  .notes-panel-shell,
+  .listing-results,
+  .listing-scroll,
+  .listing-table,
+  .listing-preview-shell
+).runic-scroll-host::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Absolute final WebView scrollbar kill switch.
+   The runtime overlay owns the visible etched rail; native WebView scrollbars
+   must never paint on top of the app shell, even if a pane is not yet claimed
+   as a runic-scroll-host during the first animation frame. */
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+) {
+  scrollbar-color: transparent transparent !important;
+  scrollbar-gutter: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+)::-webkit-scrollbar,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+)::-webkit-scrollbar-track,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+)::-webkit-scrollbar-thumb,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+)::-webkit-scrollbar-button,
+:is(
+  html,
+  body,
+  #root,
+  .overlay-root,
+  .overlay-root *,
+  .hud-card,
+  .hud-card *,
+  .preview-overlay-root,
+  .preview-overlay-root *
+)::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }

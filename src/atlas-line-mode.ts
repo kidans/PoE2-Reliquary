@@ -50,6 +50,7 @@ export type AtlasCompactIndicator = {
 
 export type AtlasCompactLineState = {
   text: string;
+  runtimeLabel: string;
   indicators: AtlasCompactIndicator[];
   riskReason: string;
   riskDetail: string;
@@ -57,16 +58,19 @@ export type AtlasCompactLineState = {
   shouldPulse: boolean;
 };
 
+const COMPACT_TEXT_SEPARATOR = "  |  ";
+
 export function atlasCompactLineState(
   area: AtlasCompactArea,
   run: AtlasCompactRun | null | undefined,
   runtimeLabel: string,
 ): AtlasCompactLineState {
-  const armedText = armedWaystoneText(area, runtimeLabel);
+  const armedText = armedWaystoneText(area);
   if (armedText) {
     const severity = severityFromWaystone(run);
     return {
       text: armedText,
+      runtimeLabel,
       indicators: armedWaystoneIndicators(area, run),
       riskReason: riskReasonFromWaystone(run),
       riskDetail: riskDetailFromWaystone(run),
@@ -75,11 +79,12 @@ export function atlasCompactLineState(
     };
   }
 
-  const ocrText = ocrEvidenceText(run?.ocr_evidence, runtimeLabel);
+  const ocrText = ocrEvidenceText(run?.ocr_evidence);
   if (ocrText) {
     const severity = severityFromOcr(run?.ocr_evidence);
     return {
       text: ocrText,
+      runtimeLabel,
       indicators: ocrIndicators(run?.ocr_evidence),
       riskReason: riskReasonFromOcr(run?.ocr_evidence),
       riskDetail: riskDetailFromOcr(run?.ocr_evidence),
@@ -89,7 +94,8 @@ export function atlasCompactLineState(
   }
 
   return {
-    text: `Press Tab to read map mods | ${runtimeLabel}`,
+    text: "Press Tab to read map mods",
+    runtimeLabel,
     indicators: [],
     riskReason: "",
     riskDetail: "",
@@ -102,14 +108,14 @@ function shouldPulse(severity: AtlasCompactSeverity): boolean {
   return severity === "danger" || severity === "critical";
 }
 
-function armedWaystoneText(area: AtlasCompactArea, runtimeLabel: string): string {
+function armedWaystoneText(area: AtlasCompactArea): string {
   const parts: string[] = [];
   if (area.waystone_mod_count) parts.push(`${area.waystone_mod_count} mods`);
   if (area.waystone_quantity != null) parts.push(`Q:${area.waystone_quantity}%`);
   if (area.waystone_hazard_count && area.waystone_hazard_count > 0) {
     parts.push(`Risk:${area.waystone_hazard_count}`);
   }
-  return parts.length ? `${parts.join(" | ")} | ${runtimeLabel}` : "";
+  return parts.join(COMPACT_TEXT_SEPARATOR);
 }
 
 function armedWaystoneIndicators(
@@ -140,7 +146,6 @@ function armedWaystoneIndicators(
 
 function ocrEvidenceText(
   evidence: AtlasCompactRun["ocr_evidence"],
-  runtimeLabel: string,
 ): string {
   if (!evidence || evidence.state !== "confirmed") {
     return "";
@@ -156,8 +161,13 @@ function ocrEvidenceText(
   if (summary?.content_flags.length) {
     parts.push(summary.content_flags.slice(0, 2).join(", "));
   }
-  parts.push(runtimeLabel);
-  return parts.join(" | ");
+  return parts.join(COMPACT_TEXT_SEPARATOR);
+}
+
+export function compactIndicatorSignature(indicators: AtlasCompactIndicator[]): string {
+  return indicators
+    .map((indicator) => `${indicator.label}:${indicator.value}:${indicator.tone}`)
+    .join("|");
 }
 
 function ocrIndicators(evidence: AtlasCompactRun["ocr_evidence"]): AtlasCompactIndicator[] {

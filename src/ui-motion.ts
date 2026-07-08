@@ -3,6 +3,7 @@ export type MotionTabId =
   | "scan"
   | "trade"
   | "campaign"
+  | "notes"
   | "atlas"
   | "data"
   | "temple"
@@ -15,6 +16,7 @@ export const PANEL_TAB_ORDER: MotionTabId[] = [
   "scan",
   "trade",
   "campaign",
+  "notes",
   "atlas",
   "data",
   "temple",

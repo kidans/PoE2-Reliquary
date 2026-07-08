@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { atlasCompactLineState, type AtlasCompactArea, type AtlasCompactRun } from "./atlas-line-mode";
+import {
+  atlasCompactLineState,
+  compactIndicatorSignature,
+  type AtlasCompactArea,
+  type AtlasCompactRun,
+} from "./atlas-line-mode";
 
 const area: AtlasCompactArea = {
   name: "Sanctuary",
@@ -42,7 +47,8 @@ describe("atlasCompactLineState", () => {
 
     const state = atlasCompactLineState(area, run, "1:05");
 
-    expect(state.text).toBe("OCR 4 mods | Breach | 1:05");
+    expect(state.text).toBe("OCR 4 mods  |  Breach");
+    expect(state.runtimeLabel).toBe("1:05");
     expect(state.indicators).toEqual([
       { label: "R", value: "18%", tone: "reward" },
       { label: "Exp", value: "114%", tone: "reward" },
@@ -92,7 +98,8 @@ describe("atlasCompactLineState", () => {
       waystone_hazard_count: 2,
     }, run, "0:30");
 
-    expect(state.text).toBe("8 mods | Q:75% | Risk:2 | 0:30");
+    expect(state.text).toBe("8 mods  |  Q:75%  |  Risk:2");
+    expect(state.runtimeLabel).toBe("0:30");
     expect(state.indicators).toEqual([
       { label: "R", value: "42%", tone: "reward" },
       { label: "Pack", value: "11%", tone: "reward" },
@@ -154,10 +161,26 @@ describe("atlasCompactLineState", () => {
       },
     }, "2:10");
 
-    expect(state.text).toBe("Press Tab to read map mods | 2:10");
+    expect(state.text).toBe("Press Tab to read map mods");
+    expect(state.runtimeLabel).toBe("2:10");
     expect(state.indicators).toEqual([]);
     expect(state.riskReason).toBe("");
     expect(state.severity).toBe("none");
     expect(state.shouldPulse).toBe(false);
+  });
+
+  it("keeps the indicator signature stable across timer-only updates", () => {
+    const indicators = [
+      { label: "R", value: "42%", tone: "reward" as const },
+      { label: "Pack", value: "9%", tone: "reward" as const },
+      { label: "Rare", value: "43%", tone: "monster" as const },
+      { label: "Exp", value: "114%", tone: "reward" as const },
+    ];
+
+    expect(compactIndicatorSignature(indicators)).toBe(compactIndicatorSignature([...indicators]));
+    expect(compactIndicatorSignature(indicators)).not.toBe(compactIndicatorSignature([
+      ...indicators.slice(0, 3),
+      { label: "Exp", value: "115%", tone: "reward" },
+    ]));
   });
 });

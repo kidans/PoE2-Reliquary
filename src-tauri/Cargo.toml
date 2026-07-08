@@ -1,6 +1,6 @@
 [package]
 name = "reliquary"
-version = "0.1.5"
+version = "0.1.6"
 description = "A lightweight Path of Exile 2 overlay built with Rust and Tauri."
 authors = ["Reliquary Contributors"]
 edition = "2021"
@@ -35,4 +35,4 @@ url = "2"
 webbrowser = "1"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }

@@ -51,6 +51,8 @@ jobs:
           cp src-tauri/icons/icon.ico _site/brand/reliquary.ico
           cp -R market-feed/. _site/market-feed/
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

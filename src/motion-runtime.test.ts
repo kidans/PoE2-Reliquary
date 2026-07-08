@@ -81,6 +81,7 @@ describe("motion runtime policy", () => {
       "scan",
       "trade",
       "campaign",
+      "notes",
       "atlas",
       "data",
       "temple",

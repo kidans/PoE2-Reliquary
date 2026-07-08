@@ -422,7 +422,7 @@ export const TEMPLE_ROOMS: Record<TempleRoomId, TempleRoomDefinition> = {
     shortName: "AZ",
     color: "#e74c3c",
     category: "fixed",
-    icon: `${ICON_ROOT}/IconArchitect.webp`,
+    icon: `${ICON_ROOT}/IconAtziri.webp`,
     placeable: false,
     description: "Fixed final boss endpoint above the temple grid.",
     tierEffects: {
