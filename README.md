@@ -6,7 +6,9 @@ It runs as a transparent, always-on-top overlay using Tauri v2, with a Rust back
 
 Reliquary is local-first. It does not use OAuth, does not track personal data, and keeps user-specific settings and progress on your own machine. It only fetches current game data from trusted Path of Exile sources.
 
-Current release: **v0.1.6**.
+Current release: **v0.1.8**. This update improves the overlay and prepares it for PoE 2 1.0; launch-specific data and in-game verification are planned for v0.2.0.
+
+[See all v0.1.8 screenshots](public/readme/v0.1.8/README.md)
 
 ---
 
@@ -62,7 +64,7 @@ The Campaign tab brings your act timer, per-zone breakdown, campaign guide, and 
 
 The act sidebar shows your current time for each act (I-IV and Interlude), alongside a per-act death counter. Selecting an act shows every zone you have visited with an individual timer. Zones in the world areas data but not in the campaign guide still show up under an *Other tracked zones* section so nothing goes unaccounted for.
 
-![Campaign Timer](public/readme/Timerdata.png)
+![Campaign Timer](public/readme/v0.1.8/04-Campaign-Timer.png)
 
 Every endgame map you enter and exit is logged in the Map Runs view. The last five maps appear as compact cards across the top, and the full run history fills a horizontal bar chart below.
 
@@ -76,7 +78,7 @@ You can place rooms on a 9x9 isometric grid, manage room types and tiers, track 
 
 When the game enters Vaal Ruins, compact mode can automatically switch into the Temple planner strip so the route summary stays visible until you enter the Temple itself.
 
-![Incursion Temple Planner](public/readme/Temple.png)
+![Incursion Temple Planner](public/readme/v0.1.8/08-Temple.png)
 
 ### Notes
 
@@ -92,7 +94,7 @@ Hotkeys for scanning item metadata, scanning waystone metadata, and opening trad
 
 Discord Rich Presence is enabled by default and can be turned off in Settings. It can show the imported character name, level, class artwork, current campaign area, hideout, or map, elapsed area time, and confirmed OCR mechanics. Discord login and OAuth are not required; the integration talks only to the locally running Discord client.
 
-![Settings](public/readme/Settings.png)
+![Settings](public/readme/v0.1.8/09-Settings.png)
 
 ### Game Lifecycle
 
