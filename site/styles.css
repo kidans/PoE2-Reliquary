@@ -160,12 +160,14 @@ select { min-width: 190px; padding: 10px 34px 10px 12px; }
 .tool-ledger article > strong { color: var(--gold); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .screens { padding: 80px 0 150px; }
 .screens-heading { display: grid; grid-template-columns: 1.4fr .6fr; gap: 80px; align-items: end; }
-.screen-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 54px; }
-.screen-grid figure { margin: 0; position: relative; border: 1px solid var(--line); background: var(--ink-raised); overflow: hidden; }
-.screen-wide { grid-row: span 2; }
-.screen-grid img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.16,1,.3,1); }
-.screen-grid figure:hover img { transform: scale(1.012); }
-.screen-grid figcaption { position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; background: rgba(5,12,13,.9); border: 1px solid var(--line); color: #d6ddda; font-size: 12px; }
+.screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 54px; }
+.screen-grid figure { margin: 0; border: 1px solid var(--line); background: var(--ink-raised); }
+.screen-wide { grid-column: 1 / -1; }
+.screen-grid a, .screen-grid img { display: block; }
+.screen-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.screen-grid img { width: 100%; height: auto; }
+.screen-wide img { width: auto; max-width: 100%; }
+.screen-grid figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: #d6ddda; font-size: 12px; }
 .closing { display: grid; grid-template-columns: 1.2fr .8fr; gap: 100px; align-items: end; padding: 125px 7%; border-top: 1px solid var(--line); background: linear-gradient(120deg, rgba(51,112,108,.1), transparent 50%); }
 .closing h2 { margin: 0; font-family: var(--display); font-size: clamp(46px, 6vw, 92px); font-weight: 500; line-height: .9; }
 .closing > div:last-child { padding-bottom: 8px; }
@@ -208,7 +210,7 @@ footer { display: flex; justify-content: space-between; gap: 30px; padding: 26px
   .tool-ledger article { grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 4px; }
   .tool-ledger article > strong { grid-column: 2; }
   .screen-grid { grid-template-columns: 1fr; }
-  .screen-wide { grid-row: auto; }
+
   .closing { gap: 36px; padding: 90px 10px; }
   footer { flex-direction: column; }
 }

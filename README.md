@@ -32,7 +32,7 @@ The price check separates stronger roll-band matches from broader template-based
 
 This feature is intentionally labeled beta while modifier matching and official trade deep-link behavior continue to be refined against more real item examples.
 
-![Quick Price Check](public/readme/Scan.png)
+![Scan tab awaiting an item from the clipboard](public/readme/v0.1.8/02-Scan.png)
 
 ### Currency Rates
 
@@ -40,13 +40,15 @@ The Trade tab gives you a live view of currency and exchange-item values using c
 
 You can browse categories like currency, essences, fragments, runes, soul cores, catalysts, omens, unique equipment, unique relics, and more. Reliquary also includes sparkline trends, searchable exchange data, league-aware pricing, watchlist pins, and value comparisons across multiple quote currencies.
 
-![Currency Rates](public/readme/Currency.png)
+![Trade tab and market board](public/readme/v0.1.8/03-Trade.png)
 
 ### Profile
 
 The Profile tab can import a public PoE.ninja character URL or a Path of Building code. Reliquary uses that snapshot to classify the build and feed safer map-warning logic.
 
 PoE.ninja imports are preferred when available because they reflect current public leaderboard/server data. PoB imports are supported as a local fallback, but their available stats depend on the exported code.
+
+![Profile tab](public/readme/v0.1.8/01-Profile.png)
 
 ### Atlas And Map Tracker Beta
 
@@ -56,7 +58,9 @@ For area-only runs, Reliquary can also read the in-game Tab overlay through Wind
 
 If a map contains mods that match your hazard catalog, Reliquary surfaces them as warnings before you commit to the run. Line mode adds severity-aware glow so risky maps stay visible even when the full overlay is collapsed.
 
-![Compact Map HUD](public/readme/Guide%20and%20Timer.png)
+![Atlas tab](public/readme/v0.1.8/06-Atlas.png)
+
+![Compact line mode](public/readme/v0.1.8/10-Line-Mode.png)
 
 ### Campaign Tab
 
@@ -68,7 +72,7 @@ The act sidebar shows your current time for each act (I-IV and Interlude), along
 
 Every endgame map you enter and exit is logged in the Map Runs view. The last five maps appear as compact cards across the top, and the full run history fills a horizontal bar chart below.
 
-![Map Runs](public/readme/MapRuns.png)
+![Campaign Map Runs](public/readme/v0.1.8/04b-Campaign-Map-Runs.png)
 
 ### Temple Planner
 
@@ -85,6 +89,12 @@ When the game enters Vaal Ruins, compact mode can automatically switch into the 
 The Notes tab adds a small local reminder board for links, checklists, and pinned tasks. Pinned or due notes can surface below line mode as a compact notification tray, useful for build reminders, shopping lists, or campaign/map chores without leaving the overlay.
 
 Notes are stored locally and do not sync to any external account.
+
+![Notes tab](public/readme/v0.1.8/05-Notes.png)
+
+### Data
+
+![Data tab](public/readme/v0.1.8/07-Data.png)
 
 ### Settings
 
