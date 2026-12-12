@@ -40,13 +40,13 @@ The Trade tab gives you a live view of currency and exchange-item values using c
 
 You can browse categories like currency, essences, fragments, runes, soul cores, catalysts, omens, unique equipment, unique relics, and more. Reliquary also includes sparkline trends, searchable exchange data, league-aware pricing, watchlist pins, and value comparisons across multiple quote currencies.
 
-![Trade tab and market board](public/readme/v0.1.8/03-Trade.png)
+![Trade tab and Market Board warming up, with the wider league selector](public/readme/v0.1.9/03-Trade.png)
 
 ### Profile
 
 In **Profile → Import PoB/Text**, paste a Path of Building export code or readable build text. Reliquary keeps the snapshot locally and uses it to tailor map warnings. PoE.ninja character URL import and automatic refresh are no longer supported; existing snapshots are retained.
 
-![Profile tab](public/readme/v0.1.8/01-Profile.png)
+![Profile tab with local PoB import](public/readme/v0.1.9/01-Profile.png)
 
 ### Atlas And Map Tracker Beta
 
@@ -60,7 +60,7 @@ Click the area title in Line Mode to open the checklist. Campaign zones use avai
 
 ![Atlas tab](public/readme/v0.1.8/06-Atlas.png)
 
-![Compact line mode](public/readme/v0.1.8/10-Line-Mode.png)
+![Compact Line Mode with the campaign checklist open](public/readme/v0.1.9/10-Line-Mode.png)
 
 ### Campaign Tab
 
