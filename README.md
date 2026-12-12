@@ -6,7 +6,7 @@ It runs as a transparent, always-on-top overlay using Tauri v2, with a Rust back
 
 Reliquary is local-first. It does not use OAuth, does not track personal data, and keeps user-specific settings and progress on your own machine. It only fetches current game data from trusted Path of Exile sources.
 
-Current release: **v0.1.8**. This update improves the overlay and prepares it for PoE 2 1.0; launch-specific data and in-game verification are planned for v0.2.0.
+Current release: **[v0.1.9](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.1.9)**, a compatibility update for Conquerors of Wraeclast. It refreshes Scan data, separates Scan and Market league selection, and fixes Line Mode checklist access. **Act V and VI walkthroughs are not included.**
 
 [See all v0.1.8 screenshots](public/readme/v0.1.8/README.md)
 
@@ -44,9 +44,7 @@ You can browse categories like currency, essences, fragments, runes, soul cores,
 
 ### Profile
 
-The Profile tab can import a public PoE.ninja character URL or a Path of Building code. Reliquary uses that snapshot to classify the build and feed safer map-warning logic.
-
-PoE.ninja imports are preferred when available because they reflect current public leaderboard/server data. PoB imports are supported as a local fallback, but their available stats depend on the exported code.
+In **Profile → Import PoB/Text**, paste a Path of Building export code or readable build text. Reliquary keeps the snapshot locally and uses it to tailor map warnings. PoE.ninja character URL import and automatic refresh are no longer supported; existing snapshots are retained.
 
 ![Profile tab](public/readme/v0.1.8/01-Profile.png)
 
@@ -57,6 +55,8 @@ Reliquary reads your `Client.txt` log to detect when you enter a map. From there
 For area-only runs, Reliquary can also read the in-game Tab overlay through Windows OCR. This helps enrich map context when a waystone was not armed before entry. OCR is still heuristic, so the app shows confidence and evidence instead of silently pretending every read is perfect.
 
 If a map contains mods that match your hazard catalog, Reliquary surfaces them as warnings before you commit to the run. Line mode adds severity-aware glow so risky maps stay visible even when the full overlay is collapsed.
+
+Click the area title in Line Mode to open the checklist. Campaign zones use available walkthrough steps; endgame maps use your selected **Atlas → Focus** preset.
 
 ![Atlas tab](public/readme/v0.1.8/06-Atlas.png)
 
@@ -112,9 +112,9 @@ Reliquary watches for the real Path of Exile 2 process at a low cadence. When Po
 
 ---
 
-## Ready For PoE2 0.5
+## Path of Exile 2 compatibility
 
-Reliquary is tested for Path of Exile 2 version 0.5. It includes updated league data, campaign guide steps aligned with the 0.5 patch, Atlas map context tools, and Incursion Temple support based on the 0.4/0.5 mechanic.
+v0.1.9 updates English item and stat data for PoE 2 1.0. New modifiers and filters may still be missing. Campaign walkthroughs for Acts V and VI are not available yet; legacy campaign and Interlude progress is preserved.
 
 ---
 
@@ -132,7 +132,7 @@ Reliquary is tested for Path of Exile 2 version 0.5. It includes updated league 
 Reliquary uses data from several official and community Path of Exile sources:
 
 - [Official Path of Exile Trade API](https://www.pathofexile.com/trade2/search/poe2) - Live marketplace listings
-- [PoE.ninja](https://poe.ninja/poe2/economy/) - Cached economy snapshots, exchange rates, and optional public character snapshots
+- [PoE.ninja](https://poe.ninja/poe2/economy/) - Cached economy snapshots and exchange rates
 - [PoE2DB](https://poe2db.tw/us/) - Item families, league discovery, and modifier tier data
 - [RePoE](https://repoe-fork.github.io/poe2/) - World area metadata, mod data, and base item tags
 

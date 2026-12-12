@@ -126,6 +126,7 @@ select { min-width: 190px; padding: 10px 34px 10px 12px; }
 .market-state { min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; color: var(--muted); }
 .market-state strong { color: var(--paper); font-family: var(--display); font-size: 25px; font-weight: 500; }
 .market-state.is-error strong { color: var(--red); }
+.market-state.is-error span { max-width: 100%; overflow-wrap: anywhere; }
 .state-rule { width: 74px; height: 1px; margin-bottom: 12px; background: var(--cyan); }
 .market-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
 .mover-column { background: var(--ink); }
