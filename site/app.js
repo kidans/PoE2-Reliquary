@@ -176,7 +176,7 @@ function renderMovers(container, movers, direction, dataset) {
         element("img", { class: "quote-currency-icon", src: quoteCurrencyIcon(quoteCurrencyId), alt: quoteCurrencyLabel }),
       ]),
       element("small", { class: "mover-price-baseline", text: `from ${formatPrice(mover.baseline_price)} ${quoteCurrencyLabel}` }),
-      element("span", { class: direction === "positive" ? "change-positive" : "change-negative", text: `${signed(mover.change_percent)}%` }),
+      element("span", { class: direction === "positive" ? "change-positive" : "change-negative", text: changeLabel(mover.change_percent), title: `${signed(mover.change_percent)}%` }),
       element("small", { class: "confidence", text: mover.confidence }),
     ]);
     row.append(icon, name, value);
@@ -253,6 +253,7 @@ function formatComparisonWindow(milliseconds) {
 function leagueSlug(value) { return value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "unknown"; }
 function formatTimestamp(value) { return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)); }
 function formatPrice(value) { return new Intl.NumberFormat(undefined, { maximumFractionDigits: value >= 100 ? 0 : value >= 10 ? 1 : 2, notation: value >= 10000 ? "compact" : "standard" }).format(value); }
+function changeLabel(value) { return Math.abs(value) > 999 ? `${value > 0 ? ">+" : "<-"}999%` : `${signed(value)}%`; }
 function signed(value) { return `${value > 0 ? "+" : ""}${Number(value).toFixed(Math.abs(value) >= 10 ? 1 : 2)}`; }
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]); }
 function element(tag, attributes = {}, children = []) {

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: Reliquary",
+  "extensions": {
+    "colorMeta": {
+      "desk": { "role": "neutral", "displayName": "Soot Desk", "canonical": "#16110d", "tonalRamp": ["#0b0806", "#100c09", "#16110d", "#221a14", "#2c221a", "#3b2e22", "#5a4734", "#8c6c42"] },
+      "vellum": { "role": "neutral", "displayName": "Smoked Vellum", "canonical": "#cdb48a", "tonalRamp": ["#5a4734", "#8c6c42", "#a88a5c", "#bba074", "#cdb48a", "#d8c299", "#e4d4b0", "#f3e6cc"] },
+      "ink": { "role": "neutral", "displayName": "Iron-Gall Ink", "canonical": "#1b140e", "tonalRamp": ["#0e0a07", "#1b140e", "#2a1f15", "#3b2e22", "#4a3b2c", "#5a4734", "#7a6247", "#8c6c42"] },
+      "minium": { "role": "primary", "displayName": "Minium Red", "canonical": "#8a2312", "tonalRamp": ["#3a0e07", "#521409", "#6f1b0d", "#8a2312", "#a8321f", "#c04a35", "#d4705c", "#e6a090"] },
+      "verdigris": { "role": "secondary", "displayName": "Verdigris", "canonical": "#264b30", "tonalRamp": ["#0e1d13", "#162c1c", "#1d3a25", "#264b30", "#34663f", "#4a8458", "#76a883", "#a8c9b1"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "The single H1 with the SVG inked initial." },
+      "headline": { "displayName": "Chapter Headline", "purpose": "Chapter H2s with a red Roman numeral." },
+      "rubric": { "displayName": "Rubric Label", "purpose": "Small-caps labels, nav, column heads, plate numbers." },
+      "runic": { "displayName": "Runic Marginalia", "purpose": "Decorative vertical Elder Futhark gloss, aria-hidden." }
+    },
+    "shadows": [
+      { "name": "leaf-over-desk", "value": "0 24px 60px -18px rgb(0 0 0 / 0.75), 0 4px 12px rgb(0 0 0 / 0.4)", "purpose": "The only shadow: the vellum leaf resting on the desk." }
+    ],
+    "motion": [
+      { "name": "ink-vine", "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1) both (stroke-dashoffset 520 to 0; second vine delayed 0.25s)", "purpose": "Title initial vine is inked in on load; reduced-motion gated." },
+      { "name": "berry-blot", "value": "0.5s ease-out 1.2s both (scale 0.4 to 1, opacity)", "purpose": "Berries blot in after the vine." },
+      { "name": "seal-hover", "value": "background-color 160ms ease-out", "purpose": "Seal darkens to #6f1b0d on hover." }
+    ],
+    "breakpoints": [
+      { "name": "narrow-leaf", "value": "980px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Seal",
+      "kind": "button",
+      "refersTo": "seal",
+      "description": "Primary download action: a rubricated block with notched ends.",
+      "html": "<a class=\"ds-seal\" href=\"#\">Download v0.2.0</a>",
+      "css": ".ds-seal { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; background: #8a2312; color: #f3e6cc; font-family: 'Alegreya SC', 'Alegreya', serif; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; text-decoration: none; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); transition: background-color 160ms ease-out; } .ds-seal:hover { background: #6f1b0d; } .ds-seal:focus-visible { outline: 2px solid #a8321f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Link",
+      "kind": "button",
+      "refersTo": "ink-link",
+      "description": "Secondary action underlined with a minium rule.",
+      "html": "<a class=\"ds-ink-link\" href=\"#\">What changed in 0.2.0</a>",
+      "css": ".ds-ink-link { color: #1b140e; font-family: 'Alegreya', Georgia, serif; text-decoration: underline; text-decoration-color: #8a2312; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-ink-link:hover { color: #8a2312; } .ds-ink-link:focus-visible { outline: 2px solid #a8321f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Period Tabs",
+      "kind": "chip",
+      "refersTo": "period-tab",
+      "description": "Square segmented control for market period; active tab inverts to ink.",
+      "html": "<div class=\"ds-tabs\"><button type=\"button\">30 min</button><button type=\"button\" class=\"is-active\">1 day</button><button type=\"button\">7 days</button></div>",
+      "css": ".ds-tabs { display: inline-flex; border: 1px solid #1b140e; } .ds-tabs button { min-height: 42px; padding: 0 16px; border: 0; background: transparent; color: #3b2e22; font: 500 16px 'Alegreya SC', serif; cursor: pointer; } .ds-tabs button + button { border-left: 1px solid #1b140e; } .ds-tabs button.is-active { background: #1b140e; color: #d8c299; } .ds-tabs button:hover:not(.is-active) { color: #8a2312; } .ds-tabs button:focus-visible { outline: 2px solid #a8321f; outline-offset: 3px; }"
+    },
+    {
+      "name": "League Select",
+      "kind": "input",
+      "refersTo": "field-select",
+      "description": "Square select on pale vellum with a small-caps label.",
+      "html": "<label class=\"ds-field\"><span>League</span><select><option>Conquerors of Wraeclast</option></select></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: 'Alegreya SC', serif; font-size: 15px; color: #3b2e22; } .ds-field select { min-height: 42px; min-width: 15em; padding: 0 12px; border: 1px solid #1b140e; border-radius: 0; background: #d8c299; color: #1b140e; font: 17px 'Alegreya', Georgia, serif; } .ds-field select:focus-visible { outline: 2px solid #a8321f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Running Head",
+      "kind": "nav",
+      "description": "Logotype, roman-numeral chapter links and a small seal over a double rule.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-mark\" href=\"#\">Reliquary</a><nav><a href=\"#\"><span class=\"ds-num\">I</span> The item</a><a href=\"#\"><span class=\"ds-num\">II</span> The map</a></nav></header>",
+      "css": ".ds-head { display: flex; align-items: center; gap: 20px; padding: 22px 0 14px; border-bottom: 3px double rgb(27 20 14 / 0.55); font-family: 'Alegreya SC', serif; font-weight: 500; font-size: 17px; } .ds-mark { font-family: 'Grenze Gotisch', serif; font-weight: 800; font-size: 28px; color: #8a2312; text-decoration: none; line-height: 1; } .ds-head nav { display: flex; gap: 4px 18px; margin-left: auto; } .ds-head nav a { color: #3b2e22; text-decoration: none; padding: 6px 0; } .ds-head nav a:hover { color: #8a2312; } .ds-num { color: #8a2312; font-weight: 700; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "description": "Numbered screenshot in a double ink frame with italic caption.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-img\"></div><figcaption><span class=\"ds-plate-no\">Plate I</span> Sixty-five Regal Orbs, priced in place.</figcaption></figure>",
+      "css": ".ds-plate { margin: 0; } .ds-img { height: 120px; border: 1px solid #1b140e; outline: 1px solid #1b140e; outline-offset: 5px; background: #16110d; } .ds-plate figcaption { margin-top: 16px; font: italic 16px 'Alegreya', serif; color: #3b2e22; } .ds-plate-no { font-family: 'Alegreya SC', serif; font-style: normal; font-weight: 700; color: #8a2312; margin-right: 6px; }"
+    },
+    {
+      "name": "Ledger Facts",
+      "kind": "custom",
+      "description": "Ruled definition list: red small-caps keys, plain values.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Hotkey</dt><dd>Ctrl + C on the item, or your own</dd></div><div><dt>Prices</dt><dd>Official trade listings and poe.ninja</dd></div></dl>",
+      "css": ".ds-facts { margin: 0; border-top: 2px solid rgb(27 20 14 / 0.55); } .ds-facts div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid rgb(27 20 14 / 0.22); } .ds-facts dt { font: 700 17px 'Alegreya SC', serif; color: #8a2312; } .ds-facts dd { margin: 0; font: 17px 'Alegreya', serif; }"
+    },
+    {
+      "name": "Mover Row",
+      "kind": "custom",
+      "description": "Market ledger row: icon, name, tabular price and coloured change.",
+      "html": "<div class=\"ds-mover\"><div class=\"ds-ico\">D</div><div><strong>Divine Orb</strong><span>Currency</span></div><div class=\"ds-val\"><b>212</b><b class=\"ds-up\">+8.4%</b></div></div>",
+      "css": ".ds-mover { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgb(27 20 14 / 0.22); font-family: 'Alegreya', serif; } .ds-ico { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgb(27 20 14 / 0.55); font-family: 'Grenze Gotisch', serif; color: #8a2312; } .ds-mover strong { display: block; font-weight: 500; } .ds-mover span { font-size: 15px; color: #5a4734; } .ds-val { display: grid; grid-template-columns: auto auto; gap: 0 14px; justify-items: end; font-variant-numeric: lining-nums tabular-nums; } .ds-up { color: #264b30; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Saga Codex",
+    "overview": "The site is a single smoke-browned vellum leaf lying on a soot-stone desk. Features are numbered chapters, screenshots are numbered plates inside double ink rules, and the download is the colophon. Everything is iron-gall ink and red rubrication on aged skin; the live market ledger is set in the same ink as the prose.",
+    "keyCharacteristics": [
+      "One leaf, one desk: a single clipped vellum sheet (max 1240px) over a dark ground.",
+      "Rubrication carries all emphasis: red for numerals, initials, labels and the primary action.",
+      "Zero radius; shape comes from notched ends, double rules and a torn edge.",
+      "Flat surfaces; only the leaf casts a shadow.",
+      "Single authored motion: the title initial's vine is inked in on load."
+    ],
+    "rules": [
+      { "name": "The Rubric Rule", "body": "Red marks what is numbered, labelled, or clickable-as-action. Body prose is never red.", "section": "colors" },
+      { "name": "The Gain-Green Rule", "body": "Green means measured upward movement or live-feed OK, nothing else.", "section": "colors" },
+      { "name": "The Translucent Ink Rule", "body": "Dividers are the ink colour at partial alpha, never a separate grey.", "section": "colors" },
+      { "name": "The Small-Caps Label Rule", "body": "Labels are Alegreya SC at normal case, never uppercase-with-tracking, never an eyebrow above headings.", "section": "typography" },
+      { "name": "The Drop-Cap Rule", "body": "Each chapter's first paragraph opens with a 4.1em Grenze 800 red drop cap. One per chapter.", "section": "typography" },
+      { "name": "The Single Leaf Rule", "body": "Never add a second surface colour behind content; divide with ruled lines and the chapter diamond.", "section": "layout" },
+      { "name": "The Desk-Shadow-Only Rule", "body": "Only the leaf casts a shadow. Components inside it are flat and ruled.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface on the single vellum leaf; divide with ruled lines, the 2px list rule, 3px double rules, and the chapter diamond.",
+      "Do show app screenshots as numbered plates in the double ink frame with an italic caption led by a red small-caps \"Plate N\".",
+      "Do spend red (#8a2312) only on numerals, drop caps, labels, the seal and loss, and green (#264b30) only on gain and live-feed OK.",
+      "Do use Alegreya SC for labels and Grenze Gotisch for headings and initials; set market numerals in lining tabular figures, prose in old-style.",
+      "Do keep radius at 0 and make shape through clipping (notched seals, torn leaf) and rules.",
+      "Do keep prose within the 34em measure and leave the runic margin gloss decorative (aria-hidden, hidden at 980px).",
+      "Do gate any new motion on prefers-reduced-motion: no-preference and keep it to an ink or blot gesture."
+    ],
+    "donts": [
+      "Don't add cards, tinted bands, glass, gradients on text, or a second background colour inside the leaf.",
+      "Don't add shadows to inner components; only the leaf casts one.",
+      "Don't introduce rounded corners, pill chips, or glyph or emoji icons.",
+      "Don't return to a dark game-landing hero over a feature grid; the opening is a titled leaf with a plate.",
+      "Don't colour body prose red or use green for anything but gain.",
+      "Don't invent claims, testimonials or counts in plate captions or the ledger; show only measured movement."
+    ]
+  }
+}

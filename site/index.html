@@ -3,169 +3,178 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ready for Path of Exile 2 1.0: Conquerors of Wraeclast. Download Reliquary v0.2.0, a free Windows overlay with Acts I–VI walkthroughs, live trade listings and currency tier comparisons." />
-    <meta name="theme-color" content="#071011" />
-    <title>Reliquary v0.2.0 | Ready for Path of Exile 2 1.0</title>
+    <meta name="description" content="Reliquary v0.2.0: a free Windows overlay for Path of Exile 2 1.0. Price checks on Exiled Exchange 2's own engine, map danger reads, Acts I–VI walkthroughs and a live market board." />
+    <meta name="theme-color" content="#16110d" />
+    <title>Reliquary v0.2.0 · a field companion for Path of Exile 2</title>
     <link rel="icon" href="./brand/reliquary.ico" />
-    <link rel="stylesheet" href="./styles.css?v=019-release" />
-    <script type="module" src="./app.js"></script>
+    <link rel="preload" href="./fonts/grenze-gotisch-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css?v=020-codex" />
+    <script type="module" src="./app.js?v=020-codex"></script>
   </head>
   <body>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Reliquary home">
-          <span class="brand-name">Reliquary</span>
-          <span class="brand-note">Path of Exile 2 field companion</span>
-        </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#market">Market</a>
-          <a href="#field-tools">Tools</a>
-          <a href="#screens">Screens</a>
-        </nav>
-        <a class="download-link" href="https://github.com/kidans/PoE2-Reliquary/releases/latest">Download</a>
-      </header>
+    <!--
+      THESIS: The site is one smoke-browned saga leaf. Features are chapters, app screenshots are numbered plates, the download is the colophon. Refuses the dark game-landing hero plus feature grid.
+      OWN-WORLD: Soot-stone desk (#16110d) under a smoked tan vellum leaf (#cdb48a) with burned edges; iron-gall ink (#1b140e); minium red rubrics and initials (#8a2312); verdigris for gains (#264b30). Grenze Gotisch bookhand, Alegreya text, Alegreya SC rubrics, Elder Futhark marginalia. Plates framed in double ink rules.
+      STORY: A PoE 2 player sees the overlay pricing a Regal stack, learns it runs EE2's own engine, reads map dangers, tracks six acts, sees live prices move, and downloads v0.2.0.
+      FIRST VIEWPORT: Running head with chapter links and Download. Left: giant minium R inked with a knot vine, "eliquary" in bookhand, one-line offer, Download v0.2.0 (primary), release notes. Right: Plate I, the Scan of a Regal Orb stack, tall in a double rule. Runic gloss in the outer margin.
+      FORM: Saga Codex, grounded candidate 7 of 7; seed key ed57e55f. Exceptions kept on purpose: chapter and plate numerals are the codex structure (captions cross-reference plates); the title runs to 120px because the initial is the form's signature.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+    <a class="skip" href="#leaf">Skip to the page</a>
+    <div class="desk">
+      <article class="leaf" id="leaf">
+        <header class="running-head">
+          <a class="mark" href="#top" aria-label="Reliquary, back to top">Reliquary</a>
+          <nav aria-label="Chapters">
+            <a href="#item"><span class="num">I</span> The item</a>
+            <a href="#map"><span class="num">II</span> The map</a>
+            <a href="#road"><span class="num">III</span> Six acts</a>
+            <a href="#market"><span class="num">IV</span> Market</a>
+            <a href="#plates"><span class="num">V</span> Plates</a>
+          </nav>
+          <a class="seal seal--small" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0">Download</a>
+        </header>
 
-      <main id="top">
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">Ready for Path of Exile 2 1.0</p>
-            <h1>Read the item.<br />Read the map.<br /><span>Keep moving.</span></h1>
-            <p class="hero-intro">
-              Take on Conquerors of Wraeclast with walkthroughs for all six acts. Copy an item to check live listings, see what your stack is worth and compare Greater and Perfect currency prices.
-            </p>
-            <div class="hero-actions">
-              <a class="primary-action" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0">Get v0.2.0 free</a>
-              <a class="text-action" href="https://github.com/kidans/PoE2-Reliquary/blob/main/CONTRIBUTING.md">Contribute</a>
+        <section class="opening" id="top" aria-labelledby="title">
+          <div class="opening-text">
+            <h1 id="title" class="title">
+              <span class="initial" aria-hidden="true">
+                <svg viewBox="0 0 220 260" role="presentation">
+                  <path class="vine" d="M18 246 C 4 196, 40 176, 30 130 S 2 60, 40 26 S 118 2, 142 34" />
+                  <path class="vine vine--b" d="M200 250 C 214 206, 176 196, 190 150 S 214 86, 184 56" />
+                  <circle class="berry" cx="142" cy="34" r="5" /><circle class="berry" cx="184" cy="56" r="4" /><circle class="berry" cx="30" cy="130" r="4" />
+                  <text x="112" y="212" text-anchor="middle">R</text>
+                </svg>
+              </span><span class="title-rest" aria-hidden="true">eliquary</span>
+              <span class="visually-hidden">Reliquary</span>
+            </h1>
+            <p class="lede">A field companion for <em>Path of Exile 2</em>. It sits beside the game, prices what you copy, reads the map you are about to run, and keeps your road through all six acts.</p>
+            <div class="actions">
+              <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0">Download v0.2.0</a>
+              <a class="ink-link" href="https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md">What changed in 0.2.0</a>
             </div>
-            <dl class="hero-facts">
-              <div><dt>Platform</dt><dd>Windows</dd></div>
-              <div><dt>Runtime</dt><dd>Tauri + native Rust</dd></div>
-              <div><dt>Data</dt><dd>Official trade + PoE.ninja</dd></div>
+            <p class="terms"><span>Free</span><span>Windows 10 and 11</span><span>MSI or setup.exe</span><span>Built for Conquerors of Wraeclast</span><span id="hero-feed-status">checking the market feed</span></p>
+          </div>
+          <figure class="plate plate--tall">
+            <a href="./readme/v0.2.0/02-Scan.png"><img src="./readme/v0.2.0/02-Scan.png" width="574" height="1186" alt="Reliquary Scan pricing a stack of 65 Regal Orbs: 60 exalted for the stack, a seven-day trend, and the Regal, Greater Regal and Perfect Regal tiers" /></a>
+            <figcaption><span class="plate-no">Plate I</span> Sixty-five Regal Orbs, priced in place: stack value, seven-day trend, and every tier of the orb.</figcaption>
+          </figure>
+          <p class="gloss gloss--edge" aria-hidden="true">ᚱᛖᛚᛁᚲᚢᚨᚱᛃ ᛫ ᚠᛁᛖᛚᛞ ᛫ ᚲᛟᛗᛈᚨᚾᛁᛟᚾ</p>
+        </section>
+
+        <section class="chapter" id="item" aria-labelledby="item-h">
+          <div class="chapter-text">
+            <h2 id="item-h"><span class="num">I.</span> Of the item and its worth</h2>
+            <p><span class="drop">C</span>opy an item in the game and Scan answers before you have looked away. It does not imitate Exiled Exchange&nbsp;2; it runs EE2&nbsp;v1.0.101's own parser, filter presets, Trade2 queries, seller grouping and bulk exchange, carried inside Reliquary. You do not need EE2 running.</p>
+            <p>Bulk currency gets the full reading: unit price, seven-day spread, volume per hour, what your stack and a full stack are worth, and the other tiers of the same orb beside it.</p>
+            <dl class="ledger-facts">
+              <div><dt>Side by side with EE2</dt><dd>Same match counts, price order and exchange offers on Conquerors of Wraeclast</dd></div>
+              <div><dt>Prices</dt><dd>Official trade listings and poe.ninja, per league, never borrowed from another league</dd></div>
+              <div><dt>Hotkey</dt><dd>Ctrl&nbsp;+&nbsp;C on the item, or your own</dd></div>
             </dl>
           </div>
-          <div class="hero-visual" aria-label="Reliquary scan and price-check interface">
-            <div class="hero-frame">
-              <img src="./readme/v0.2.0/02-Scan.png" alt="Regal Orb stack value, seven-day trend and prices for all three tiers" />
-            </div>
-            <div class="feed-pulse">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Shared economy tape</span>
-              <strong id="hero-feed-status">Checking feed</strong>
-            </div>
+          <div class="chapter-side">
+            <figure class="plate plate--detail">
+              <img src="./plates/scan-value.png" width="574" height="252" alt="Detail of Scan: 88 Divine and 24.8k Regal Orbs traded per hour, 1/1.1 exalted each, 54% seven-day spread, 65 orbs worth 60 exalted, a stack of 20 worth 18, and Greater and Perfect Regal at 3 and 34 exalted" loading="lazy" />
+              <figcaption><span class="plate-no">Plate I, detail</span> Volume, unit price, seven-day spread, your stack, a full stack, and the orb's higher tiers.</figcaption>
+            </figure>
+          <aside class="gloss gloss--note"><strong>Not yet compared:</strong> weapons, uniques, gems, flasks, charms, jewels and tablets have not been checked side by side with EE2. EE2 itself has moved to 1.0.104; Reliquary stays on 1.0.101 until it is re-tested.</aside>
           </div>
         </section>
 
-        <section class="market-section" id="market">
-          <header class="section-heading market-heading">
+        <section class="chapter chapter--flip" id="map" aria-labelledby="map-h">
+          <figure class="plate">
+            <a href="./readme/v0.1.8/06-Atlas.png"><img src="./readme/v0.1.8/06-Atlas.png" width="1072" height="824" alt="Atlas overview with the current map, armed waystone and safety summary" loading="lazy" /></a>
+            <figcaption><span class="plate-no">Plate II</span> Atlas, with the armed waystone and its dangers for your build (v0.1.8).</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h2 id="map-h"><span class="num">II.</span> Of the map and its dangers</h2>
+            <p><span class="drop">O</span>pen the map with Tab and Reliquary reads the modifiers off the screen with Windows' own text recognition. It weighs them against your build, imported from a Path of Building export, and tells you which ones will hurt.</p>
+            <p>Line Mode folds the whole overlay into one strip above the game: the map, its timer, rarity, pack size, and the worst danger in plain words.</p>
+            <figure class="plate plate--strip">
+              <img src="./readme/v0.1.9/10-Line-Mode.png" width="558" height="125" alt="Line Mode strip with the campaign checklist open" loading="lazy" />
+              <figcaption><span class="plate-no">Plate III</span> Line Mode (v0.1.9).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="road" aria-labelledby="road-h">
+          <div class="chapter-text">
+            <h2 id="road-h"><span class="num">III.</span> Of the road through six acts</h2>
+            <p><span class="drop">E</span>very zone of the 1.0 campaign, Acts I to VI, with its steps, its bosses and its permanent rewards. Your time and deaths are kept per act and per zone from the game's own log, so the timer follows you without a key press.</p>
+            <p>Acts V and VI were mapped from real Client.txt runs and written from conquestcapped.com's 1.0 guides. Progress from the old Interludes is kept apart, not lost.</p>
+          </div>
+          <figure class="plate">
+            <a href="./readme/v0.2.0/04-Campaign-Timer.png"><img src="./readme/v0.2.0/04-Campaign-Timer.png" width="1074" height="826" alt="Campaign timer showing all eight Act VI zones" loading="lazy" /></a>
+            <figcaption><span class="plate-no">Plate IV</span> The Act VI road, zone by zone.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter chapter--market" id="market" aria-labelledby="market-h">
+          <header class="market-head">
             <div>
-              <p class="eyebrow">Shared economy tape</p>
-              <h2>Market Board</h2>
+              <h2 id="market-h"><span class="num">IV.</span> Of the market, as it moves</h2>
               <p id="market-summary">Loading the latest shared snapshots.</p>
             </div>
             <div class="market-controls">
-              <label>
+              <label class="field">
                 <span>League</span>
                 <select id="league-select" aria-label="Market league" disabled>
                   <option>Loading leagues</option>
                 </select>
               </label>
               <div class="period-tabs" role="group" aria-label="Market period">
-                <button type="button" data-period="30m">30M</button>
-                <button type="button" class="is-active" data-period="1d">1D</button>
-                <button type="button" data-period="7d">7D</button>
+                <button type="button" data-period="30m">30 min</button>
+                <button type="button" class="is-active" data-period="1d">1 day</button>
+                <button type="button" data-period="7d">7 days</button>
               </div>
             </div>
           </header>
-
-          <div class="market-meta">
-            <span id="market-source">GitHub Pages shared history</span>
-            <span id="market-updated">Waiting for snapshot</span>
-            <button type="button" id="market-refresh">Refresh</button>
-          </div>
+          <p class="market-meta"><span id="market-source">Shared history</span> · <span id="market-updated">waiting for a snapshot</span> · <button type="button" id="market-refresh" class="ink-link">Refresh</button></p>
 
           <div id="market-state" class="market-state" aria-live="polite">
             <div class="state-rule"></div>
             <strong>Connecting to the shared feed</strong>
-            <span>Reliquary will show only measured movement from real snapshots.</span>
+            <span>Only movement measured from real snapshots is shown.</span>
           </div>
 
           <div id="market-lists" class="market-lists" hidden>
-            <section class="mover-column winner-column">
-              <header><span>Gaining</span><strong>Winners</strong></header>
-              <div id="winner-list" class="mover-list" tabindex="0" aria-label="Market winners"></div>
+            <section class="mover-column winner-column" aria-labelledby="rising-h">
+              <h3 id="rising-h">Rising</h3>
+              <div id="winner-list" class="mover-list" tabindex="0" aria-label="Rising items"></div>
             </section>
-            <section class="mover-column loser-column">
-              <header><span>Falling</span><strong>Losers</strong></header>
-              <div id="loser-list" class="mover-list" tabindex="0" aria-label="Market losers"></div>
+            <section class="mover-column loser-column" aria-labelledby="falling-h">
+              <h3 id="falling-h">Falling</h3>
+              <div id="loser-list" class="mover-list" tabindex="0" aria-label="Falling items"></div>
             </section>
           </div>
+          <p class="gloss gloss--inline">The same board lives in the app's Trade tab, beside every exchange and unique category.</p>
         </section>
 
-        <section class="field-tools" id="field-tools">
-          <header class="section-heading">
-            <p class="eyebrow">Built around the run</p>
-            <h2>Less tabbing out. Better decisions in motion.</h2>
-          </header>
-          <div class="tool-ledger">
-            <article>
-              <span class="tool-index">01</span>
-              <div><h3>Scan and price</h3><p>Compare live listings with the embedded Exiled Exchange 2 engine. Check currency tiers, hourly volume and seven-day trends in the same panel.</p></div>
-              <strong>Ctrl + C</strong>
-            </article>
-            <article>
-              <span class="tool-index">02</span>
-              <div><h3>Atlas field read</h3><p>Read the in-game Tab overlay, retain map context, and surface build-aware danger, rarity, pack size, and experience.</p></div>
-              <strong>OCR</strong>
-            </article>
-            <article>
-              <span class="tool-index">03</span>
-              <div><h3>Temple workshop</h3><p>Lay out rooms on the isometric grid, inspect upgrade paths, calculate effects, and simulate destabilization safely.</p></div>
-              <strong>Planner</strong>
-            </article>
-            <article>
-              <span class="tool-index">04</span>
-              <div><h3>Economy context</h3><p>Browse exchange and unique categories or use the shared tape to find liquid movers across 30-minute, 1-day, and 7-day periods.</p></div>
-              <strong>Market</strong>
-            </article>
-            <article>
-              <span class="tool-index">05</span>
-              <div><h3>Campaign walkthrough</h3><p>Track time and deaths through Acts I–VI. Click the area title in Line Mode to open a checklist for your current zone.</p></div>
-              <strong>Acts I–VI</strong>
-            </article>
+        <section class="chapter chapter--plates" id="plates" aria-labelledby="plates-h">
+          <h2 id="plates-h"><span class="num">V.</span> Of the lesser tools</h2>
+          <p class="plates-intro">The rest of the overlay, as it looks today. Plates from v0.1.8 and v0.1.9 show screens that have changed little since. Seller names are hidden.</p>
+          <div class="plate-grid">
+            <figure class="plate"><a href="./readme/v0.1.9/01-Profile.png"><img src="./readme/v0.1.9/01-Profile.png" width="544" height="824" alt="Profile tab with a local Path of Building import" loading="lazy" /></a><figcaption><span class="plate-no">Plate V</span> Profile</figcaption></figure>
+            <figure class="plate"><a href="./readme/v0.1.9/03-Trade.png"><img src="./readme/v0.1.9/03-Trade.png" width="1072" height="824" alt="Trade tab with the Market Board and league selector" loading="lazy" /></a><figcaption><span class="plate-no">Plate VI</span> Trade</figcaption></figure>
+            <figure class="plate"><a href="./readme/v0.1.8/08-Temple.png"><img src="./readme/v0.1.8/08-Temple.png" width="1456" height="792" alt="Temple planner on the isometric room grid" loading="lazy" /></a><figcaption><span class="plate-no">Plate VII</span> Temple planner</figcaption></figure>
+            <figure class="plate"><a href="./readme/v0.1.8/04b-Campaign-Map-Runs.png"><img src="./readme/v0.1.8/04b-Campaign-Map-Runs.png" width="1072" height="824" alt="Campaign Map Runs history" loading="lazy" /></a><figcaption><span class="plate-no">Plate VIII</span> Map runs</figcaption></figure>
+            <figure class="plate"><a href="./readme/v0.1.8/05-Notes.png"><img src="./readme/v0.1.8/05-Notes.png" width="680" height="540" alt="Notes tab with pinned reminders" loading="lazy" /></a><figcaption><span class="plate-no">Plate IX</span> Notes</figcaption></figure>
+            <figure class="plate"><a href="./readme/v0.1.8/09-Settings.png"><img src="./readme/v0.1.8/09-Settings.png" width="812" height="684" alt="Settings tab with accent, transparency and hotkeys" loading="lazy" /></a><figcaption><span class="plate-no">Plate X</span> Settings</figcaption></figure>
           </div>
         </section>
 
-        <section class="screens" id="screens">
-          <header class="section-heading screens-heading">
-            <h2>Reliquary screenshots</h2>
-            <p>Scan and the Act VI timer are from v0.2.0. Other views are from v0.1.8 and v0.1.9. Seller names are hidden for privacy.</p>
-          </header>
-          <div class="screen-grid">
-            <figure><a href="./readme/v0.1.9/01-Profile.png"><img src="./readme/v0.1.9/01-Profile.png" alt="Profile tab showing local PoB import" loading="lazy" /></a><figcaption>Profile</figcaption></figure>
-            <figure><a href="./readme/v0.2.0/02-Scan.png"><img src="./readme/v0.2.0/02-Scan.png" alt="Scan with Regal, Greater Regal and Perfect Regal prices" loading="lazy" /></a><figcaption>Currency Scan</figcaption></figure>
-            <figure><a href="./readme/v0.1.9/03-Trade.png"><img src="./readme/v0.1.9/03-Trade.png" alt="Market Board warming up with the wider league selector" loading="lazy" /></a><figcaption>Trade</figcaption></figure>
-            <figure><a href="./readme/v0.2.0/04-Campaign-Timer.png"><img src="./readme/v0.2.0/04-Campaign-Timer.png" alt="Campaign timer showing all eight Act VI zones" loading="lazy" /></a><figcaption>Act VI timer</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/04b-Campaign-Map-Runs.png"><img src="./readme/v0.1.8/04b-Campaign-Map-Runs.png" alt="Campaign Map Runs screenshot, full size" loading="lazy" /></a><figcaption>Campaign Map Runs</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/05-Notes.png"><img src="./readme/v0.1.8/05-Notes.png" alt="Notes tab screenshot, full size" loading="lazy" /></a><figcaption>Notes</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/06-Atlas.png"><img src="./readme/v0.1.8/06-Atlas.png" alt="Atlas tab screenshot, full size" loading="lazy" /></a><figcaption>Atlas</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/07-Data.png"><img src="./readme/v0.1.8/07-Data.png" alt="Data tab screenshot, full size" loading="lazy" /></a><figcaption>Data</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/08-Temple.png"><img src="./readme/v0.1.8/08-Temple.png" alt="Temple planner screenshot, full size" loading="lazy" /></a><figcaption>Temple</figcaption></figure>
-            <figure><a href="./readme/v0.1.8/09-Settings.png"><img src="./readme/v0.1.8/09-Settings.png" alt="Settings tab screenshot, full size" loading="lazy" /></a><figcaption>Settings</figcaption></figure>
-            <figure class="screen-wide"><a href="./readme/v0.1.9/10-Line-Mode.png"><img src="./readme/v0.1.9/10-Line-Mode.png" alt="Compact Line Mode with the campaign checklist open" loading="lazy" /></a><figcaption>Line Mode</figcaption></figure>
+        <footer class="colophon" aria-labelledby="colophon-h">
+          <h2 id="colophon-h" class="colophon-line">Here the leaf ends, and the overlay begins.</h2>
+          <div class="actions actions--center">
+            <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0">Download v0.2.0</a>
+            <a class="ink-link" href="https://github.com/kidans/PoE2-Reliquary/blob/main/CONTRIBUTING.md">Send a missing mod or a better route</a>
           </div>
-        </section>
-
-        <section class="closing">
-          <div><p class="eyebrow">Contributors welcome</p><h2>Found a missing mod<br />or a better route?</h2></div>
-          <div><p>Share a copied item, correct a walkthrough step or send a fix. Official downloads are free and never require a paid key.</p><a class="primary-action" href="https://github.com/kidans/PoE2-Reliquary/blob/main/CONTRIBUTING.md">How to contribute</a></div>
-        </section>
-      </main>
-
-      <footer>
-        <span>Reliquary is an unofficial community project and is not affiliated with or endorsed by Grinding Gear Games.</span>
-        <span>Economy data sourced from PoE.ninja. Trade results use pathofexile.com/trade.</span>
-        <span>© 2025–2026 Reliquary Contributors. <a href="https://github.com/kidans/PoE2-Reliquary/blob/main/LICENSE">Noncommercial software terms</a> · Original docs and artwork: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</span>
-      </footer>
+          <p class="fine">Reliquary is an unofficial community project, not affiliated with or endorsed by Grinding Gear Games. Economy data from poe.ninja; trade results from pathofexile.com/trade. Official downloads are free and never need a paid key.</p>
+          <p class="fine">© 2025–2026 Reliquary Contributors · <a href="https://github.com/kidans/PoE2-Reliquary/blob/main/LICENSE">Noncommercial software terms</a> · Docs and artwork <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Fonts under the SIL Open Font License.</p>
+        </footer>
+      </article>
     </div>
   </body>
 </html>
