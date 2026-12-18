@@ -1,39 +1,71 @@
-MIT License
-
+Reliquary — licensing and attribution from v0.2.0
 Copyright (c) 2025-2026 Reliquary Contributors
+Official project: https://github.com/kidans/PoE2-Reliquary
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope and prior grants
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+These grants apply only to original Reliquary material that the respective
+copyright holders have authority to license on these terms. They do not
+revoke or narrow permissions already granted for earlier material. The
+previous notice is preserved in LICENSES/Reliquary-legacy.txt. Previously
+licensed contributions remain available under their original terms. New
+material does not inherit a previous commercial permission merely because
+it appears in the same file. Separately licensed material is excluded.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Reliquary Noncommercial Software License 1.0
 
----
+For original Reliquary software covered by this license, including source
+code, scripts, stylesheets and executable forms, permission is granted, free
+of charge, to use, copy, study, modify and redistribute the software and
+modified versions for noncommercial purposes, subject to these conditions:
 
-NON-AI TRAINING ADDITIONAL TERMS
+* Keep this license, the copyright notice, project URL and applicable
+  third-party notices with copies or substantial portions, including binary
+  distributions. Identify any modifications and their authors, and clearly
+  distinguish unofficial builds. Do not claim endorsement by the project.
+* Noncommercial means not primarily intended for or directed toward
+  commercial advantage or monetary compensation. You may not sell, rent,
+  paywall, bundle with a paid product, or offer paid access to the covered
+  software or modified versions without separate permission from the
+  relevant rights holders. Redistribution must be free of charge and
+  preserve these conditions for the covered software.
+* This grant does not permit machine learning training, text and data
+  mining, AI model generation, or automated harvesting of the software
+  for training or feeding large language models.
 
-Permission is NOT granted for this Software to be utilized for machine
-learning training, text and data mining, or artificial intelligence model
-generation. Any automated harvesting of this codebase for the purpose of
-feeding LLMs constitutes a violation of this license agreement.
+This is a noncommercial, source-available software license, not an
+OSI-approved open source license. No trademark license is granted.
+Nothing here limits uses permitted independently by law.
 
----
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE AUTHORS AND
+COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE SOFTWARE OR ITS USE, IN CONTRACT, TORT OR OTHERWISE.
 
-PATH OF EXILE ASSETS DISCLAIMER
+3. Original documentation and artwork
+
+Unless marked otherwise, original Reliquary documentation (including README,
+CONTRIBUTING, release notes, guides and website copy) and original visual
+artwork are licensed under Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+
+Credit Reliquary Contributors, link the project and license, indicate
+changes, and share adaptations on the same or compatible terms under the
+license. Section 2 does not apply to this material. The CC legal code
+controls. Third-party elements embedded in screenshots are excluded.
+
+4. Third parties
+
+Dependencies, imported code and data, third-party guides, fonts, game art,
+logos and trademarks retain their own terms. This license grants no rights
+in them. Exiled Exchange 2 code is MIT licensed; see the accompanying MIT
+notice (EXILED-EXCHANGE-2-MIT.txt in distributions). See the project README
+for additional sources and credits.
 
 Reliquary is an unofficial fan-made tool. It is not affiliated with, endorsed
 by, sponsored by, or approved by Grinding Gear Games. Path of Exile, Path of
-Exile 2, and related game content, trademarks, and assets are the property of
-Grinding Gear Games.
+Exile 2 and related game content, trademarks and assets belong to Grinding
+Gear Games.

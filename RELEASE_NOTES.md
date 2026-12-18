@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.2.0 — Ready for Path of Exile 2 1.0: Conquerors of Wraeclast
+
+- **Scan now runs Exiled Exchange 2 v1.0.101's own engine.** The English parser, filter presets, Trade2 queries, seller grouping, listing previews and bulk exchange use EE2 code (MIT), with Reliquary's own controls and rate-limited transport. A running EE2 is not required. In side-by-side checks on Conquerors of Wraeclast, both apps returned 39 Regal Orb offers and 48 Orb of Augmentation offers. Separate searches sometimes differed in totals, ordering or individual listings. Reliquary applies a Waystone's tier filter where EE2 left it blank.
+- **Bulk currency values.** Exchange scans show EE2's poe.ninja block: unit price, 7-day spread and trend, volume per hour, your stack and full-stack value, and the other tiers of the same item (Regal, Greater Regal, Perfect Regal). Prices are cached per league; another league's prices are never used.
+- **Acts V and VI.** The Campaign tab times and counts deaths for the 1.0 Acts V and VI, using area IDs confirmed in real Client.txt logs. Walkthroughs for both acts are included, written from conquestcapped.com's 1.0 guides. Act VI's world map is no longer counted as Legacy Interlude. Earlier Interlude progress stays under Legacy Interlude.
+- **Map reading.** Tab OCR uses Windows' built-in text recognition in a rewritten module. Screenshots are only saved when `RELIQUARY_OCR_DEBUG_DIR` is set.
+
+**Contributors welcome.** See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting and testing guidance. Official downloads are free. The [new noncommercial terms](LICENSE) cover original software and CC BY-NC-SA 4.0 covers original documentation and artwork. Earlier grants and third-party licenses remain intact.
+
+**Known limits:** Scan uses EE2 v1.0.101. Not every item class has been compared side by side. Campaign timer totals may include time since the last recorded area when the game is closed.
+
+## v0.1.9 — Conquerors of Wraeclast compatibility update
+
+- Refreshes Scan's English item and stat data from Exiled Exchange 2 v0.16.5, retaining supplemental Trade IDs from the previous catalog. New launch-only filters and context-dependent modifiers are not fully covered.
+- The league picker uses official leagues on Scan and the public PoE.ninja economy league list on Trade. Market Board can fall back to its own published league catalog when live discovery is unavailable. The Market selection is saved separately.
+- Profile import supports local Path of Building export codes and readable build text. PoE.ninja character URL import and refresh have been retired because the profile API is not available to third-party apps. Existing profile snapshots are retained.
+- Click the area title in Line Mode for a campaign checklist or the selected Atlas Focus checklist in endgame maps.
+- **Campaign helper:** The new Act V/VI walkthroughs are not included. The live RePoE metadata can identify new zones by name, but final-act progression has not been verified against live client logs. Existing progress remains intact and is not reassigned to the new acts.
+
 ## v0.1.6 - Notes, Temple Compact Flow, And Scrollbar Polish
 
 This release finishes the Nordic runic polish pass that followed `v0.1.5`. It adds local notes, improves Temple line-mode behavior, cleans up process lifecycle handling, and replaces the last noisy scroll behavior with a single app-owned Nordic scrollbar layer.

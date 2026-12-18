@@ -6,7 +6,11 @@ It runs as a transparent, always-on-top overlay using Tauri v2, with a Rust back
 
 Reliquary is local-first. It does not use OAuth, does not track personal data, and keeps user-specific settings and progress on your own machine. It only fetches current game data from trusted Path of Exile sources.
 
-Current release: **[v0.1.9](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.1.9)**, a compatibility update for Conquerors of Wraeclast. It refreshes Scan data, separates Scan and Market league selection, and fixes Line Mode checklist access. **Act V and VI walkthroughs are not included.**
+**[Download Reliquaryfor free](https://github.com/kidans/PoE2-Reliquary/releases/latest)** · [Report a problem](https://github.com/kidans/PoE2-Reliquary/issues/new) · [Contribute](CONTRIBUTING.md)
+
+**[Reliquary v0.2.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0) is ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Follow Acts I–VI, compare currency tiers and check live trade listings without leaving the game. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
+
+**Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
 [See all v0.1.8 screenshots](public/readme/v0.1.8/README.md)
 
@@ -28,11 +32,11 @@ The custom Nordic scrollbar is now app-owned rather than the native WebView bar.
 
 Copy an item in Path of Exile 2 with `Ctrl+C`, and Reliquary parses it automatically. It identifies the item family, rarity, and modifiers, then checks live marketplace listings through the official `trade2` API.
 
-The price check separates stronger roll-band matches from broader template-based results, tracks rate-limit pressure, caches exact-repeat searches briefly, and avoids unnecessary API spam.
+Scan uses the [Exiled Exchange 2 v1.0.101 engine](https://github.com/Kvan7/Exiled-Exchange-2/tree/dc2a099b925dd3812540d1cf4188a3da0a8f68ea) ([MIT notice](LICENSES/EXILED-EXCHANGE-2-MIT.txt)). You do not need to run EE2. Identified rares and Waystones wait for **Search**. Currency scans compare offers, the value of your stack, hourly volume, seven-day trends and available tiers for your Scan league.
 
 This feature is intentionally labeled beta while modifier matching and official trade deep-link behavior continue to be refined against more real item examples.
 
-![Scan tab awaiting an item from the clipboard](public/readme/v0.1.8/02-Scan.png)
+![Scan comparing Regal, Greater Regal and Perfect Regal Orbs. Seller names are hidden.](public/readme/v0.2.0/02-Scan.png)
 
 ### Currency Rates
 
@@ -66,9 +70,9 @@ Click the area title in Line Mode to open the checklist. Campaign zones use avai
 
 The Campaign tab brings your act timer, per-zone breakdown, campaign guide, and map run history into one dedicated view. It is split into two sub-tabs: Timer and Map Runs.
 
-The act sidebar shows your current time for each act (I-IV and Interlude), alongside a per-act death counter. Selecting an act shows every zone you have visited with an individual timer. Zones in the world areas data but not in the campaign guide still show up under an *Other tracked zones* section so nothing goes unaccounted for.
+Open **Campaign → Timer** to see zone times and deaths for Acts I–VI. Earlier Interlude progress stays under **Legacy Interlude**. In Line Mode, click the current area title to open its walkthrough checklist.
 
-![Campaign Timer](public/readme/v0.1.8/04-Campaign-Timer.png)
+![Act VI timer with all eight zones](public/readme/v0.2.0/04-Campaign-Timer.png)
 
 Every endgame map you enter and exit is logged in the Map Runs view. The last five maps appear as compact cards across the top, and the full run history fills a horizontal bar chart below.
 
@@ -114,7 +118,7 @@ Reliquary watches for the real Path of Exile 2 process at a low cadence. When Po
 
 ## Path of Exile 2 compatibility
 
-v0.1.9 updates English item and stat data for PoE 2 1.0. New modifiers and filters may still be missing. Campaign walkthroughs for Acts V and VI are not available yet; legacy campaign and Interlude progress is preserved.
+**Ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Acts V and VI add 26 zones and 57 walkthrough steps. Earlier Interlude progress remains separate. See the [release notes](RELEASE_NOTES.md) for testing scope and known limits.
 
 ---
 
@@ -139,6 +143,8 @@ Reliquary uses data from several official and community Path of Exile sources:
 ---
 
 ## Development
+
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.2.0 Windows build. To run v0.2.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 
@@ -191,15 +197,15 @@ Reliquary builds on ideas, tools, data, and references from the Path of Exile co
 - **[Fontshare / Boska](https://www.fontshare.com/fonts/boska)** - Local bundled UI font
 - **[PoE2DB](https://poe2db.tw/us/)** - Wiki content licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Copyright (c) 2014-2026 PoE2DB
 - **[PoE.ninja](https://poe.ninja)** - Economy data and exchange rates
+- **ConquestCapped** — [Act V](https://conquestcapped.com/guides/path-of-exile-2/act-5/) and [Act VI](https://conquestcapped.com/guides/path-of-exile-2/act-6/) walkthrough references. Please credit the original guides separately from Reliquary.
 
 ---
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for full terms.
+**[Reliquary](https://github.com/kidans/PoE2-Reliquary) © 2025–2026 Reliquary Contributors.** From v0.2.0, original Reliquary software is covered by the [Reliquary Noncommercial Software License](LICENSE). You can study, modify and share it for free under those terms. Selling it, paywalling it or bundling it with paid software requires separate permission. Keep the notices, credit the project and identify modified builds.
 
-**Additional Terms - Machine Learning Prohibition:**
-Permission is not granted for this software to be used for machine learning training, text and data mining, or artificial intelligence model generation. Automated harvesting of this codebase for the purpose of training or feeding large language models is not permitted under this license agreement.
+Original documentation and artwork are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the creators, link the license, describe changes and share adaptations on the same or compatible terms. [Earlier grants](LICENSES/Reliquary-legacy.txt) remain intact. Third-party code, data, fonts and game assets retain their own terms.
 
 **Path of Exile Assets Disclaimer:**
 Reliquary is an unofficial fan-made tool. It is not affiliated with, endorsed by, sponsored by, or approved by Grinding Gear Games. Path of Exile, Path of Exile 2, and related game content, trademarks, and assets are property of Grinding Gear Games.
