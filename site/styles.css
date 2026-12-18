@@ -387,6 +387,7 @@ a { color: inherit; }
 .install-note code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; background: rgb(27 20 14 / 0.08); padding: 1px 4px; }
 .install-note a { color: var(--ink); text-decoration-color: var(--minium); text-underline-offset: 3px; }
 .install-check { font-size: 15px; color: var(--ink-soft); }
+.recommended { margin-left: 6px; padding: 1px 6px; font-size: 12px; letter-spacing: 0.04em; color: #f3e6cc; background: var(--minium); }
 @media (max-width: 640px) {
   .checksums { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
   .checksums dd { margin-bottom: 10px; }
