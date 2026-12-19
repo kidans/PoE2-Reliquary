@@ -10,7 +10,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 **[Download Reliquary for free](https://github.com/kidans/PoE2-Reliquary/releases/latest)** (the `.msi` is recommended) · [Report a problem](https://github.com/kidans/PoE2-Reliquary/issues/new) · [Contribute](CONTRIBUTING.md)
 
-**[Reliquary v0.2.1](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.1) is ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Follow Acts I–VI, compare currency tiers and check live trade listings without leaving the game. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
+**[Reliquary v0.3.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.3.0) is ready for Path of Exile 2 1.0: Conquerors of Wraeclast, and now updates itself from Settings.** Follow Acts I–VI, compare currency tiers and check live trade listings without leaving the game. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 

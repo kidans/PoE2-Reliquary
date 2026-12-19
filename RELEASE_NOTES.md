@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.3.0 — Reliquary updates itself
+
+- **Signed self-updates.** Reliquary checks GitHub for a new release 45 seconds after launch and every 6 hours. When one is ready, Settings shows an Updates card and the Settings tab is marked. Nothing installs until you click **Install**: Reliquary then downloads the update, verifies its signature against the key built into the app, closes, installs and reopens. Updates that are not signed with Reliquary's key are refused. Settings and progress are kept.
+- **Tauri 2.13.** The window and WebView layer underneath the overlay was upgraded. Hotkeys, the overlay, map reading and campaign tracking were rechecked in game.
+- **Debug log.** Every browser hand-off (Open trade, the trade hotkey, source links) is recorded in the debug log with what triggered it.
+
+**Install v0.3.0 by hand once.** Earlier versions cannot update themselves. Install it the same way you installed your current version: if you used setup.exe, use setup.exe again, so you do not end up with two copies. From v0.3.0 on, updates install from Settings.
+
+**Known limits:** Updating was tested end to end with the setup.exe installer; the MSI uses the same signed update but its in-place upgrade was not tested on a clean machine. Campaign timer totals may include time since the last recorded area when the game is closed.
+
 ## v0.2.1 — Exiled Exchange 2 v1.0.104
 
 - **Scan now runs Exiled Exchange 2 v1.0.104.** The English parser, filter presets, Trade2 queries and bulk exchange were re-imported from EE2 v1.0.104 (MIT), including its updated item and stat catalogs (4,574 items, 3,109 stat groups) and its newer filter defaults.
