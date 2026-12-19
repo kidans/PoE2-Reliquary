@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.3.1 — Update button in the header
+
+- **Update button.** When a new version is ready, a green download button appears in the header next to Line Mode and close. Click it to install; it stays hidden when Reliquary is up to date. Settings keeps its Updates card for checking by hand.
+- **First self-update.** If you run v0.3.0, Reliquary offers this version itself under Settings → Updates. Earlier versions still need a manual install.
+
+**Known limits:** The MSI's in-place update has not yet been tested on a clean machine. Campaign timer totals may include time since the last recorded area when the game is closed.
+
 ## v0.3.0 — Reliquary updates itself
 
 - **Signed self-updates.** Reliquary checks GitHub for a new release 45 seconds after launch and every 6 hours. When one is ready, Settings shows an Updates card and the Settings tab is marked. Nothing installs until you click **Install**: Reliquary then downloads the update, verifies its signature against the key built into the app, closes, installs and reopens. Updates that are not signed with Reliquary's key are refused. Settings and progress are kept.
