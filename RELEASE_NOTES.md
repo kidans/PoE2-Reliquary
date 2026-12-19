@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.3.2 — No terminal window at launch
+
+- **No more terminal window.** Reliquary no longer opens a terminal window when it starts, including when it reopens after an update. Its command-line tools (for example `reliquary leagues`) still print when run from a terminal.
+- **Update from the header.** If you run v0.3.1, the green download button in the header offers this version. v0.3.0 offers it under Settings → Updates.
+
+**Known limits:** The MSI's in-place update has not yet been tested on a clean machine. Campaign timer totals may include time since the last recorded area when the game is closed.
+
 ## v0.3.1 — Update button in the header
 
 - **Update button.** When a new version is ready, a green download button appears in the header next to Line Mode and close. Click it to install; it stays hidden when Reliquary is up to date. Settings keeps its Updates card for checking by hand.
