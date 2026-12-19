@@ -1,4 +1,6 @@
-# Reliquary
+<h1 align="center">
+  <a href="https://kidans.github.io/PoE2-Reliquary/"><img src="site/brand/banner.jpg" width="880" alt="Reliquary, a free field companion for Path of Exile 2" /></a>
+</h1>
 
 Reliquary is a lightweight desktop overlay for Path of Exile 2. It helps with item evaluation, trade awareness, currency rates, map tracking, campaign routing, per-zone timers, profile-aware map warnings, and Incursion Temple planning without needing to tab out of the game.
 
@@ -6,9 +8,9 @@ It runs as a transparent, always-on-top overlay using Tauri v2, with a Rust back
 
 Reliquary is local-first. It does not use OAuth, does not track personal data, and keeps user-specific settings and progress on your own machine. It only fetches current game data from trusted Path of Exile sources.
 
-**[Download Reliquaryfor free](https://github.com/kidans/PoE2-Reliquary/releases/latest)** · [Report a problem](https://github.com/kidans/PoE2-Reliquary/issues/new) · [Contribute](CONTRIBUTING.md)
+**[Download Reliquary for free](https://github.com/kidans/PoE2-Reliquary/releases/latest)** (the `.msi` is recommended) · [Report a problem](https://github.com/kidans/PoE2-Reliquary/issues/new) · [Contribute](CONTRIBUTING.md)
 
-**[Reliquary v0.2.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0) is ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Follow Acts I–VI, compare currency tiers and check live trade listings without leaving the game. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
+**[Reliquary v0.2.1](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.1) is ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Follow Acts I–VI, compare currency tiers and check live trade listings without leaving the game. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 

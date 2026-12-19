@@ -94,7 +94,9 @@ a { color: inherit; }
   font-weight: 500;
   font-size: 17px;
 }
-.mark { font-family: var(--hand); font-weight: 800; font-size: 28px; text-decoration: none; color: var(--minium); line-height: 1; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--hand); font-weight: 800; font-size: 28px; text-decoration: none; color: var(--minium); line-height: 1; }
+.mark img { width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgb(40 24 8 / 0.4)); }
+.colophon-mark { display: block; margin: 0 auto 18px; width: 112px; height: 112px; filter: drop-shadow(0 8px 10px rgb(40 24 8 / 0.4)); }
 .running-head nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; }
 .running-head nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink-soft); }
 .running-head nav a:hover { color: var(--minium); }

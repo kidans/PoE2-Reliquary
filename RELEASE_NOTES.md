@@ -1,5 +1,14 @@
 # Release Notes
 
+## v0.2.1 — Exiled Exchange 2 v1.0.104
+
+- **Scan now runs Exiled Exchange 2 v1.0.104.** The English parser, filter presets, Trade2 queries and bulk exchange were re-imported from EE2 v1.0.104 (MIT), including its updated item and stat catalogs (4,574 items, 3,109 stat groups) and its newer filter defaults.
+- **Renamed uniques are found again.** English lookups for items whose display name differs from their trade reference (for example Byrnabas, Splinter of Lorrata, The Road Warrior) failed in v0.2.0; they now resolve by both names.
+- **Projected Mirage.** Copies that still say Mirage Archer price as Projected Mirage.
+- **More EE2 test coverage.** 30 of EE2's 32 sample items now run through Reliquary's parser, presets and rendering, alongside catalog parity checks against EE2's own release.
+
+**Known limits:** Reliquary does not update itself yet. Install v0.2.1 the same way you installed v0.2.0: if you used setup.exe, use setup.exe again, so you do not end up with two copies. Upgrading in place was not tested on a clean machine. Campaign timer totals may include time since the last recorded area when the game is closed.
+
 ## v0.2.0 — Ready for Path of Exile 2 1.0: Conquerors of Wraeclast
 
 - **Scan now runs Exiled Exchange 2 v1.0.101's own engine.** The English parser, filter presets, Trade2 queries, seller grouping, listing previews and bulk exchange use EE2 code (MIT), with Reliquary's own controls and rate-limited transport. A running EE2 is not required. In side-by-side checks on Conquerors of Wraeclast, both apps returned 39 Regal Orb offers and 48 Orb of Augmentation offers. Separate searches sometimes differed in totals, ordering or individual listings. Reliquary applies a Waystone's tier filter where EE2 left it blank.
