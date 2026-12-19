@@ -394,3 +394,11 @@ a { color: inherit; }
   .checksums { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
   .checksums dd { margin-bottom: 10px; }
 }
+
+/* VI. Questions: plain answers, set as a two-column gloss list. */
+.chapter--faq { display: block; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; margin-top: 24px; }
+.faq-item { padding: 16px 0 4px; border-top: 1px solid var(--rule); }
+.faq-item h3 { margin: 0 0 8px; font-family: var(--rubric); font-size: 19px; line-height: 1.25; color: var(--minium); text-wrap: balance; }
+.faq-item p { margin: 0; max-width: var(--measure); }
+@media (max-width: 760px) { .faq { grid-template-columns: minmax(0, 1fr); } }

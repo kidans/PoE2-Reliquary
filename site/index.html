@@ -3,34 +3,134 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Reliquary v0.3.2: a free Windows overlay for Path of Exile 2 1.0. Price checks on Exiled Exchange 2's own engine, map danger reads, Acts I–VI walkthroughs and a live market board." />
+    <meta name="description" content="Reliquary is a free Windows overlay for Path of Exile 2 1.0. Copy an item to price it with Exiled Exchange 2’s engine, read map modifiers with Tab, follow Acts I–VI with a campaign timer, and watch a live poe.ninja market board." />
+    <link rel="canonical" href="https://kidans.github.io/PoE2-Reliquary/" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
     <meta name="theme-color" content="#16110d" />
-    <title>Reliquary v0.3.2 · a field companion for Path of Exile 2</title>
+    <title>Reliquary · Free Path of Exile 2 overlay for price checks, map mods and the campaign</title>
     <link rel="icon" href="./brand/reliquary.ico" />
     <link rel="apple-touch-icon" href="./brand/reliquary-256.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Reliquary" />
-    <meta property="og:title" content="Reliquary · a field companion for Path of Exile 2" />
+    <meta property="og:title" content="Reliquary · Free Path of Exile 2 overlay for price checks, map mods and the campaign" />
     <meta property="og:description" content="Free Windows overlay: price checks on Exiled Exchange 2's own engine, map danger reads, Acts I–VI walkthroughs and a live market board." />
     <meta property="og:url" content="https://kidans.github.io/PoE2-Reliquary/" />
     <meta property="og:image" content="https://kidans.github.io/PoE2-Reliquary/brand/social.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Reliquary, a field companion for Path of Exile 2, with its gold reliquary mark" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="./fonts/grenze-gotisch-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./styles.css?v=032" />
-    <script type="module" src="./app.js?v=032"></script>
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Reliquary",
+    "alternateName": "Reliquary for Path of Exile 2",
+    "description": "Reliquary is a free Windows overlay for Path of Exile 2 1.0. Copy an item to price it with Exiled Exchange 2’s engine, read map modifiers with Tab, follow Acts I–VI with a campaign timer, and watch a live poe.ninja market board.",
+    "url": "https://kidans.github.io/PoE2-Reliquary/",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Game overlay",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "0.3.2",
+    "downloadUrl": "https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi",
+    "releaseNotes": "https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md",
+    "license": "https://github.com/kidans/PoE2-Reliquary/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "image": "https://kidans.github.io/PoE2-Reliquary/brand/reliquary-256.png",
+    "screenshot": "https://kidans.github.io/PoE2-Reliquary/readme/v0.2.0/02-Scan.png",
+    "author": {
+      "@type": "Organization",
+      "name": "Reliquary Contributors",
+      "url": "https://github.com/kidans/PoE2-Reliquary"
+    },
+    "sameAs": [
+      "https://github.com/kidans/PoE2-Reliquary"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Reliquary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reliquary is a free Windows overlay for Path of Exile 2 1.0. It prices items you copy in game, reads the modifiers of the map you are about to run, times your campaign through Acts I to VI, and shows a live market board from poe.ninja."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Reliquary free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Official downloads are free, and no feature is locked behind a key or a payment. The software is released under noncommercial terms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the price check work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hover an item in game and press Ctrl+C. Reliquary reads the copied text with the parser and filters of Exiled Exchange 2 v1.0.104, built into the app, and searches the official trade site at pathofexile.com. Currency stacks also show their poe.ninja value, seven-day trend and higher tiers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Exiled Exchange 2 running?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Exiled Exchange 2’s MIT-licensed engine is built into Reliquary. Reliquary is a separate project and is not affiliated with Exiled Exchange 2."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Reliquary read the game’s memory?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It reads the item text you copy, the game’s Client.txt log, and a capture of the map panel when you press Tab. It only sends keys to the game when you press one of its hotkeys or click a whisper button. Reliquary is not affiliated with or endorsed by Grinding Gear Games."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which systems does it run on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 10 and Windows 11, 64-bit. Reliquary is made for Path of Exile 2 only; it does not support the first Path of Exile, macOS or Linux."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Reliquary update?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "From v0.3.0 on, Reliquary checks GitHub for a new release. When one is ready, a green download button appears in its header. Updates install only when you click it, and only if they are signed with Reliquary’s release key."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Windows warn about the installer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The installer is not code-signed yet, so Windows SmartScreen shows a warning for each new release. Choose More info, then Run anyway, and only for files from the official release page. The SHA-256 checksums and VirusTotal scans are listed below."
+        }
+      }
+    ]
+  }
+]
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=032faq" />
+    <script type="module" src="./app.js?v=032faq"></script>
   </head>
   <body>
-    <!--
-      THESIS: The site is one smoke-browned saga leaf. Features are chapters, app screenshots are numbered plates, the download is the colophon. Refuses the dark game-landing hero plus feature grid.
-      OWN-WORLD: Soot-stone desk (#16110d) under a smoked tan vellum leaf (#cdb48a) with burned edges; iron-gall ink (#1b140e); minium red rubrics and initials (#8a2312); verdigris for gains (#264b30). Grenze Gotisch bookhand, Alegreya text, Alegreya SC rubrics, Elder Futhark marginalia. Plates framed in double ink rules.
-      STORY: A PoE 2 player sees the overlay pricing a Regal stack, learns it runs EE2's own engine, reads map dangers, tracks six acts, sees live prices move, and downloads v0.2.0.
-      FIRST VIEWPORT: Running head with chapter links and Download. Left: giant minium R inked with a knot vine, "eliquary" in bookhand, one-line offer, Download v0.2.0 (primary), release notes. Right: Plate I, the Scan of a Regal Orb stack, tall in a double rule. Runic gloss in the outer margin.
-      FORM: Saga Codex, grounded candidate 7 of 7; seed key ed57e55f. Exceptions kept on purpose: chapter and plate numerals are the codex structure (captions cross-reference plates); the title runs to 120px because the initial is the form's signature.
-      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-    -->
     <a class="skip" href="#leaf">Skip to the page</a>
     <div class="desk">
       <article class="leaf" id="leaf">
@@ -57,7 +157,7 @@
                   <text x="112" y="212" text-anchor="middle">R</text>
                 </svg>
               </span><span class="title-rest" aria-hidden="true">eliquary</span>
-              <span class="visually-hidden">Reliquary</span>
+              <span class="visually-hidden">Reliquary, a free Path of Exile 2 overlay</span>
             </h1>
             <p class="lede">A field companion for <em>Path of Exile 2</em>. It sits beside the game, prices what you copy, reads the map you are about to run, and keeps your road through all six acts.</p>
             <div class="actions">
@@ -172,6 +272,20 @@
             <figure class="plate"><a href="./readme/v0.1.8/04b-Campaign-Map-Runs.png"><img src="./readme/v0.1.8/04b-Campaign-Map-Runs.png" width="1072" height="824" alt="Campaign Map Runs history" loading="lazy" /></a><figcaption><span class="plate-no">Plate VIII</span> Map runs</figcaption></figure>
             <figure class="plate"><a href="./readme/v0.1.8/05-Notes.png"><img src="./readme/v0.1.8/05-Notes.png" width="680" height="540" alt="Notes tab with pinned reminders" loading="lazy" /></a><figcaption><span class="plate-no">Plate IX</span> Notes</figcaption></figure>
             <figure class="plate"><a href="./readme/v0.1.8/09-Settings.png"><img src="./readme/v0.1.8/09-Settings.png" width="812" height="684" alt="Settings tab with accent, transparency and hotkeys" loading="lazy" /></a><figcaption><span class="plate-no">Plate X</span> Settings</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="chapter chapter--faq" id="questions" aria-labelledby="questions-h">
+          <h2 id="questions-h"><span class="num">VI.</span> Of the questions players ask</h2>
+          <div class="faq">
+            <div class="faq-item"><h3>What is Reliquary?</h3><p>Reliquary is a free Windows overlay for Path of Exile 2 1.0. It prices items you copy in game, reads the modifiers of the map you are about to run, times your campaign through Acts I to VI, and shows a live market board from poe.ninja.</p></div>
+            <div class="faq-item"><h3>Is Reliquary free?</h3><p>Yes. Official downloads are free, and no feature is locked behind a key or a payment. The software is released under noncommercial terms.</p></div>
+            <div class="faq-item"><h3>How does the price check work?</h3><p>Hover an item in game and press Ctrl+C. Reliquary reads the copied text with the parser and filters of Exiled Exchange 2 v1.0.104, built into the app, and searches the official trade site at pathofexile.com. Currency stacks also show their poe.ninja value, seven-day trend and higher tiers.</p></div>
+            <div class="faq-item"><h3>Do I need Exiled Exchange 2 running?</h3><p>No. Exiled Exchange 2’s MIT-licensed engine is built into Reliquary. Reliquary is a separate project and is not affiliated with Exiled Exchange 2.</p></div>
+            <div class="faq-item"><h3>Does Reliquary read the game’s memory?</h3><p>No. It reads the item text you copy, the game’s Client.txt log, and a capture of the map panel when you press Tab. It only sends keys to the game when you press one of its hotkeys or click a whisper button. Reliquary is not affiliated with or endorsed by Grinding Gear Games.</p></div>
+            <div class="faq-item"><h3>Which systems does it run on?</h3><p>Windows 10 and Windows 11, 64-bit. Reliquary is made for Path of Exile 2 only; it does not support the first Path of Exile, macOS or Linux.</p></div>
+            <div class="faq-item"><h3>How does Reliquary update?</h3><p>From v0.3.0 on, Reliquary checks GitHub for a new release. When one is ready, a green download button appears in its header. Updates install only when you click it, and only if they are signed with Reliquary’s release key.</p></div>
+            <div class="faq-item"><h3>Why does Windows warn about the installer?</h3><p>The installer is not code-signed yet, so Windows SmartScreen shows a warning for each new release. Choose More info, then Run anyway, and only for files from the official release page. The SHA-256 checksums and VirusTotal scans are listed below.</p></div>
           </div>
         </section>
 
