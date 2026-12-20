@@ -1,5 +1,17 @@
 # Release Notes
 
+## v0.3.3 — Path of Building 2 profiles
+
+- **Character names.** Keep the matching character open in PoB 2 when importing. Reliquary checks the export against the open character locally. If it can't match, Profile and Atlas use a build title or a descriptive label instead of “Imported build”. Names matched from the PoB window aren't sent to Discord.
+- **Calculated stats.** Profile shows EHP, max hit by damage type, signed movement speed, and current and maximum Endurance, Frenzy and Power charges.
+- **Skill damage.** Profile reads PoB's selected skill or Full DPS breakdown. If a non-damaging skill shows zero, select a damaging main skill or enable **Include in Full DPS** in PoB, then generate a new code.
+
+**Re-import your build** to populate the new fields. Existing snapshots don't contain the original export.
+
+**Update:** Use the download button in the header or Settings → Updates on v0.3.0 or newer. Earlier versions require a manual install using the same installer type as before.
+
+**Known limits:** A clean-machine MSI upgrade has not been verified. Campaign timer totals may include time since the last recorded area when the game is closed.
+
 ## v0.3.2 — No terminal window at launch
 
 - **No more terminal window.** Reliquary no longer opens a terminal window when it starts, including when it reopens after an update. Its command-line tools (for example `reliquary leagues`) still print when run from a terminal.

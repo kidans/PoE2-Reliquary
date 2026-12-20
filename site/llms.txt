@@ -18,7 +18,7 @@ Reliquary reads the item text you copy, the game's Client.txt log, and a capture
 
 ## Links
 
-- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi)
+- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi)
 - [All releases](https://github.com/kidans/PoE2-Reliquary/releases)
 - [Release notes](https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md)
 - [Source and license](https://github.com/kidans/PoE2-Reliquary)

@@ -36,8 +36,8 @@
     "applicationCategory": "GameApplication",
     "applicationSubCategory": "Game overlay",
     "operatingSystem": "Windows 10, Windows 11",
-    "softwareVersion": "0.3.2",
-    "downloadUrl": "https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi",
+    "softwareVersion": "0.3.3",
+    "downloadUrl": "https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi",
     "releaseNotes": "https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md",
     "license": "https://github.com/kidans/PoE2-Reliquary/blob/main/LICENSE",
     "isAccessibleForFree": true,
@@ -122,7 +122,7 @@
         "name": "Why does Windows warn about the installer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The installer is not code-signed yet, so Windows SmartScreen shows a warning for each new release. Choose More info, then Run anyway, and only for files from the official release page. The SHA-256 checksums and VirusTotal scans are listed below."
+          "text": "Reliquary verifies signed updates in the app. The installers do not have a Windows Authenticode signature, so SmartScreen may warn about manual downloads. Only download from the official release page and check the SHA-256 below before running an installer."
         }
       }
     ]
@@ -145,7 +145,7 @@
             <a href="#market"><span class="num">IV</span> Market</a>
             <a href="#plates"><span class="num">V</span> Plates</a>
           </nav>
-          <a class="seal seal--small" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi">Download</a>
+          <a class="seal seal--small" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi">Download</a>
         </header>
 
         <section class="opening" id="top" aria-labelledby="title">
@@ -163,10 +163,10 @@
             </h1>
             <p class="lede">A field companion for <em>Path of Exile 2</em>. It sits beside the game, prices what you copy, reads the map you are about to run, and keeps your road through all six acts.</p>
             <div class="actions">
-              <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi">Download v0.3.2</a>
-              <a class="ink-link" href="https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md">What changed in 0.3.2</a>
+              <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi">Download v0.3.3</a>
+              <a class="ink-link" href="https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md">What changed in 0.3.3</a>
             </div>
-            <p class="terms"><span>Free</span><span>Windows 10 and 11</span><span>Windows Installer (.msi)</span><span><a class="terms-link" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.3.2">setup.exe and older releases</a></span><span>Updates itself from Settings</span><span><a class="terms-link" href="#install">Windows may warn you</a></span><span>Built for Conquerors of Wraeclast</span><span id="hero-feed-status">checking the market feed</span></p>
+            <p class="terms"><span>Free</span><span>Windows 10 and 11</span><span>Windows Installer (.msi)</span><span><a class="terms-link" href="https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.3.3">setup.exe and older releases</a></span><span>Signed updates in the app</span><span><a class="terms-link" href="#install">Windows may warn you</a></span><span>Built for Conquerors of Wraeclast</span><span id="hero-feed-status">checking the market feed</span></p>
           </div>
           <figure class="plate plate--tall">
             <a href="./readme/v0.2.0/02-Scan.png"><img src="./readme/v0.2.0/02-Scan.png" width="574" height="1186" alt="Reliquary Scan pricing a stack of 65 Regal Orbs: 60 exalted for the stack, a seven-day trend, and the Regal, Greater Regal and Perfect Regal tiers" /></a>
@@ -287,7 +287,7 @@
             <div class="faq-item"><h3>Does Reliquary read the game’s memory?</h3><p>No. It reads the item text you copy, the game’s Client.txt log, and a capture of the map panel when you press Tab. It only sends keys to the game when you press one of its hotkeys or click a whisper button. Reliquary is not affiliated with or endorsed by Grinding Gear Games.</p></div>
             <div class="faq-item"><h3>Which systems does it run on?</h3><p>Windows 10 and Windows 11, 64-bit. Reliquary is made for Path of Exile 2 only; it does not support the first Path of Exile, macOS or Linux.</p></div>
             <div class="faq-item"><h3>How does Reliquary update?</h3><p>From v0.3.0 on, Reliquary checks GitHub for a new release. When one is ready, a green download button appears in its header. Updates install only when you click it, and only if they are signed with Reliquary’s release key.</p></div>
-            <div class="faq-item"><h3>Why does Windows warn about the installer?</h3><p>The installer is not code-signed yet, so Windows SmartScreen shows a warning for each new release. Choose More info, then Run anyway, and only for files from the official release page. The SHA-256 checksums and VirusTotal scans are listed below.</p></div>
+            <div class="faq-item"><h3>Why does Windows warn about the installer?</h3><p>Reliquary verifies signed updates in the app. The installers do not have a Windows Authenticode signature, so SmartScreen may warn about manual downloads. Only download from the official release page and check the SHA-256 below before running an installer.</p></div>
           </div>
         </section>
 
@@ -295,7 +295,7 @@
           <img class="colophon-mark" src="./brand/reliquary-256.png" width="112" height="112" alt="" loading="lazy" />
           <h2 id="colophon-h" class="colophon-line">Here the leaf ends, and the overlay begins.</h2>
           <div class="actions actions--center">
-            <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.2/Reliquary_0.3.2_x64_en-US.msi">Download v0.3.2</a>
+            <a class="seal" href="https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi">Download v0.3.3</a>
             <a class="ink-link" href="https://github.com/kidans/PoE2-Reliquary/blob/main/CONTRIBUTING.md">Send a missing mod or a better route</a>
           </div>
           <section class="install-note" id="install" aria-labelledby="install-h">
@@ -303,12 +303,12 @@
             <p>Reliquary is not yet code-signed, so SmartScreen shows <em>Windows protected your PC</em> for a new release. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Only do this for files downloaded from the official release page.</p>
             <p>New installs should use the MSI. If you installed an earlier version with setup.exe, install it with setup.exe again so you do not end up with two copies. From 0.3.0 on, Reliquary finds signed updates itself and installs them when you click <strong>Install</strong> in Settings.</p>
             <dl class="checksums">
-              <dt>Reliquary_0.3.2_x64_en-US.msi <span class="recommended">recommended</span></dt>
-              <dd><code>3c5a2e1391ac2a4bc9c2548f14fd4117fce4a1859f7e25731f30753423c9a558</code> <a href="https://www.virustotal.com/gui/file/3c5a2e1391ac2a4bc9c2548f14fd4117fce4a1859f7e25731f30753423c9a558">VirusTotal scan</a></dd>
-              <dt>Reliquary_0.3.2_x64-setup.exe</dt>
-              <dd><code>931c1f0c0f26914729bc9835cbac8af93b8b66d9bdc0c536a867d49a4a34c10a</code> <a href="https://www.virustotal.com/gui/file/931c1f0c0f26914729bc9835cbac8af93b8b66d9bdc0c536a867d49a4a34c10a">VirusTotal scan</a></dd>
+              <dt>Reliquary_0.3.3_x64_en-US.msi <span class="recommended">recommended</span></dt>
+              <dd><code>a0eaad62498f625b8b96c159f075568badc994044c13e11353a41224997410ab</code> <a href="https://www.virustotal.com/gui/file/a0eaad62498f625b8b96c159f075568badc994044c13e11353a41224997410ab">Check on VirusTotal</a></dd>
+              <dt>Reliquary_0.3.3_x64-setup.exe</dt>
+              <dd><code>6e1d48f24a77c51e557d5fc6b81bd26d26eb04da2ac2d4949d13eaa3be1365cf</code> <a href="https://www.virustotal.com/gui/file/6e1d48f24a77c51e557d5fc6b81bd26d26eb04da2ac2d4949d13eaa3be1365cf">Check on VirusTotal</a></dd>
             </dl>
-            <p class="install-check">Check your copy in PowerShell: <code>Get-FileHash .\Reliquary_0.3.2_x64_en-US.msi</code>. The SHA-256 must match the line above.</p>
+            <p class="install-check">Check your copy in PowerShell: <code>Get-FileHash .\Reliquary_0.3.3_x64_en-US.msi</code>. The SHA-256 must match the line above.</p>
           </section>
           <p class="fine">Reliquary is an unofficial community project, not affiliated with or endorsed by Grinding Gear Games. Economy data from poe.ninja; trade results from pathofexile.com/trade. Official downloads are free and never need a paid key.</p>
           <p class="fine">© 2025–2026 Reliquary Contributors · <a href="https://github.com/kidans/PoE2-Reliquary/blob/main/LICENSE">Noncommercial software terms</a> · Docs and artwork <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Fonts under the SIL Open Font License.</p>
