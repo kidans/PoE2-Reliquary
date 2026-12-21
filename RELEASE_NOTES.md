@@ -1,5 +1,29 @@
 # Release Notes
 
+## v0.5.0 — Map ledger and personal warnings
+
+**Reliquary 0.5.0** learns from your own maps. It keeps a ledger of every map you run, shows which modifiers you tend to die to, and warns you when they come up again.
+
+- **Map ledger:** Atlas has a new Ledger page with your maps, times and deaths, read from the game's own log on your PC.
+- **Warnings for your character:** Reliquary compares maps with and without a modifier for each character. If a pattern could still be luck, it stays in the Ledger and doesn't interrupt your map.
+- **My warnings:** Flag any modifier yourself, or a pair that is only dangerous together.
+- **Map recap:** Back in your hideout, Line Mode shows how long the map took and how often you died. After a death, you can flag its modifiers from Atlas.
+- **Report a problem:** Settings can prepare a report for GitHub. You see exactly what is in it, and nothing is sent unless you post it. Chat and your game log are never included.
+- **Item data updates:** New Exiled Exchange 2 items and modifiers can now arrive without a new Reliquary version. They are signed, checked before use, and start with your next scan.
+- **Easier to read:** Small text is larger and clearer over the game.
+- **Fixes:** Campaign clocks stop when the game closes. Holding a hotkey no longer triggers it repeatedly. The overlay reacts faster when you switch windows. Settings points out hotkeys that clash with WASD movement.
+
+Ledger warnings need a map's modifiers, so scan your waystone or open the Tab map before you start. They show what your deaths have in common, not what killed you.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary's updater, not Windows Authenticode, so SmartScreen may still prompt.
+
+[Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.5.0_x64_en-US.msi`: `0bacfee36f0f1a07e3cba3541abe3a6b6dc5a9a1cf20c65255f6a09685e5d90c`
+- `Reliquary_0.5.0_x64-setup.exe`: `1d087940d075776fdbec892d3ab3a7bf518b65c6968551506c0e7902754d7ec6`
+
 ## v0.4.0 — Vertical overlay and Scan filters
 
 **Reliquary 0.4.0** brings all nine tabs into one narrow, transparent overlay. Line Mode uses the same colors and controls in a 40 px strip.

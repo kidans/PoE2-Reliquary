@@ -12,7 +12,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 <a href="https://ko-fi.com/kidans"><img src="public/brand/kofi-cup.png" width="22" height="18" alt=""> <strong>Support Reliquary on Ko-fi</strong></a> · Your tips help us keep Reliquary ad-free and build new features. ❤️
 
-**[Reliquary v0.4.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.4.0)** puts all nine tabs in a narrow overlay. Scan shows selected filters and item tiers, and Trade starts on Currency. Update from the green button in the header or **Settings → Updates**. Every feature is free.
+**[Reliquary v0.5.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.0)** learns from your own maps, with a map ledger and warnings for each character. Update from the green button in the header or **Settings → Updates**. Every feature is free.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
@@ -68,6 +68,10 @@ For area-only runs, Reliquary can also read the in-game Tab overlay through Wind
 
 If a map contains mods that match your hazard catalog, Reliquary surfaces them as warnings before you commit to the run. Line mode shows the risk indicator so risky maps stay visible even when the full overlay is collapsed.
 
+**Atlas → Ledger** lists your maps, times and deaths from the game's log, and compares maps with and without each modifier for the character you play. Patterns that could still be luck stay in the Ledger. The log can't tell which modifier caused a death.
+
+**Atlas → My warnings** lets you flag a modifier, or a pair that is only dangerous together. Back in your hideout, Line Mode shows a short recap of the map.
+
 Click the area title in Line Mode to open the checklist. Campaign zones use available walkthrough steps; endgame maps use your selected **Atlas → Focus** preset.
 
 ![Atlas: Sanctuary with an energy shield recovery warning](public/readme/v0.4.0/06-Atlas.png)
@@ -118,6 +122,8 @@ Discord Rich Presence requests the activity name **PoE2 • Reliquary**. It is e
 
 ![Settings: accent, transparency, hotkeys and Discord status](public/readme/v0.4.0/09-Settings.png)
 
+**Report a problem** prepares a report for GitHub. You see exactly what is in it, and nothing is sent unless you post it. Chat and your game log are never included.
+
 ### Game Lifecycle
 
 Reliquary watches for the real Path of Exile 2 process at a low cadence. When PoE2 closes, the overlay clears its foreground UI and idles instead of continuing to publish stale Discord Rich Presence. When PoE2 starts again, Reliquary restores itself and resumes normal overlay behavior.
@@ -152,7 +158,7 @@ Reliquary uses data from several official and community Path of Exile sources:
 
 ## Development
 
-This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.4.0 Windows build. To run v0.4.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.4.0). For changes specific to a newer build, please start with an issue.
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.0 Windows build. To run v0.5.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.0). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 
