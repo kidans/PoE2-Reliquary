@@ -1,5 +1,25 @@
 # Release Notes
 
+## v0.4.0 — Vertical overlay and Scan filters
+
+**Reliquary 0.4.0** brings all nine tabs into one narrow, transparent overlay. Line Mode uses the same colors and controls in a 40 px strip.
+
+- **Scan:** See selected filters, item rolls, known equipment tiers and editable search bounds before the listings. Properties include Runic Ward. The corruption toggle gets its own space instead of squeezing the rolls out of view. Currency scans still lead with the value of your stack. Search now follows your accent color. Moving directly from filters to Search no longer submits twice.
+- **Trade:** Opens in Categories with Currency selected. Market Board and Favorites remain available.
+- **Profile and Atlas:** Repeat PoB imports can keep a previously verified character name when the export ID and league match. Keep a new character open in PoB 2 for the first match. Window-derived names stay out of Discord.
+- **Temple:** Pick a tile, choose a room and confirm with Place.
+- **Settings:** The Ko-fi cup opens our optional tip page in your browser. Every feature stays free.
+- **Discord:** Rich Presence now requests the activity name **PoE2 • Reliquary**.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary’s updater, not Windows Authenticode. SmartScreen may still prompt. Packaged app payloads were tested separately from installation; clean installation and in-place upgrade were not exercised.
+
+[New screenshots](https://github.com/kidans/PoE2-Reliquary/tree/main/public/readme/v0.4.0) · [Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.4.0_x64_en-US.msi`: `ed784c6930ef87f9135e766376fbb41b35498431e902f180fc7f359211cf5b5f`
+- `Reliquary_0.4.0_x64-setup.exe`: `e5b3cdba35c844ab61cfcaf2871a1824e1905566342eee489b20d4714ce10a02`
+
 ## v0.3.3 — Path of Building 2 profiles
 
 - **Character names.** Keep the matching character open in PoB 2 when importing. Reliquary checks the export against the open character locally. If it can't match, Profile and Atlas use a build title or a descriptive label instead of “Imported build”. Names matched from the PoB window aren't sent to Discord.

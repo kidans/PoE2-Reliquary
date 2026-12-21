@@ -16,7 +16,7 @@ Reliquary is a free, local-first desktop overlay for Path of Exile 2 (Conquerors
 
 ## Positioning
 
-- Scan runs Exiled Exchange 2 v1.0.101's own engine (parser, filters, Trade2 queries, bulk exchange), embedded, not a reimplementation; side-by-side checks matched EE2's match counts, price order and exchange offers.
+- Scan runs Exiled Exchange 2 v1.0.104's own engine (parser, filters, Trade2 queries, bulk exchange), embedded, not a reimplementation; side-by-side checks matched EE2's match counts, price order and exchange offers.
 - One overlay covers price checks, poe.ninja stack values with currency tiers, Tab-overlay map OCR with build-aware danger warnings, Acts I–VI walkthrough with per-zone timers, Temple planner, notes and a compact Line Mode.
 - Local-first: no account, build imported from a local Path of Building export.
 
@@ -38,7 +38,7 @@ Runs beside the game on Windows (Tauri + Rust). Item scan via copy hotkey; map r
 
 ## Evidence on Hand
 
-Real app screenshots in `public/readme/` (v0.2.0 Scan and Act VI timer; v0.1.8/v0.1.9 for other tabs). Live market feed. Download counts exist on GitHub but are small; no testimonials, press or user numbers — none may be invented.
+Real app screenshots in `public/readme/v0.4.0/`. Live market feed. Download counts exist on GitHub but are small; no testimonials, press or user numbers — none may be invented.
 
 ## Product Principles
 

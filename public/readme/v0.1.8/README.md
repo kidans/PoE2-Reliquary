@@ -1,4 +1,6 @@
-# Reliquary v0.1.8 screenshots
+# Reliquary screenshots
+
+These legacy links now show [v0.4.0](../v0.4.0/README.md). For the historical captures, see the [v0.1.8 tag](https://github.com/kidans/PoE2-Reliquary/tree/v0.1.8/public/readme/v0.1.8).
 
 Captured from the built UI in an isolated profile. Some surfaces show their first-run or empty state.
 

@@ -10,11 +10,13 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 **[Download Reliquary for free](https://github.com/kidans/PoE2-Reliquary/releases/latest)** (the `.msi` is recommended) · [Report a problem](https://github.com/kidans/PoE2-Reliquary/issues/new) · [Contribute](CONTRIBUTING.md)
 
-**[Reliquary v0.3.3](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.3.3) improves Path of Building 2 imports for Path of Exile 2 1.0: Conquerors of Wraeclast.** Click the green download button in the header or check Settings → Updates. Official Windows builds are free. You never need to buy a key or pay to unlock a feature.
+<a href="https://ko-fi.com/kidans"><img src="public/brand/kofi-cup.png" width="22" height="18" alt=""> <strong>Support Reliquary on Ko-fi</strong></a> · Your tips help us keep Reliquary ad-free and build new features. ❤️
+
+**[Reliquary v0.4.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.4.0)** puts all nine tabs in a narrow overlay. Scan shows selected filters and item tiers, and Trade starts on Currency. Update from the green button in the header or **Settings → Updates**. Every feature is free.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
-[See all v0.1.8 screenshots](public/readme/v0.1.8/README.md)
+[Browse all v0.4.0 screenshots](public/readme/v0.4.0/README.md)
 
 ---
 
@@ -22,39 +24,41 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 ### Nordic Runic Interface
 
-Reliquary now uses a darker Nordic runic visual language built specifically for the overlay. The floating navigation spine uses eight distinct bindrunes, major panels use restrained etched-metal framing, and the 40px line mode has its own seamless vector rail instead of a scaled-down full window.
+The nine tabs share a single vertical panel. Line Mode keeps the current activity and timer in a 40-pixel strip. Both use the accent and transparency you choose in Settings.
 
 The theme only changes Reliquary's interface chrome. Path of Exile item art, currencies, rarity banners, class portraits, map imagery, and Temple room icons always keep their original pixels and colors.
 
-Motion is intentionally selective. GSAP powers card and tab focus, cancellable panel transitions, cursor-aware aura lighting, and small control responses in the full overlay. Compact mode, hotkeys, OCR, marketplace requests, and parsing remain outside the animation runtime. Windows reduced-motion preferences disable the presentation layer automatically.
+Open a section to see more detail without leaving the current tab.
 
-The custom Nordic scrollbar is now app-owned rather than the native WebView bar. It only appears on real scroll surfaces, so cards no longer grow decorative rails for tiny one-pixel layout overflow.
+Long lists scroll inside the panel so you can keep the rest of the game in view.
 
 ### Quick Price Check Beta
 
 Copy an item in Path of Exile 2 with `Ctrl+C`, and Reliquary parses it automatically. It identifies the item family, rarity, and modifiers, then checks live marketplace listings through the official `trade2` API.
 
-Scan uses the [Exiled Exchange 2 v1.0.101 engine](https://github.com/Kvan7/Exiled-Exchange-2/tree/dc2a099b925dd3812540d1cf4188a3da0a8f68ea) ([MIT notice](LICENSES/EXILED-EXCHANGE-2-MIT.txt)). You do not need to run EE2. Identified rares and Waystones wait for **Search**. Currency scans compare offers, the value of your stack, hourly volume, seven-day trends and available tiers for your Scan league.
+Scan uses the [Exiled Exchange 2 v1.0.104 engine](https://github.com/Kvan7/Exiled-Exchange-2/tree/a025aebee21c7cda8076186806df482bba791204) ([MIT notice](LICENSES/EXILED-EXCHANGE-2-MIT.txt)). You do not need to run EE2. Review the checked filters, tier labels where available, and minimum and maximum values before searching. Identified rares and Waystones wait for **Search**. Currency scans compare offers, the value of your stack, hourly volume, seven-day trends and available tiers for your Scan league.
 
 This feature is intentionally labeled beta while modifier matching and official trade deep-link behavior continue to be refined against more real item examples.
 
-![Scan comparing Regal, Greater Regal and Perfect Regal Orbs. Seller names are hidden.](public/readme/v0.2.0/02-Scan.png)
+![Scan: Ornate Gauntlets with four selected stats, actual rolls, tiers and search bounds](public/readme/v0.4.0/02-Scan.png)
+
+![Currency scan: stack value, seven-day trend and exchange offers with seller names hidden](public/readme/v0.4.0/02b-Currency.png)
 
 ### Currency Rates
 
-The Trade tab gives you a live view of currency and exchange-item values using cached PoE.ninja economy snapshots.
+Trade opens in **Categories → Currency**. Choose **Market Board** for rising and falling prices, or open Categories to change groups or see Favorites.
 
 You can browse categories like currency, essences, fragments, runes, soul cores, catalysts, omens, unique equipment, unique relics, and more. Reliquary also includes sparkline trends, searchable exchange data, league-aware pricing, watchlist pins, and value comparisons across multiple quote currencies.
 
-![Trade tab and Market Board warming up, with the wider league selector](public/readme/v0.1.9/03-Trade.png)
+![Trade: Currency selected, with prices, quantities and trends](public/readme/v0.4.0/03-Trade.png)
 
 ### Profile
 
 In **Profile → Import PoB/Text**, paste a Path of Building export code or readable build text. Reliquary keeps the snapshot locally and uses it to tailor map warnings. PoE.ninja character URL import and automatic refresh are no longer supported; existing snapshots are retained.
 
-Keep the matching character open in PoB 2 to show its name. Re-import to refresh EHP, max hits, movement speed, charges and DPS. Select your main damage skill or enable **Include in Full DPS** before exporting. Reliquary reads PoB's calculations rather than estimating missing values.
+Keep the matching character open in PoB 2 for the first name match. A later import can keep the verified name when the character identifier and league still match. Re-import to refresh EHP, max hits, movement speed, charges and DPS. Select your main damage skill or enable **Include in Full DPS** before exporting. Reliquary reads PoB's calculations rather than estimating missing values.
 
-![Profile tab with local PoB import](public/readme/v0.1.9/01-Profile.png)
+![Profile: PoB defences and maximum hits, with the character name hidden](public/readme/v0.4.0/01-Profile.png)
 
 ### Atlas And Map Tracker Beta
 
@@ -62,13 +66,13 @@ Reliquary reads your `Client.txt` log to detect when you enter a map. From there
 
 For area-only runs, Reliquary can also read the in-game Tab overlay through Windows OCR. This helps enrich map context when a waystone was not armed before entry. OCR is still heuristic, so the app shows confidence and evidence instead of silently pretending every read is perfect.
 
-If a map contains mods that match your hazard catalog, Reliquary surfaces them as warnings before you commit to the run. Line mode adds severity-aware glow so risky maps stay visible even when the full overlay is collapsed.
+If a map contains mods that match your hazard catalog, Reliquary surfaces them as warnings before you commit to the run. Line mode shows the risk indicator so risky maps stay visible even when the full overlay is collapsed.
 
 Click the area title in Line Mode to open the checklist. Campaign zones use available walkthrough steps; endgame maps use your selected **Atlas → Focus** preset.
 
-![Atlas tab](public/readme/v0.1.8/06-Atlas.png)
+![Atlas: Sanctuary with an energy shield recovery warning](public/readme/v0.4.0/06-Atlas.png)
 
-![Compact Line Mode with the campaign checklist open](public/readme/v0.1.9/10-Line-Mode.png)
+![Line Mode: the campaign checklist under the compact strip](public/readme/v0.4.0/10-Line-Mode.png)
 
 ### Campaign Tab
 
@@ -76,21 +80,21 @@ The Campaign tab brings your act timer, per-zone breakdown, campaign guide, and 
 
 Open **Campaign → Timer** to see zone times and deaths for Acts I–VI. Earlier Interlude progress stays under **Legacy Interlude**. In Line Mode, click the current area title to open its walkthrough checklist.
 
-![Act VI timer with all eight zones](public/readme/v0.2.0/04-Campaign-Timer.png)
+![Campaign: Act V checklist and zone timer in The Cisterns](public/readme/v0.4.0/04-Campaign-Timer.png)
 
-Every endgame map you enter and exit is logged in the Map Runs view. The last five maps appear as compact cards across the top, and the full run history fills a horizontal bar chart below.
+Open **Map Runs** for the history of completed maps recorded locally.
 
-![Campaign Map Runs](public/readme/v0.1.8/04b-Campaign-Map-Runs.png)
+![Recent Map Runs before the first recorded run](public/readme/v0.4.0/04b-Campaign-Map-Runs.png)
 
 ### Temple Planner
 
-Reliquary includes a full Incursion Temple planner for the Temple of Atzoatl mechanic.
+In the Temple of Atziri planner, select a tile, choose a room and press **Place** to confirm.
 
 You can place rooms on a 9x9 isometric grid, manage room types and tiers, track adjacency requirements, plan Generator power routing, inspect room hover details, simulate destabilization, and save layouts locally. It supports all 21 room types, including special mechanics such as Spymaster medallions, Sacrificial Chamber upgrades, Architect placement, effect modifiers, and diminishing returns.
 
 When the game enters Vaal Ruins, compact mode can automatically switch into the Temple planner strip so the route summary stays visible until you enter the Temple itself.
 
-![Incursion Temple Planner](public/readme/v0.1.8/08-Temple.png)
+![Temple: choosing a Garrison before confirming placement](public/readme/v0.4.0/08-Temple.png)
 
 ### Notes
 
@@ -98,11 +102,11 @@ The Notes tab adds a small local reminder board for links, checklists, and pinne
 
 Notes are stored locally and do not sync to any external account.
 
-![Notes tab](public/readme/v0.1.8/05-Notes.png)
+![Notes: a pinned checklist for the next map](public/readme/v0.4.0/05-Notes.png)
 
 ### Data
 
-![Data tab](public/readme/v0.1.8/07-Data.png)
+![Data: source freshness and league catalog, with local path hidden](public/readme/v0.4.0/07-Data.png)
 
 ### Settings
 
@@ -110,9 +114,9 @@ Reliquary gives you control over how the overlay looks and behaves. The Settings
 
 Hotkeys for scanning item metadata, scanning waystone metadata, and opening trade searches are configurable to `Ctrl`, `Alt`, or any letter or digit key. Shortcuts that do not pass validation fall back to safe defaults automatically. All preferences are saved to your local machine and applied instantly.
 
-Discord Rich Presence is enabled by default and can be turned off in Settings. It can show the imported character name, level, class artwork, current campaign area, hideout, or map, elapsed area time, and confirmed OCR mechanics. Discord login and OAuth are not required; the integration talks only to the locally running Discord client.
+Discord Rich Presence requests the activity name **PoE2 • Reliquary**. It is enabled by default and can be turned off in Settings. Names matched from the PoB window stay private. The activity can show an explicitly imported character name, level, class artwork, current campaign area, hideout, or map, elapsed area time, and confirmed OCR mechanics. Discord login and OAuth are not required; the integration talks only to the locally running Discord client.
 
-![Settings](public/readme/v0.1.8/09-Settings.png)
+![Settings: accent, transparency, hotkeys and Discord status](public/readme/v0.4.0/09-Settings.png)
 
 ### Game Lifecycle
 
@@ -148,7 +152,7 @@ Reliquary uses data from several official and community Path of Exile sources:
 
 ## Development
 
-This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.2.0 Windows build. To run v0.2.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.2.0). For changes specific to a newer build, please start with an issue.
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.4.0 Windows build. To run v0.4.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.4.0). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 

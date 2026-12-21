@@ -9,7 +9,7 @@ Reliquary is free, runs on Windows 10 and 11 (64-bit) and supports Path of Exile
 - Price check: press Ctrl+C on an item in game. Reliquary parses it with Exiled Exchange 2 v1.0.104's engine (MIT, built in) and searches pathofexile.com trade. Currency stacks show poe.ninja value, seven-day trend and higher tiers.
 - Map reading: press Tab on a map and Reliquary reads its modifiers with Windows text recognition, weighed against a Path of Building import.
 - Campaign: Acts I to VI of the 1.0 campaign, with steps, bosses, permanent rewards, and per-act time and deaths from the game's Client.txt log.
-- Market board: rising and falling prices from poe.ninja for the selected league.
+- Trade opens on Currency. Market Board shows rising and falling prices from poe.ninja for the selected league.
 - Updates: from v0.3.0, signed updates install when you click the green button in the header.
 
 ## How it works
@@ -18,7 +18,9 @@ Reliquary reads the item text you copy, the game's Client.txt log, and a capture
 
 ## Links
 
-- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.3.3/Reliquary_0.3.3_x64_en-US.msi)
+- [Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.4.0/Reliquary_0.4.0_x64_en-US.msi)
 - [All releases](https://github.com/kidans/PoE2-Reliquary/releases)
 - [Release notes](https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md)
 - [Source and license](https://github.com/kidans/PoE2-Reliquary)
