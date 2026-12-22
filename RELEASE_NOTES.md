@@ -1,5 +1,26 @@
 # Release Notes
 
+## v0.5.2 — Standalone client support
+
+**Reliquary 0.5.2** fixes Reliquary for the standalone Path of Exile 2 client and for games installed in unusual folders.
+
+- **Standalone client:** Map tracking, the campaign guide, the Ledger and the Temple line now work with the standalone client. Before, Reliquary only looked for the game's log in Steam folders.
+- **Any install folder:** Reliquary now recognizes the game by its window as well as its folder, so price checks and map mods work wherever you installed it.
+- **Choose your game log:** If Reliquary can't find the log, pick it in Settings → Game log. You can choose `Client.txt` or `PathOfExile.exe`, and there are hints on where to look.
+- **Administrator notice:** If the game runs as administrator, Windows blocks Reliquary's hotkeys. Reliquary now tells you, and how to fix it.
+- **Cleared logs:** Tracking keeps working if you clear or delete the game's log while playing.
+
+If something still doesn't work with your install, use Settings → Report a problem.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary's updater, not Windows Authenticode, so SmartScreen may still prompt.
+
+[Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.5.2_x64_en-US.msi`: `61d7ff94e0020002e1716cd72d00d172e3f17fd263735ddf20519065f149f5e8`
+- `Reliquary_0.5.2_x64-setup.exe`: `803ee41027448179d457b1febef3236bd0139e72d98c34ad45a866b4fa3e6f89`
+
 ## v0.5.1 — Campaign guide updated for 1.0
 
 **Reliquary 0.5.1** brings the campaign guide up to date for Path of Exile 2 1.0 and fixes a Temple line that wouldn't go away.

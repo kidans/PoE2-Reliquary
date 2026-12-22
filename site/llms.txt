@@ -15,13 +15,13 @@ Reliquary is free, runs on Windows 10 and 11 (64-bit) and supports Path of Exile
 
 ## How it works
 
-Reliquary reads the item text you copy, the game's Client.txt log, and a capture of the map panel when you press Tab. It does not read or change the game's memory.
+Reliquary reads the item text you copy, the game's Client.txt log (Steam or standalone client), and a capture of the map panel when you press Tab. It does not read or change the game's memory.
 
 ## Links
 
 - [Optional support on Ko-fi](https://ko-fi.com/kidans)
 
-- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.5.1/Reliquary_0.5.1_x64_en-US.msi)
+- [Download the latest release](https://github.com/kidans/PoE2-Reliquary/releases/download/v0.5.2/Reliquary_0.5.2_x64_en-US.msi)
 - [All releases](https://github.com/kidans/PoE2-Reliquary/releases)
 - [Release notes](https://github.com/kidans/PoE2-Reliquary/blob/main/RELEASE_NOTES.md)
 - [Source and license](https://github.com/kidans/PoE2-Reliquary)

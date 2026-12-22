@@ -12,7 +12,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 <a href="https://ko-fi.com/kidans"><img src="public/brand/kofi-cup.png" width="22" height="18" alt=""> <strong>Support Reliquary on Ko-fi</strong></a> · Your tips help us keep Reliquary ad-free and build new features. ❤️
 
-**[Reliquary v0.5.1](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.1)** updates the Acts I–VI campaign guide for 1.0 and fixes a Temple line that stayed on screen. Update from the green button in the header or **Settings → Updates**. Every feature is free.
+**[Reliquary v0.5.2](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.2)** adds support for the standalone client and any install folder, and lets you choose the game log yourself. Update from the green button in the header or **Settings → Updates**. Every feature is free.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
@@ -62,7 +62,7 @@ Keep the matching character open in PoB 2 for the first name match. A later impo
 
 ### Atlas And Map Tracker Beta
 
-Reliquary reads your `Client.txt` log to detect when you enter a map. From there, it shows key map details in a compact HUD strip, including waystone mod count, item rarity, pack size, rare monster chance, experience gain, mechanics, timers, and possible hazard indicators.
+Reliquary finds your `Client.txt` log on Steam or the standalone client and uses it to detect when you enter a map. If it can't find the log, choose it in **Settings → Game log**. From there, it shows key map details in a compact HUD strip, including waystone mod count, item rarity, pack size, rare monster chance, experience gain, mechanics, timers, and possible hazard indicators.
 
 For area-only runs, Reliquary can also read the in-game Tab overlay through Windows OCR. This helps enrich map context when a waystone was not armed before entry. OCR is still heuristic, so the app shows confidence and evidence instead of silently pretending every read is perfect.
 
@@ -160,7 +160,7 @@ Reliquary uses data from several official and community Path of Exile sources:
 
 ## Development
 
-This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.1 Windows build. To run v0.5.1, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.1). For changes specific to a newer build, please start with an issue.
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.2 Windows build. To run v0.5.2, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.2). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 
