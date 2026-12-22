@@ -38,7 +38,7 @@ Runs beside the game on Windows (Tauri + Rust). Item scan via copy hotkey; map r
 
 ## Evidence on Hand
 
-Real app screenshots in `public/readme/v0.4.0/`. Live market feed. Download counts exist on GitHub but are small; no testimonials, press or user numbers — none may be invented.
+Real app screenshots in `public/readme/v0.5.1/`. Live market feed. Download counts exist on GitHub but are small; no testimonials, press or user numbers — none may be invented.
 
 ## Product Principles
 

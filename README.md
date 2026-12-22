@@ -16,7 +16,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
-[Browse all v0.4.0 screenshots](public/readme/v0.4.0/README.md)
+[Browse all v0.5.1 screenshots](public/readme/v0.5.1/README.md)
 
 ---
 
@@ -40,9 +40,9 @@ Scan uses the [Exiled Exchange 2 v1.0.104 engine](https://github.com/Kvan7/Exile
 
 This feature is intentionally labeled beta while modifier matching and official trade deep-link behavior continue to be refined against more real item examples.
 
-![Scan: Ornate Gauntlets with four selected stats, actual rolls, tiers and search bounds](public/readme/v0.4.0/02-Scan.png)
+![Scan: Ornate Gauntlets with selected stats and live trade listings, seller names blurred](public/readme/v0.5.1/02-Scan.webp)
 
-![Currency scan: stack value, seven-day trend and exchange offers with seller names hidden](public/readme/v0.4.0/02b-Currency.png)
+![Currency scan: what 18 Regal Orbs are worth, the weekly trend and exchange offers, seller names blurred](public/readme/v0.5.1/02b-Currency.webp)
 
 ### Currency Rates
 
@@ -50,7 +50,7 @@ Trade opens in **Categories → Currency**. Choose **Market Board** for rising a
 
 You can browse categories like currency, essences, fragments, runes, soul cores, catalysts, omens, unique equipment, unique relics, and more. Reliquary also includes sparkline trends, searchable exchange data, league-aware pricing, watchlist pins, and value comparisons across multiple quote currencies.
 
-![Trade: Currency selected, with prices, quantities and trends](public/readme/v0.4.0/03-Trade.png)
+![Trade: currency prices in Exalted Orbs, with quantities and trends](public/readme/v0.5.1/03-Trade.webp)
 
 ### Profile
 
@@ -58,7 +58,7 @@ In **Profile → Import PoB/Text**, paste a Path of Building export code or read
 
 Keep the matching character open in PoB 2 for the first name match. A later import can keep the verified name when the character identifier and league still match. Re-import to refresh EHP, max hits, movement speed, charges and DPS. Select your main damage skill or enable **Include in Full DPS** before exporting. Reliquary reads PoB's calculations rather than estimating missing values.
 
-![Profile: PoB defences and maximum hits, with the character name hidden](public/readme/v0.4.0/01-Profile.png)
+![Profile: Path of Building defences and maximum hits, with no character name](public/readme/v0.5.1/01-Profile.webp)
 
 ### Atlas And Map Tracker Beta
 
@@ -74,9 +74,13 @@ If a map contains mods that match your hazard catalog, Reliquary surfaces them a
 
 Click the area title in Line Mode to open the checklist. Campaign zones use available walkthrough steps; endgame maps use your selected **Atlas → Focus** preset.
 
-![Atlas: Sanctuary with an energy shield recovery warning](public/readme/v0.4.0/06-Atlas.png)
+![Atlas: a Creek map with an extra fire damage warning for a build with 71% fire resistance](public/readme/v0.5.1/06-Atlas.webp)
 
-![Line Mode: the campaign checklist under the compact strip](public/readme/v0.4.0/10-Line-Mode.png)
+![Ledger: maps, deaths and time per day, with recent maps](public/readme/v0.5.1/06b-Ledger.webp)
+
+![Line Mode: one strip showing the Creek map, its timer and an extra fire damage risk](public/readme/v0.5.1/10-Line-Mode.webp)
+
+![Line Mode opened out: the campaign checklist for The Cisterns](public/readme/v0.5.1/10b-Line-Checklist.webp)
 
 ### Campaign Tab
 
@@ -84,11 +88,9 @@ The Campaign tab brings your act timer, per-zone breakdown, campaign guide, and 
 
 Open **Campaign → Timer** to see zone times and deaths for Acts I–VI. Earlier Interlude progress stays under **Legacy Interlude**. In Line Mode, click the current area title to open its walkthrough checklist.
 
-![Campaign: Act V checklist and zone timer in The Cisterns](public/readme/v0.4.0/04-Campaign-Timer.png)
+![Campaign: Act V steps, act times and zone timer in The Cisterns](public/readme/v0.5.1/04-Campaign-Timer.webp)
 
 Open **Map Runs** for the history of completed maps recorded locally.
-
-![Recent Map Runs before the first recorded run](public/readme/v0.4.0/04b-Campaign-Map-Runs.png)
 
 ### Temple Planner
 
@@ -98,7 +100,7 @@ You can place rooms on a 9x9 isometric grid, manage room types and tiers, track 
 
 When the game enters Vaal Ruins, compact mode can automatically switch into the Temple planner strip so the route summary stays visible until you enter the Temple itself.
 
-![Temple: choosing a Garrison before confirming placement](public/readme/v0.4.0/08-Temple.png)
+![Temple: choosing a Garrison for a layout with 13 rooms](public/readme/v0.5.1/08-Temple.webp)
 
 ### Notes
 
@@ -106,11 +108,11 @@ The Notes tab adds a small local reminder board for links, checklists, and pinne
 
 Notes are stored locally and do not sync to any external account.
 
-![Notes: a pinned checklist for the next map](public/readme/v0.4.0/05-Notes.png)
+![Notes: a pinned checklist for the next map](public/readme/v0.5.1/05-Notes.webp)
 
 ### Data
 
-![Data: source freshness and league catalog, with local path hidden](public/readme/v0.4.0/07-Data.png)
+![Data: source freshness and league catalog](public/readme/v0.5.1/07-Data.webp)
 
 ### Settings
 
@@ -120,7 +122,7 @@ Hotkeys for scanning item metadata, scanning waystone metadata, and opening trad
 
 Discord Rich Presence requests the activity name **PoE2 • Reliquary**. It is enabled by default and can be turned off in Settings. Names matched from the PoB window stay private. The activity can show an explicitly imported character name, level, class artwork, current campaign area, hideout, or map, elapsed area time, and confirmed OCR mechanics. Discord login and OAuth are not required; the integration talks only to the locally running Discord client.
 
-![Settings: accent, transparency, hotkeys and Discord status](public/readme/v0.4.0/09-Settings.png)
+![Settings: accent, transparency, hotkeys and Discord status](public/readme/v0.5.1/09-Settings.webp)
 
 **Report a problem** prepares a report for GitHub. You see exactly what is in it, and nothing is sent unless you post it. Chat and your game log are never included.
 
