@@ -2,6 +2,7 @@ const FEED_ROOT = "./market-feed";
 const SUPABASE_FEED_URL = "https://tzxclvrmmptvqhzobgse.supabase.co/functions/v1/market-feed";
 const PERIODS = ["30m", "1d", "7d"];
 const PAGE_SIZE = 10;
+const CURRENT_LEAGUE = "Conquerors of Wraeclast";
 
 const state = {
   manifest: null,
@@ -241,7 +242,7 @@ function showState(title, detail) {
 }
 
 function resetRows() { state.winnerRows = PAGE_SIZE; state.loserRows = PAGE_SIZE; }
-function preferredLeague(leagues) { return leagues.find((league) => league !== "Standard" && !/hardcore/i.test(league)) || leagues[0]; }
+function preferredLeague(leagues) { return leagues.includes(CURRENT_LEAGUE) ? CURRENT_LEAGUE : leagues.find((league) => league !== "Standard" && !/^HC |hardcore/i.test(league)) || leagues[0]; }
 function periodLabel(period) { return period === "30m" ? "30-minute" : period === "1d" ? "1-day" : "7-day"; }
 function formatComparisonWindow(milliseconds) {
   const minutes = Math.max(1, Math.round(Number(milliseconds) / 60_000));
