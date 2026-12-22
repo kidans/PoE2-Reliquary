@@ -1,5 +1,26 @@
 # Release Notes
 
+## v0.5.1 — Campaign guide updated for 1.0
+
+**Reliquary 0.5.1** brings the campaign guide up to date for Path of Exile 2 1.0 and fixes a Temple line that wouldn't go away.
+
+- **Campaign guide:** Acts I–VI now follow [domistae's PoE2 leveling guide](https://domistae.github.io/poe2-leveling/), updated for 1.0. Acts I–IV have corrected bosses, routes and rewards, and Acts V and VI are more detailed.
+- **Conquerors steps:** League battles and recruits are in the guide, marked "league". They're hidden if your league is Standard or Hardcore.
+- **Towns and side areas:** The guide moves on to a town's next visit once you tick the required steps for this one. Side areas such as Mausoleum of the Praetor show their parent zone's steps.
+- **Your progress:** Ticked steps carry over where the same step is still in the guide. A few that changed may need ticking again.
+- **Temple line fixed:** It appears only in Vaal Ruins and Atziri's Temple. Before, it could stay on screen after you left and hide the campaign guide.
+
+Domistae notes that the Act V and VI pages haven't been checked step by step in game yet. If a step looks wrong, use Settings → Report a problem.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary's updater, not Windows Authenticode, so SmartScreen may still prompt.
+
+[Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.5.1_x64_en-US.msi`: `5f8927744c1d870387003fcfb3221e1eddd13c6b9740ca60da48247c586b5a6f`
+- `Reliquary_0.5.1_x64-setup.exe`: `7cc4b0da3584d5dda9cfbb22040afb06b56b1bbba528f39a33d0be3bc6a0c17d`
+
 ## v0.5.0 — Map ledger and personal warnings
 
 **Reliquary 0.5.0** learns from your own maps. It keeps a ledger of every map you run, shows which modifiers you tend to die to, and warns you when they come up again.

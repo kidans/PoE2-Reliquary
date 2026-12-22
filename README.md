@@ -12,7 +12,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 <a href="https://ko-fi.com/kidans"><img src="public/brand/kofi-cup.png" width="22" height="18" alt=""> <strong>Support Reliquary on Ko-fi</strong></a> · Your tips help us keep Reliquary ad-free and build new features. ❤️
 
-**[Reliquary v0.5.0](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.0)** learns from your own maps, with a map ledger and warnings for each character. Update from the green button in the header or **Settings → Updates**. Every feature is free.
+**[Reliquary v0.5.1](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.1)** updates the Acts I–VI campaign guide for 1.0 and fixes a Temple line that stayed on screen. Update from the green button in the header or **Settings → Updates**. Every feature is free.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
@@ -132,7 +132,7 @@ Reliquary watches for the real Path of Exile 2 process at a low cadence. When Po
 
 ## Path of Exile 2 compatibility
 
-**Ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** Acts V and VI add 26 zones and 57 walkthrough steps. Earlier Interlude progress remains separate. See the [release notes](RELEASE_NOTES.md) for testing scope and known limits.
+**Ready for Path of Exile 2 1.0: Conquerors of Wraeclast.** The campaign guide covers Acts I–VI, from [domistae's PoE2 leveling guide](https://domistae.github.io/poe2-leveling/). Earlier Interlude progress remains separate. See the [release notes](RELEASE_NOTES.md) for testing scope and known limits.
 
 ---
 
@@ -158,7 +158,7 @@ Reliquary uses data from several official and community Path of Exile sources:
 
 ## Development
 
-This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.0 Windows build. To run v0.5.0, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.0). For changes specific to a newer build, please start with an issue.
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.1 Windows build. To run v0.5.1, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.1). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 
@@ -211,7 +211,7 @@ Reliquary builds on ideas, tools, data, and references from the Path of Exile co
 - **[Fontshare / Boska](https://www.fontshare.com/fonts/boska)** - Local bundled UI font
 - **[PoE2DB](https://poe2db.tw/us/)** - Wiki content licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Copyright (c) 2014-2026 PoE2DB
 - **[PoE.ninja](https://poe.ninja)** - Economy data and exchange rates
-- **ConquestCapped** — [Act V](https://conquestcapped.com/guides/path-of-exile-2/act-5/) and [Act VI](https://conquestcapped.com/guides/path-of-exile-2/act-6/) walkthrough references. Please credit the original guides separately from Reliquary.
+- **[domistae / poe2-leveling](https://domistae.github.io/poe2-leveling/)** - Campaign guide steps for Acts I–VI. MIT License. Copyright (c) 2026 domistae
 
 ---
 
