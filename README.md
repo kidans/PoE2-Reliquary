@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://kidans.github.io/PoE2-Reliquary/"><img src="site/brand/banner.jpg" width="880" alt="Reliquary, a free field companion for Path of Exile 2" /></a>
+  <a href="https://kidans.github.io/PoE2-Reliquary/"><img src="site/brand/banner.jpg" width="880" alt="Reliquary: one free overlay for Path of Exile 2, beside an open gilt casket" /></a>
 </h1>
 
 Reliquary is a lightweight desktop overlay for Path of Exile 2. It helps with item evaluation, trade awareness, currency rates, map tracking, campaign routing, per-zone timers, profile-aware map warnings, and Incursion Temple planning without needing to tab out of the game.
