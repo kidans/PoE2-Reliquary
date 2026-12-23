@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.5.3 — Faster start and Trade tab
+
+**Reliquary 0.5.3** opens faster, loads Trade prices sooner, and copes better with slow or dropped connections.
+
+- **Faster start:** Reliquary no longer waits for a download before its window appears. On a slow connection that could freeze it for several seconds.
+- **Faster Trade tab:** Prices no longer wait for every item icon to download. Your last Currency prices show right away and update in the background, and recent Market Board movers stay on screen while it checks for new ones.
+- **Clearer connection errors:** If the trade site or poe.ninja can't be reached, Reliquary says so in plain words instead of showing a raw error. Price checks retry once, and the Trade tab keeps retrying while it's open.
+- **Current league first:** On a new install, the Trade tab could open on Standard. It now opens on the current league.
+- **Map mods with Tab:** Pressing Tab several times quickly no longer loses mods that were already read, and a read that gets stuck gives up after 8 seconds so you can try again.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary's updater, not Windows Authenticode, so SmartScreen may still prompt.
+
+[Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.5.3_x64_en-US.msi`: `16fccc8bf199a06841cdeb47d243f4a889781e9f382b65a8d6f88c347f54c225`
+- `Reliquary_0.5.3_x64-setup.exe`: `da80342bdf3dee8b0fbf5515192c692c9e52f8c0fc0d46d1a5ada46dc8ff6280`
+
 ## v0.5.2 — Standalone client support
 
 **Reliquary 0.5.2** fixes Reliquary for the standalone Path of Exile 2 client and for games installed in unusual folders.
