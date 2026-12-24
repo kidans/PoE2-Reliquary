@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Reliquary is a free Windows overlay for Path of Exile 2 1.0. Copy an item to price it with Exiled Exchange 2’s engine, read map modifiers with Tab, follow Acts I–VI with a campaign timer, and watch a live poe.ninja market board." />
+    <meta name="description" content="Free Windows PoE2 overlay with Path of Building map mod warnings, a map death ledger, item price checks, a campaign guide and Temple planner." />
     <meta name="google-site-verification" content="SIIRdC713L0sUyeQbYyWWGD5N5M7LIAM8BpBe6m9Aek" />
     <meta name="msvalidate.01" content="036871AED9E3E7D977853D580BE24831" />
     <link rel="canonical" href="https://kidans.github.io/PoE2-Reliquary/" />
     <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
     <meta name="theme-color" content="#122768" />
-    <title>Reliquary · Free Path of Exile 2 overlay for price checks, map mods and the campaign</title>
+    <title>Reliquary | Free PoE2 Overlay, Map Warnings &amp; Campaign Tracker</title>
     <link rel="icon" href="./brand/reliquary.ico" />
     <link rel="apple-touch-icon" href="./brand/reliquary-256.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Reliquary" />
-    <meta property="og:title" content="Reliquary · Free Path of Exile 2 overlay for price checks, map mods and the campaign" />
-    <meta property="og:description" content="Free Windows overlay: price checks on Exiled Exchange 2's own engine, map danger reads, Acts I–VI walkthroughs and a live market board." />
+    <meta property="og:title" content="Reliquary | Free PoE2 Overlay, Map Warnings &amp; Campaign Tracker" />
+    <meta property="og:description" content="Free Windows PoE2 overlay with Path of Building map mod warnings, a map death ledger, item price checks, a campaign guide and Temple planner." />
     <meta property="og:url" content="https://kidans.github.io/PoE2-Reliquary/" />
     <meta property="og:image" content="https://kidans.github.io/PoE2-Reliquary/brand/social.jpg?v=2" />
     <meta property="og:image:width" content="1280" />
@@ -30,8 +30,11 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Reliquary",
-    "alternateName": "Reliquary for Path of Exile 2",
-    "description": "Reliquary is a free Windows overlay for Path of Exile 2 1.0. Copy an item to price it with Exiled Exchange 2’s engine, read map modifiers with Tab, follow Acts I–VI with a campaign timer, and watch a live poe.ninja market board.",
+    "alternateName": [
+      "Reliquary for Path of Exile 2",
+      "PoE2 Reliquary"
+    ],
+    "description": "Free Windows PoE2 overlay with Path of Building map mod warnings, a map death ledger, item price checks, a campaign guide and Temple planner.",
     "url": "https://kidans.github.io/PoE2-Reliquary/",
     "applicationCategory": "GameApplication",
     "applicationSubCategory": "Game overlay",
@@ -55,6 +58,14 @@
     },
     "sameAs": [
       "https://github.com/kidans/PoE2-Reliquary"
+    ],
+    "featureList": [
+      "Path of Building map mod warnings",
+      "Map ledger and death tracker",
+      "Item price checks (beta)",
+      "Campaign guide and zone timer",
+      "Temple of Atziri planner",
+      "Line Mode"
     ]
   },
   {
@@ -124,6 +135,30 @@
           "@type": "Answer",
           "text": "Reliquary verifies signed updates in the app. The installers do not have a Windows Authenticode signature, so SmartScreen may warn about manual downloads. Only download from the official release page and check the SHA-256 below before running an installer."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Reliquary have a PoE2 map death tracker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Atlas > Ledger records maps, times and deaths from the game log and compares maps with and without each modifier for your character. It cannot identify which modifier killed you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Reliquary work with the standalone PoE2 client?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, from version 0.5.2. If the game log is not detected, use Settings > Game log to select Client.txt or the game executable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Reliquary with Path of Building?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Import a PoB export or readable build text in Profile > Import PoB/Text. Reliquary uses that local snapshot to tailor map modifier warnings; re-import when your build changes."
+        }
       }
     ]
   }
@@ -175,7 +210,7 @@
           <div class="beat-in">
             <div class="beat-text">
               <h2 id="item-h">Copy an item, see its price</h2>
-              <p>Press Ctrl&nbsp;+&nbsp;C on an item. Reliquary runs Exiled Exchange&nbsp;2’s own engine, so you get the same filters and the same trade listings, without EE2 open.</p>
+              <p>Press Ctrl&nbsp;+&nbsp;C on an item. Reliquary runs Exiled Exchange&nbsp;2’s own engine, to build trade filters and search listings without EE2 open. Price checking remains beta while more item types are compared.</p>
               <p>Currency stacks also show their weekly trend, volume, and what a full stack is worth.</p>
               <p class="beat-more"><a class="line-link" href="./readme/v0.5.1/02-Scan.webp">Open the screenshot</a></p>
             </div>
@@ -187,7 +222,7 @@
             <div class="beat-text">
               <h2 id="map-h">Know which map mods hurt your build</h2>
               <p>Press Tab in a map and Reliquary reads its modifiers off the screen. It weighs them against the Path of Building export you imported and tells you which ones to worry about.</p>
-              <p>A ledger sets your deaths beside the mods of the maps they happened in, and warns you when a proven pattern comes up again.</p>
+              <p>The map ledger compares deaths across maps with and without each modifier. Patterns need enough runs, and it cannot identify which modifier caused a death.</p>
               <p class="beat-more"><a class="line-link" href="./readme/v0.5.1/06-Atlas.webp">Open the screenshot</a></p>
             </div>
             <figure class="beat-shot"><img src="./readme/v0.5.1/06-Atlas.webp" width="480" height="900" alt="Atlas: a Creek map with an extra fire damage warning for a build with 71% fire resistance" loading="lazy" data-relic /></figure>
@@ -287,6 +322,12 @@
       <section class="ask" id="questions" aria-labelledby="questions-h">
         <div class="wrap">
           <h2 id="questions-h">Questions players ask</h2>
+          <h3>How to use Reliquary in Path of Exile 2</h3>
+          <ul>
+            <li><a class="line-link" href="./poe2-map-mod-warnings.html">PoE2 map modifier warnings and death tracker</a></li>
+            <li><a class="line-link" href="./poe2-campaign-tracker.html">PoE2 campaign guide and zone timer</a></li>
+            <li><a class="line-link" href="./poe2-temple-planner.html">PoE2 Temple of Atziri planner</a></li>
+          </ul>
           <div class="faq">
             <div class="faq-item"><h3>What is Reliquary?</h3><p>Reliquary is a free Windows overlay for Path of Exile 2 1.0. It prices items you copy in game, reads the modifiers of the map you are about to run, times your campaign through Acts I to VI, and shows a live market board from poe.ninja.</p></div>
             <div class="faq-item"><h3>Is Reliquary free?</h3><p>Yes. Official downloads are free, and no feature is locked behind a key or a payment. The software is released under noncommercial terms.</p></div>
@@ -296,6 +337,9 @@
             <div class="faq-item"><h3>Which systems does it run on?</h3><p>Windows 10 and Windows 11, 64-bit. Reliquary is made for Path of Exile 2 only; it does not support the first Path of Exile, macOS or Linux.</p></div>
             <div class="faq-item"><h3>How does Reliquary update?</h3><p>From v0.3.0 on, Reliquary checks GitHub for a new release. When one is ready, a green download button appears in its header. Updates install only when you click it, and only if they are signed with Reliquary’s release key.</p></div>
             <div class="faq-item"><h3>Why does Windows warn about the installer?</h3><p>Reliquary verifies signed updates in the app. The installers do not have a Windows Authenticode signature, so SmartScreen may warn about manual downloads. Only download from the official release page and check the SHA-256 below before running an installer.</p></div>
+            <div class="faq-item"><h3>Does Reliquary have a PoE2 map death tracker?</h3><p>Yes. Atlas &gt; Ledger records maps, times and deaths from the game log and compares maps with and without each modifier for your character. It cannot identify which modifier killed you.</p></div>
+            <div class="faq-item"><h3>Does Reliquary work with the standalone PoE2 client?</h3><p>Yes, from version 0.5.2. If the game log is not detected, use Settings &gt; Game log to select Client.txt or the game executable.</p></div>
+            <div class="faq-item"><h3>Can I use Reliquary with Path of Building?</h3><p>Yes. Import a PoB export or readable build text in Profile &gt; Import PoB/Text. Reliquary uses that local snapshot to tailor map modifier warnings; re-import when your build changes.</p></div>
             <div class="faq-item"><h3>What has not been compared with EE2 yet?</h3><p>Weapons, uniques, gems, flasks, charms, jewels and tablets have not all been checked side by side with EE2. Reliquary runs EE2 v1.0.104 and is tested against 30 of EE2’s own sample items.</p></div>
           </div>
           <section class="install-note" id="install" aria-labelledby="install-h">

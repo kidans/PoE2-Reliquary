@@ -8,7 +8,7 @@ Reliquary is free, runs on Windows 10 and 11 (64-bit) and supports Path of Exile
 
 - Price check: press Ctrl+C on an item in game. Reliquary parses it with Exiled Exchange 2 v1.0.104's engine (MIT, built in) and searches pathofexile.com trade. Currency stacks show poe.ninja value, seven-day trend and higher tiers.
 - Map reading: press Tab on a map and Reliquary reads its modifiers with Windows text recognition, weighed against a Path of Building import.
-- Map ledger: maps, times and deaths from the game's log, compared with map modifiers per character, with personal warnings and a recap after each map.
+- Map ledger: maps, times and deaths from the game's log, compared with map modifiers per character, with personal warnings and a recap after each map. Correlations need enough runs and cannot identify which modifier caused a death.
 - Campaign: Acts I to VI of the 1.0 campaign, with steps from domistae's leveling guide, bosses, permanent rewards, and per-act time and deaths from the game's Client.txt log.
 - Trade opens on Currency. Market Board shows rising and falling prices from poe.ninja for the selected league.
 - Updates: from v0.3.0, signed updates install when you click the green button in the header.
@@ -16,6 +16,12 @@ Reliquary is free, runs on Windows 10 and 11 (64-bit) and supports Path of Exile
 ## How it works
 
 Reliquary reads the item text you copy, the game's Client.txt log (Steam or standalone client), and a capture of the map panel when you press Tab. It does not read or change the game's memory.
+
+## Player guides
+
+- [PoE2 map modifier warnings and death tracker](https://kidans.github.io/PoE2-Reliquary/poe2-map-mod-warnings.html): Check dangerous Waystone modifiers against your Path of Building profile, and learn what the map ledger can and cannot tell you.
+- [PoE2 campaign guide and zone timer](https://kidans.github.io/PoE2-Reliquary/poe2-campaign-tracker.html): Track Acts I-VI in Path of Exile 2, check zone times and campaign steps, and keep the guide over the game.
+- [PoE2 Temple of Atziri planner](https://kidans.github.io/PoE2-Reliquary/poe2-temple-planner.html): Plan room adjacency and routing in the Temple of Atziri on a 9x9 grid while keeping Path of Exile 2 visible.
 
 ## Links
 
