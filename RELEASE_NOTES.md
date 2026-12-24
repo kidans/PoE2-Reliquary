@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.5.4 — Forgemarks, Bloodmarks and smarter scans
+
+**Reliquary 0.5.4** adds Forgemarks & Bloodmarks prices, lets Scan read more items, and tidies up Line Mode.
+
+- **Forgemarks & Bloodmarks:** The Trade tab has a new category with prices, icons and history for all 17 items, including Bloodvials, Eternal Gold, Undying Hide and Sovereign Iron.
+- **Pale Sovereign's Demand:** Scan now reads the diamond's Affinity mods and searches for them, instead of matching any roll by name.
+- **More items in Scan:** Sanguar Resin, Thread and Oil now find offers. Scan also recognizes 13 more uniques, including Goldshaper and Reverie, and 10 more currency items, including Bloodstone of Sevira and Starlit Ore.
+- **Small prices:** Very cheap items in the Trade tab show their real price instead of 0.
+- **Line Mode:** Maps with two rarity or pack size rolls no longer push numbers onto the warning line.
+
+**Windows x64:** Click the green download button in the overlay or check Settings → Updates. For a manual install, choose the MSI (recommended) or setup.exe. Both downloads are signed for Reliquary's updater, not Windows Authenticode, so SmartScreen may still prompt.
+
+[Optional support on Ko-fi](https://ko-fi.com/kidans)
+
+### SHA-256
+
+- `Reliquary_0.5.4_x64_en-US.msi`: `90cda3fbd421f80e6c7cc438f628279763ac01e47e393111837b2fab1b1fb7d9`
+- `Reliquary_0.5.4_x64-setup.exe`: `999e2b60b154c199e4ecf98f6e21dd31c83317a557b08d4bee1071ce8758886e`
+
 ## v0.5.3 — Faster start and Trade tab
 
 **Reliquary 0.5.3** opens faster, loads Trade prices sooner, and copes better with slow or dropped connections.

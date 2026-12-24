@@ -12,7 +12,7 @@ Reliquary is local-first. It does not use OAuth, does not track personal data, a
 
 <a href="https://ko-fi.com/kidans"><img src="public/brand/kofi-cup.png" width="22" height="18" alt=""> <strong>Support Reliquary on Ko-fi</strong></a> · Your tips help us keep Reliquary ad-free and build new features. ❤️
 
-**[Reliquary v0.5.3](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.3)** opens faster, loads Trade prices sooner and copes better with slow or dropped connections. Update from the green button in the header or **Settings → Updates**. Every feature is free.
+**[Reliquary v0.5.4](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.4)** adds Forgemarks & Bloodmarks prices and lets Scan read more items, including Pale Sovereign's Demand. Update from the green button in the header or **Settings → Updates**. Every feature is free.
 
 **Contributors welcome.** A copied item that Scan misreads, a corrected walkthrough step, or a small fix is a great first contribution. [Here's how to get started](CONTRIBUTING.md).
 
@@ -160,7 +160,7 @@ Reliquary uses data from several official and community Path of Exile sources:
 
 ## Development
 
-This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.3 Windows build. To run v0.5.3, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.3). For changes specific to a newer build, please start with an issue.
+This public repository hosts the downloads, site and an earlier source snapshot. The GitHub-generated source archives are not the v0.5.4 Windows build. To run v0.5.4, use the [EXE or MSI](https://github.com/kidans/PoE2-Reliquary/releases/tag/v0.5.4). For changes specific to a newer build, please start with an issue.
 
 ### Prerequisites
 
