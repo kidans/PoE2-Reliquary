@@ -35,6 +35,7 @@ const CATEGORIES = [
   ["delirium", "Liquid Emotions", "exchange", "Delirium"],
   ["breach", "Catalysts", "exchange", "Breach"],
   ["verisium", "Verisium", "exchange", "Verisium"],
+  ["forgemarks", "Forgemarks & Bloodmarks", "exchange", "Forgemarks"],
   ["unique-weapons", "Unique Weapons", "stash", "UniqueWeapons"],
   ["unique-armours", "Unique Armours", "stash", "UniqueArmours"],
   ["unique-accessories", "Unique Accessories", "stash", "UniqueAccessories"],
